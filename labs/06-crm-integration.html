@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6 · CRM Integration | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Connect Salesforce to the contact center: connector setup, screen pop and activity logging on every call.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 6 · CRM Integration | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="06-crm-integration">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#salesforce-integration" data-toc="salesforce-integration">Salesforce integration</a></li><li><a href="#optional-create-salesforce-account" data-toc="optional-create-salesforce-account">Optional: Create Salesforce Account</a></li><li><a href="#part-1-connector-installation" data-toc="part-1-connector-installation">Part 1: Connector Installation</a></li><li><a href="#part-2-call-center-configuration" data-toc="part-2-call-center-configuration">Part 2: Call Center Configuration</a></li><li><a href="#part-3-softphone--task-layouts" data-toc="part-3-softphone--task-layouts">Part 3: Softphone &amp; Task Layouts</a></li><li><a href="#part-4-reports" data-toc="part-4-reports">Part 4: Reports</a></li><li><a href="#part-5-webexcc-salesforce-desktop-layout" data-toc="part-5-webexcc-salesforce-desktop-layout">Part 5: WebExCC Salesforce Desktop Layout</a></li><li><a href="#part-6-test-webex-contact-center-agent-desktop-for-salesforce" data-toc="part-6-test-webex-contact-center-agent-desktop-for-salesforce">Part 6: Test Webex Contact Center Agent Desktop for Salesforce</a></li><li><a href="#microsoft-dynamics-365-integration" data-toc="microsoft-dynamics-365-integration">Microsoft Dynamics 365 integration</a></li><li><a href="#optional-start-microsoft-dynamics-trial" data-toc="optional-start-microsoft-dynamics-trial">Optional: Start Microsoft Dynamics Trial</a></li><li><a href="#part-1-install-applications-for-ms-dynamics-365-environment" data-toc="part-1-install-applications-for-ms-dynamics-365-environment">Part 1: Install applications for MS Dynamics 365 environment</a></li><li><a href="#part-2-configure-applications-for-ms-dynamics-365-environment" data-toc="part-2-configure-applications-for-ms-dynamics-365-environment">Part 2: Configure applications for MS Dynamics 365 environment</a></li><li><a href="#part-3-test-webex-contact-center-agent-desktop-for-ms-dynamics-365" data-toc="part-3-test-webex-contact-center-agent-desktop-for-ms-dynamics-365">Part 3: Test Webex Contact Center Agent Desktop for MS Dynamics 365</a></li><li><a href="#service-now-integration" data-toc="service-now-integration">Service Now integration</a></li><li><a href="#optional-start-service-now-trial" data-toc="optional-start-service-now-trial">Optional: Start Service Now Trial</a></li><li><a href="#part-1-install-the-openframe-interface" data-toc="part-1-install-the-openframe-interface">Part 1: Install the OpenFrame Interface</a></li><li><a href="#part-2-commit-the-update-set--edit-system-properties" data-toc="part-2-commit-the-update-set--edit-system-properties">Part 2: Commit the Update Set &amp; Edit System Properties</a></li><li><a href="#part-3-openframe-configurations-and-service-now-desktop-layout-setup" data-toc="part-3-openframe-configurations-and-service-now-desktop-layout-setup">Part 3: OpenFrame Configurations and Service Now Desktop Layout setup</a></li><li><a href="#part-4-test-webex-contact-center-service-now-agent-desktop" data-toc="part-4-test-webex-contact-center-service-now-agent-desktop">Part 4: Test Webex Contact Center Service Now Agent Desktop</a></li><li><a href="#zendesk-integration" data-toc="zendesk-integration">Zendesk integration</a></li><li><a href="#optional-start-zendesk-trial" data-toc="optional-start-zendesk-trial">Optional: Start Zendesk Trial</a></li><li><a href="#part-1-install-webex-contact-center-application-on-zendesk-instance" data-toc="part-1-install-webex-contact-center-application-on-zendesk-instance">Part 1: Install Webex Contact Center application on Zendesk instance</a></li><li><a href="#part-2-configure-webex-contact-center-tenant-and-zendesk-instance" data-toc="part-2-configure-webex-contact-center-tenant-and-zendesk-instance">Part 2: Configure Webex Contact Center tenant and Zendesk instance</a></li><li><a href="#part-3-test-webex-contact-center-agent-desktop-for-zendesk" data-toc="part-3-test-webex-contact-center-agent-desktop-for-zendesk">Part 3: Test Webex Contact Center Agent Desktop for Zendesk</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 6</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 06</span>
+        <span class="chip diff-hard">HARD</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">1 h 30 m · 26 sections · 26 recordings</span>
+      </div>
+      <h1>CRM Integration</h1>
+      <p class="lab-lede">Connect Salesforce to the contact center: connector setup, screen pop and activity logging on every call.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="06-crm-integration">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Wed, 3 May 2023</span>
+      </div>
+    </header>
+    
+    
+    <div class="prose" id="prose"><html><body>
+
+<h2 id="introduction">Introduction</h2>
+<h3 id="lab-objective">Lab Objective</h3>
+<p>This lab covers Webex Contact Center Agent Desktop integration with the most popular CRM solutions (Salesforce, Microsoft Dynamics 365, Service Now and Zendesk) which allows you to launch the Agent Desktop from within the CRM, providing an integrated Agent Experience for both inbound and outbound calls.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+<th> </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#salesforce-integration">Salesforce integration</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>35 min</td>
+<td> </td>
+</tr>
+<tr>
+<td><a href="#microsoft-dynamics-365-integration">Microsoft Dynamics 365 integration</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>30 min</td>
+<td> </td>
+</tr>
+<tr>
+<td><a href="#service-now-integration">Service Now integration</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>TBD</td>
+<td> </td>
+</tr>
+<tr>
+<td><a href="#zendesk-integration">Zendesk integration</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>25 min</td>
+<td> </td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="salesforce-integration">Salesforce integration</h2>
+<h3 id="pre-requisites">Pre-requisites</h3>
+<ol>
+<li>Administrator access to the organization on <a href="https://admin.webex.com/" rel="noopener" target="_blank">Control Hub</a> and <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Webex Contact Center Management Portal</a>.</li>
+<li>An agent account with access to <a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Agent Desktop</a>.</li>
+<li>Salesforce instance. For the details, refer the next section <a href="#optional-create-salesforce-account">Create Salesforce Account</a>.</li>
+<li>Access to the <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/Salesforce" rel="noopener" target="_blank">Webex Contact Center Desktop Layout for Salesforce</a> JSON.</li>
+<li>Lab 2 (IVR Contact Routing) completed.</li>
+</ol>
+<h2 id="optional-create-salesforce-account">Optional: Create Salesforce Account</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/1dd3ccfb-ac40-4a4c-a72e-0da16fe113c3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 0 - Create Salesforce Account</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<ul>
+<li>
+<p>Navigate to Salesforce Developer <a href="https://developer.salesforce.com/signup" rel="noopener" target="_blank">Signup Page</a>.</p>
+</li>
+<li>
+<p>Complete the form with your personal details and click on <strong>Sign me up</strong> to create your account.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> Username needs to be in the form of an e-mail address. This address does not need to be a real e-mail address.</p>
+</blockquote>
+<ul>
+<li>
+<p>Go to your e-mail inbox and wait for the confirmation e-mail regarding your account. Click on <strong>Verify Account</strong> in the confirmation email.</p>
+</li>
+<li>
+<p>Set up your Salesforce account <strong>password</strong> and <strong>security question</strong>. This will successfully create your account and log you in the Salesforce platform.</p>
+</li>
+</ul>
+<h2 id="part-1-connector-installation">Part 1: Connector Installation</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/778b9e9e-b336-4628-9288-5065882859f3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 1 - Connector Installation</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="connector-installation-from-salesforce-appexchange">Connector Installation From Salesforce AppExchange</h3>
+<ul>
+<li>
+<p>Login to your <a href="https://login.salesforce.com" rel="noopener" target="_blank">Salesforce</a> instance and go to <strong>Setup</strong>.</p>
+</li>
+<li>
+<p>In the search box, type <code>AppExchange Marketplace</code>.</p>
+</li>
+<li>
+<p>In the AppExchange Marketplace type <code>Webex Contact Center for Salesforce</code>.</p>
+</li>
+<li>
+<p>Click on the Webex Contact Center App and then click on <strong>Get It Now</strong>.</p>
+</li>
+<li>
+<p>On the pop-up window, click on <strong>Open Login Screen</strong>. If prompted, login again with your credentials and <strong>Allow</strong> access to the <code>appx_api</code>.</p>
+</li>
+<li>
+<p>After verifying your login, choose the <strong>Intall in This Org</strong> option.</p>
+</li>
+<li>
+<p>Fill in the required fields with your details and accept the <strong>Terms and Conditions</strong> check box to be able to proceed with installation.</p>
+</li>
+<li>
+<p>Choose <strong>Install for All Users</strong> option and then click on <strong>Install</strong>.</p>
+</li>
+<li>
+<p>If asked, grant access to third party web site <code>_cpc.ccone.net_</code> by clicking on the checkbox and then click on <strong>Continue</strong>.</p>
+</li>
+<li>
+<p>After the installation is completed, click <strong>Done</strong>.</p>
+</li>
+</ul>
+<h3 id="connector-installation-verification">Connector Installation Verification</h3>
+<ul>
+<li>
+<p>In Salesforce, navigate to <strong>Setup</strong>.</p>
+</li>
+<li>
+<p>In the search box, type <code>Installed Packages</code>.</p>
+</li>
+<li>
+<p>In the Installed Packages list, check for <strong>Webex Contact Center</strong>.</p>
+</li>
+<li>
+<p>If found, then installation was successful.</p>
+</li>
+</ul>
+<h2 id="part-2-call-center-configuration">Part 2: Call Center Configuration</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/dae6c6c0-0140-481a-8d93-53380d729e03"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 2 - Call Center Configuration</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="salesforce-call-center-configuration">Salesforce Call Center Configuration</h3>
+<ul>
+<li>
+<p>In Salesforce, navigate to <strong>Setup</strong>.</p>
+</li>
+<li>
+<p>In the search box, type <code>Call Centers</code> and click on <strong>Continue</strong>.</p>
+</li>
+<li>
+<p>Click the <strong>Edit</strong> link corresponding to the <strong>Webex Contact Center Agent Desktop</strong> to edit the Call Center Configurations.</p>
+</li>
+<li>
+<p>Update the <strong>Display Name</strong> field, if you want to change the Display name of the call center.</p>
+</li>
+<li>
+<p>Configure the CTI Adapter URL with the Agent Desktop URL. Use the relevant data center.
+e.g. - https://desktop.wxcc-us1.cisco.com/ .</p>
+</li>
+<li>
+<p>Click <strong>Save</strong></p>
+</li>
+</ul>
+<h3 id="adding-call-center-users-to-salesforce-call-center-application">Adding Call Center Users To Salesforce Call Center Application</h3>
+<ul>
+<li>
+<p>Open the Call Center Definition file again (not in Edit mode). Just click on the Call Center File name.</p>
+</li>
+<li>
+<p>At the bottom of the page, click on <strong>Manage Call Center Users</strong> to open the Manage Users page.</p>
+</li>
+<li>
+<p>Click on <strong>Add More Users</strong> button to add users to the Call Center application.</p>
+</li>
+<li>
+<p>On the <strong>Search for New Users</strong> page, either apply filters to find specific Call Center users or click on <strong>Find</strong> to list all the available users.</p>
+</li>
+<li>
+<p>Select your user from the list and click on the <strong>Add to Call Center</strong> button.</p>
+</li>
+<li>
+<p>You will be redirected to the <strong>Manage Users</strong> page, where your user should now be listed.</p>
+</li>
+</ul>
+<h2 id="part-3-softphone--task-layouts">Part 3: Softphone &amp; Task Layouts</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/f434bc8b-9498-4861-a914-3141ed682153"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 3 - Softphone &amp; Task Layouts</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="create-salesforce-softphone-layout-configuration">Create Salesforce Softphone Layout Configuration</h3>
+<ul>
+<li>
+<p>In Salesforce, navigate to <strong>Setup</strong>.</p>
+</li>
+<li>
+<p>In the search box, type <code>Softphone Layout</code> and click on <strong>Continue</strong>.</p>
+</li>
+<li>
+<p>Click on the <strong>New</strong> button to open the <strong>Softphone Layout Configuration page</strong> and create a softphone layout to use as <code>default</code>.</p>
+</li>
+<li>
+<p>Enter a <code>Name</code> for the Softphone Layout Configuration.</p>
+</li>
+<li>
+<p>Select the <strong>Is Default Layout</strong> checkbox to make this Softphone layout default for all the call center application.</p>
+</li>
+<li>
+<p>On the <strong>Display these salesforce.com objects</strong>, remove <code>Lead</code> from the selections and add <code>Case</code>.</p>
+</li>
+<li>
+<p>On the <strong>Screen Pop Settings</strong>, choose <code>Don't pop any screen</code> for <strong>No matching records</strong>, <code>Pop detail page</code> for <strong>Single-matching records</strong> and <code>Pop to search page</code> for <strong>Multiple-matching records</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Save</strong> to create the Softphone Layout configuration.</p>
+</li>
+<li>
+<p>In the Call Center Configuration file, make the changes (if required) under <strong>Screenpop Settings</strong> (for No Matching Records) as per the business use-case.</p>
+</li>
+</ul>
+<h3 id="salesforce-softphone-layout-assignment">Salesforce Softphone Layout Assignment</h3>
+<ul>
+<li>
+<p>If not already there, in the search box type <code>Softphone Layout</code> and click on <strong>Continue</strong> to reach the Softphone Layout page.</p>
+</li>
+<li>
+<p>Click on the <strong>Softphone Layout Assignment</strong> Button, it opens the Softphone Layout Assignment page.</p>
+</li>
+<li>
+<p>Assign the Softphone Layout configuration you created to the <strong>System Administrator</strong> or your user profile.</p>
+</li>
+<li>
+<p>Click <strong>Save</strong> to assign the Softphone Layout.</p>
+</li>
+</ul>
+<h3 id="salesforce-task-layout-configuration">Salesforce Task Layout Configuration</h3>
+<ul>
+<li>
+<p>In Salesforce, navigate to <strong>Setup</strong>.</p>
+</li>
+<li>
+<p>In the search box, type <code>Object Manager</code> and click on it.</p>
+</li>
+<li>
+<p>Filter the list page by typing <code>Task</code> in the <strong>Quick Find</strong> search box and click on the <strong>Task</strong> button link.</p>
+</li>
+<li>
+<p>Select <strong>Page Layouts</strong> on the left of the Task details page.</p>
+</li>
+<li>
+<p>Click on <strong>Page Layout Assignment</strong> on top-right and then on <strong>Edit Assignment</strong>.</p>
+</li>
+<li>
+<p>Select the <strong>System Administrator</strong> profile or your user profile from the displayed list in the Profiles column.</p>
+</li>
+<li>
+<p>Select the <strong>Webex Contact Center Task Layout</strong> from the <strong>Page Layout To Use</strong> drop-down list on top.</p>
+</li>
+<li>
+<p>Click <strong>Save</strong> to assign the Custom Task Layout.</p>
+</li>
+</ul>
+<h2 id="part-4-reports">Part 4: Reports</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/89bdbffa-ee60-4f82-b6ec-ac5b3c46dff3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 4 - Reports</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="webexcc-salesforce-desktop-report-view">WebexCC Salesforce Desktop Report View</h3>
+<ul>
+<li>
+<p>In Salesforce, click <strong>App Launcher</strong> on top left and then choose <strong>Webex Contact Center</strong>.</p>
+</li>
+<li>
+<p>From the Navigation Apps drop-down list, select <strong>Reports</strong>.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> If Reports is not listed, click <strong>Edit</strong> &gt; <strong>Add More Items</strong> and add the <strong>Reports</strong>.</p>
+</blockquote>
+<ul>
+<li>To see all the existing reports, click <strong>All Reports</strong>.</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> There is a default call activity report that is configured alongwith Webex Contact Center app installation.</p>
+</blockquote>
+<h2 id="part-5-webexcc-salesforce-desktop-layout">Part 5: WebExCC Salesforce Desktop Layout</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/f5b8bc81-87b1-48e9-91b2-b2df8c090913"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 5 - WebexCC Salesforce Custom Desktop Layout</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="webexcc-salesforce-desktop-layout-configuration">WebexCC Salesforce Desktop Layout Configuration</h3>
+<ul>
+<li>
+<p>Download the latest Custom Desktop Layout file from the <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/Salesforce" rel="noopener" target="_blank">Github Repo</a></p>
+</li>
+<li>
+<p>Save it on your machine as JSON file.</p>
+</li>
+<li>
+<p>Login to <a href="https://portal.wxcc-us1.cisco.com/portal/home.html" rel="noopener" target="_blank">Webex Contact Center Management Portal</a>.</p>
+</li>
+<li>
+<p>Go to <strong>Provisioning</strong> &gt; <strong>Desktop Layout</strong> &gt; <strong>New Layout</strong>.</p>
+</li>
+<li>
+<p>Enter Name and Description for the desktop layout.</p>
+</li>
+<li>
+<p>Add the <strong>Teams</strong> to the Desktop layout. Only the agents associated with that team will get the Salesforce Desktop Layout.</p>
+</li>
+<li>
+<p>Upload the custom desktop layout file saved earlier.</p>
+</li>
+<li>
+<p>Click <strong>Save</strong>. This will create a Custom Desktop Layout in Webex Contact Center.</p>
+</li>
+</ul>
+<h2 id="part-6-test-webex-contact-center-agent-desktop-for-salesforce">Part 6: Test Webex Contact Center Agent Desktop for Salesforce</h2>
+<h3 id="call-center-definition-file---advanced-configurations">Call Center Definition File - Advanced Configurations</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/77eb5100-9fe6-4fae-ba9f-b6dca835e613"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 6(a) - Call Center Definition File - Advanced Configurations</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<ul>
+<li>This document covers customization of each field of call center definition file, its description and possible values :
+<a href="https://help.webex.com/en-us/article/nhxw7kfb/Integrate-Webex-Contact-Center-with-Salesforce#Cisco_Reference.dita_053158ba-52cb-437e-9243-64d28a3c9845" rel="noopener" target="_blank">Integrate Webex Contact Center with Salesforce</a></li>
+</ul>
+<h3 id="login-to-salesforce-agent-desktop-and-make-a-test-call">Login to Salesforce Agent Desktop and Make a Test Call</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/ad3757df-3eff-49bb-b2c8-a1ec6f9899c3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>PART 6(b) - Test Webex Contact Center Salesforce Agent Desktop</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>On Salesforce page, click on <strong>App Launcher</strong> icon on top left and then click on <strong>Webex Contact Center</strong>.</p>
+</li>
+<li>
+<p>On the bottom left, click on <strong>Phone</strong> and then on <strong>Sign In</strong>.</p>
+</li>
+<li>
+<p>Sign in to Webex Contact Center Agent Desktop using agent credentials. This agent user needs to be part of the same team with which we had associated the Desktop Layout previously.</p>
+</li>
+<li>
+<p>Make sure the agent is in available state and make a test call to your EP.</p>
+</li>
+<li>
+<p>Upon accepting the call, you should be able to see a screenpop as per the configurations in the Call Center Definiton file.</p>
+</li>
+<li>
+<p>A Phone Call Activity Record will be created for every call and will be associated with the Salesforce Record.</p>
+</li>
+</ul>
+<h2 id="microsoft-dynamics-365-integration">Microsoft Dynamics 365 integration</h2>
+<h3 id="pre-requisites-1">Pre-requisites</h3>
+<ol>
+<li>Administrator access to the organization on <a href="https://admin.webex.com/" rel="noopener" target="_blank">Control Hub</a> and <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Webex Contact Center Management Portal</a>.</li>
+<li>An agent account with access to <a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Agent Desktop</a>.</li>
+<li>An MS Dynamics Sales instance. For the details, refer the next section <a href="#optional-start-microsoft-dynamics-trial">Start Microsoft Dynamics Trial</a></li>
+<li>Access to the <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/MS%20Dynamics" rel="noopener" target="_blank">Webex Contact Center Desktop Layout for Microsoft Dynamics</a> JSON.</li>
+<li>Lab 2 (IVR Contact Routing) completed.</li>
+</ol>
+<h2 id="optional-start-microsoft-dynamics-trial">Optional: Start Microsoft Dynamics Trial</h2>
+<h3 id="step-1--create-dynamics-365-sales-account">Step 1 : Create Dynamics 365 Sales account</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/e2f95e82-93ab-4175-982f-339c9c8a05f3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Start Microsoft Dynamics Trial</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Navigate to <a href="https://dynamics.microsoft.com/en-us/dynamics-365-free-trial/" rel="noopener" target="_blank">Dynamics 365 Free Trial</a> website</p>
+</li>
+<li>
+<p>Scroll down and click on <strong>Try for free</strong> under “Dynamics 365 Sales”.</p>
+</li>
+<li>
+<p>Enter your email address at “Let’s get started” page and press <strong>Start your free trial</strong> button.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> If there is a notification about using work account, click on <strong>set up</strong> link to create new account. Then follow the wizard.</p>
+</blockquote>
+<ul>
+<li>
+<p>To verify your email address, click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>In the next window, click <strong>Create account</strong>.</p>
+</li>
+<li>
+<p>Create a password and click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Create a password and click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Enter the security code that you have received in your email to verify and click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Complete the form with your personal details and click <strong>Next</strong> to continue.</p>
+</li>
+<li>
+<p>Complete the next form with your organization details and click <strong>Save</strong>.</p>
+</li>
+<li>
+<p>Next, enter any random number when asked for “Tax ID or PAN registeration number” and click <strong>Save</strong>.</p>
+</li>
+<li>
+<p>On the next page, click on <strong>Launch Trial</strong> to open your Dynamics 365 trial account.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> Do not log out / refresh the browser at this point (without getting Microsoft-created user account details).</p>
+</blockquote>
+<h3 id="step-2--get-microsoft-created-user-account-details-and-login-to-power-platform-admin-center">Step 2 : Get Microsoft-created user account details and Login to Power Platform Admin center</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/a03c6589-4d5d-49f8-a4d8-92c8cf7d14b3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Start Microsoft Dynamics Trial, Part 2</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>In your Dynamics 365 trial account, click on the gear icon on the top right corner to go to <strong>Settings</strong> and then select <strong>Personalization Settings</strong> from the list.</p>
+</li>
+<li>
+<p>In the pop-up window, scroll down to the end and click on <strong>user information</strong> hyperlink. This will open user details in a new browser window.</p>
+</li>
+<li>
+<p>Copy and save the <strong>User Name</strong> displayed on that page. This user is created by microsoft and has microsoft domain added in the user name.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> If you see your email ID in the user name, wait for sometime. It may take upto 20 minutes to update the Microsoft-created user details there.</p>
+</blockquote>
+<ul>
+<li>
+<p>Next step is to Sign in to <a href="https://admin.powerplatform.microsoft.com" rel="noopener" target="_blank">Power Platform Admin Center</a> with the user name we got from the last step and click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Since we do not have the password of this user yet, click <strong>Forgot my password</strong> and follow the wizard to create a new password.</p>
+</li>
+<li>
+<p>After creating the new password, click on <strong>Sign in with your new password</strong></p>
+</li>
+<li>
+<p>Enter the user name and password to login to <strong>Power Platform Admin center</strong></p>
+</li>
+<li>
+<p>Click on <strong>Environments</strong> from the left side navigation bar. You should be able to see a <strong>Sales Trial</strong> environment created with the Type - <strong>Trial (subscription-based)</strong></p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> If you do not see Trial (subscription-based) enviornment created, follow the below steps to create one :</p>
+<ul>
+<li>Under <strong>Environments</strong>, click on <strong>New</strong> button on the top.</li>
+<li>In “New environment” dialog enter “Name”, choose “Region”, “Type” should be “Trial (subscription-based)” and press <strong>Next</strong>.</li>
+<li>Choose “Language”, “Currency”. <strong>Toggle Dynamics 365 apps to enable it.</strong> Do not choose any apps to automatically deploy and press <strong>Save</strong> to create an environment.</li>
+<li>Use <strong>Refresh</strong> button at the top of “Environments” page and wait untill the status of new envornment is changed to “Ready”.</li>
+</ul>
+</blockquote>
+<h2 id="part-1-install-applications-for-ms-dynamics-365-environment">Part 1: Install applications for MS Dynamics 365 environment</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/e2e20b2c-cf18-48b5-bfb8-b2dbdde07823"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Install Channel Integration Framework from AppSource</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="install-channel-integration-framework-from-appsource">Install Channel Integration Framework from AppSource</h3>
+<ul>
+<li>
+<p>Sign into <a href="https://admin.powerplatform.microsoft.com" rel="noopener" target="_blank">Microsoft Power Platform Admin Center</a>.</p>
+</li>
+<li>
+<p>Go to “Environments” and click on the environment named <strong>Sales Trial</strong>.</p>
+</li>
+<li>
+<p>Click on <strong>Dynamics 365 apps</strong> link under “Resources” section of your environment.</p>
+</li>
+<li>
+<p>Click on <strong>Open AppSource</strong> at the top of the apps page.</p>
+</li>
+<li>
+<p>Search for “channel” on the AppSource page and choose <strong>Dynamics 365 Channel Integration Framework</strong> from the list.</p>
+</li>
+<li>
+<p>Press <strong>Get it now</strong> button on the app page to install it.</p>
+</li>
+<li>
+<p>Sign into AppSource if needed using your username (with microsoft doamin in it). Then press <strong>Get it now</strong> on the app page one more time.</p>
+</li>
+<li>
+<p>Choose the “Sales Trial” environment, tick both checkboxes and press <strong>Install</strong> button to start the installation.</p>
+</li>
+<li>
+<p>Use <strong>Refresh</strong> button at the top of “Dynamics 365 apps” page and wait untill the status of “Dynamics 365 Channel Integration Framework” app is changed to “Installed”.</p>
+</li>
+</ul>
+<h3 id="install-cisco-webex-contact-center-for-microsoft-dynamics-from-appsource">Install Cisco Webex Contact Center for Microsoft Dynamics from AppSource</h3>
+<ul>
+<li>
+<p>Click on <strong>Open AppSource</strong> at the top of the apps page one more time in order to navigate to AppSource.</p>
+</li>
+<li>
+<p>Search for “webex” on the AppSource page and choose <strong>Webex Contact Center for Microsoft Dynamics</strong> from the list.</p>
+</li>
+<li>
+<p>Press <strong>Get it now</strong> button on the app page to install it.</p>
+</li>
+<li>
+<p>Select an environment, tick both checkboxes and press <strong>Install</strong> button to start the installation.</p>
+</li>
+<li>
+<p>Use <strong>Refresh</strong> button at the top of “Dynamics 365 apps” page and wait untill the status of “Cisco Webex Contact Center for Microsoft Dynamics” app is changed to “Installed”.</p>
+</li>
+</ul>
+<h2 id="part-2-configure-applications-for-ms-dynamics-365-environment">Part 2: Configure applications for MS Dynamics 365 environment</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/39a8b835-0ed7-4ed3-97c3-26fb1c6d35f3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Configure Channel Integration Framework</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="configure-channel-integration-framework">Configure Channel Integration Framework</h3>
+<ul>
+<li>
+<p>Sign into <a href="https://admin.powerplatform.microsoft.com" rel="noopener" target="_blank">Microsoft Power Platform Admin Center</a>.</p>
+</li>
+<li>
+<p>Go to “Environments” and click on the environment named <strong>Sales Trial</strong></p>
+</li>
+<li>
+<p>Click on <strong>Open Environment</strong> at the top of the environment page.</p>
+</li>
+<li>
+<p>Choose <strong>Channel Integration Framework</strong> on the page with published apps.</p>
+</li>
+<li>
+<p>Press <strong>New</strong> button at the top of “Channel Providers” page to create a new channel provider.</p>
+</li>
+<li>
+<p>Complete channel provider configuration by providing the following details:</p>
+</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter Name</th>
+<th>Parameter Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Webex Contact Center</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Webex Contact Center</td>
+</tr>
+<tr>
+<td>Channel URL</td>
+<td>https://desktop.wxcc-us1.cisco.com</td>
+</tr>
+<tr>
+<td>Enable Outbound Communication</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Channel Order</td>
+<td>1</td>
+</tr>
+<tr>
+<td>API version</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Trusted Domain</td>
+<td>https://desktop.wxcc-us1.cisco.com</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p>Select “Customer Services Hub” as Unified Interface Apps for the Channel.</p>
+</li>
+<li>
+<p>Select the relevant roles for the channel.</p>
+</li>
+<li>
+<p>Press “Save &amp; Close” button at the top of the page to save changes.</p>
+</li>
+</ul>
+<h3 id="create-custom-desktop-layout-file">Create Custom Desktop Layout file</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/f41ce761-8672-41dd-b286-e18a1fba4913"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Create Desktop Layout file</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Sign into <a href="https://admin.powerplatform.microsoft.com" rel="noopener" target="_blank">Microsoft Power Platform Admin Center</a>.</p>
+</li>
+<li>
+<p>Go to “Environments” and click on the environment named <strong>Sales Trial</strong></p>
+</li>
+<li>
+<p>Note down the “Environment URL” under “Details” section. For example: <strong>https://org2a50d69e.crm11.dynamics.com/</strong> <br/>
+We will need it while creating Custom Desktop Layout JSON file.</p>
+</li>
+<li>
+<p>Navigate to <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/MS%20Dynamics" rel="noopener" target="_blank">MS Dynamics Layout</a> page.</p>
+</li>
+<li>
+<p>Click on “MSDynamics_Desktop_xxxxx.json” file. Copy the contents of the file, paste it in any text editor.</p>
+</li>
+<li>
+<p>Find “hostname” key and replace the value of this key by Environment URL which you noted before. For example:</p>
+</li>
+</ul>
+<pre class="code" data-lang="plaintext"><code>"hostName":"https://org2a50d69e.crm11.dynamics.com/"
+</code></pre>
+<ul>
+<li>Save the file with .json extension. For example, <strong>MSDynamics_Desktop.json</strong></li>
+</ul>
+<h3 id="upload-custom-desktop-layout-to-webex-contact-center-management-portal">Upload Custom Desktop Layout to Webex Contact Center Management Portal</h3>
+<ul>
+<li>
+<p>Sing into <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Webex Contact Center Managemnt Portal</a> of your lab pod.</p>
+</li>
+<li>
+<p>Go to <strong>Provisioning</strong> -&gt; <strong>Desktop Layout</strong> and press <strong>New Layout</strong> button.</p>
+</li>
+<li>
+<p>Enter layout name (for example, “MS Dynamics 365”), press “Upload” and choose JSON file you have created above. Once file is uploaded, make sure it is validated successfully.</p>
+</li>
+<li>
+<p>Click on “Teams” row and choose one or more teams.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> The agent you will use to test the integration with Dynamics 365 must be the part of the team chosen above.</p>
+</blockquote>
+<ul>
+<li>Press <strong>Save</strong> to create the layout. Once layout is created make sure it is “Active”.</li>
+</ul>
+<h3 id="update-security-policy-on-control-hub">Update Security Policy on Control Hub</h3>
+<ul>
+<li>
+<p>Sign into <a href="https://admin.webex.com/" rel="noopener" target="_blank">Webex Control Hub</a> of your lab pod.</p>
+</li>
+<li>
+<p>Go to <strong>Contact Center</strong> -&gt; <strong>Settings</strong> -&gt; <strong>Security</strong> and scroll down to “Content Secuity Policy Allowed List”.</p>
+</li>
+<li>
+<p>If the <strong>*.dynamics.com</strong> value is not added, paste it into the text field and press <strong>Add</strong> button. Make sure the value has been added.</p>
+</li>
+</ul>
+<h2 id="part-3-test-webex-contact-center-agent-desktop-for-ms-dynamics-365">Part 3: Test Webex Contact Center Agent Desktop for MS Dynamics 365</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/9e5991cb-f16e-4f54-94ef-839d27916d63"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Sign into Webex Contact Center for Microsoft Dynamics 365</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="sign-into-webex-contact-center-for-microsoft-dynamics-365">Sign into Webex Contact Center for Microsoft Dynamics 365</h3>
+<ul>
+<li>
+<p>Sign into <a href="https://admin.powerplatform.microsoft.com" rel="noopener" target="_blank">Microsoft Power Platform Admin Center</a>.</p>
+</li>
+<li>
+<p>Go to “Environments” and click on the environment named <strong>Sales Trial</strong></p>
+</li>
+<li>
+<p>Click on <strong>Open Environment</strong> at the top of the environment page to see the list of published apps on the Apps page.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> If you are forwarded to Channel Integration Framework page intead of Apps page, just click on <strong>Channel Integration Framework</strong> link at the top of the page near “Dynamics 365” title. Then you will see Apps page with the list of published apps.</p>
+</blockquote>
+<ul>
+<li>
+<p>Click on “Customer Service Hub” app and you will be redirected to Dashboards tab of Customer Service Hub.</p>
+</li>
+<li>
+<p>Click on the icon on the right side bar to open the embedded <strong>Webex Contact Center</strong> app inside the Dynamics CRM.</p>
+</li>
+<li>
+<p>Press <strong>Sign In</strong> button and provide agent credentials in a new browser tab.</p>
+</li>
+<li>
+<p>Once authentication is completed, provide “Dial Number” / “Extension” and choose the proper team within “Webex Contact Center” app.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> This team must have the Custom Desktop Layout for Dynamics 365 applied in Webex Contact Center Management Portal in the previous part of this lab.</p>
+</blockquote>
+<ul>
+<li>Make agent “Available” by selecting corresponding state.</li>
+</ul>
+<h3 id="create-new-contact-record-in-ms-dynamics">Create new contact record in MS Dynamics</h3>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> You may create new contact record in Dynamics 365 to test the scenario when calling number matches phone number of the contact.</p>
+</blockquote>
+<ul>
+<li>
+<p>Go to “Contacts” tab of Customer Service Hub and press “New” button at the top to create new account.</p>
+</li>
+<li>
+<p>Complete contact form with the details:</p>
+<ul>
+<li>First Name</li>
+<li>Last name</li>
+<li>Mobile Phone (please enter calling number which you will use to make test call to Webex Contact Center later)</li>
+</ul>
+</li>
+<li>
+<p>Press “Save &amp; Close” button to save the contact.</p>
+</li>
+</ul>
+<h3 id="make-inbound-test-calls">Make inbound test calls</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/b834ac8b-d54f-444e-b077-4be1569d6be3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Make inbound test calls</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Initiate a call from the calling number which matches the one configured under new contact created on the previous step.</p>
+</li>
+<li>
+<p>Answer the call by the agent. You should see the screen pop with the details of new contact created above.</p>
+</li>
+<li>
+<p>Answer the call and wait few seconds. Then hang up and wrap-up the call.</p>
+</li>
+<li>
+<p>You should see an activity record created with call details captured within MS Dynamics. “Call From” must be pre-populated with contact name.</p>
+</li>
+<li>
+<p>Initiate one more call from calling number which does not match any contact in MS Dynamics and compare the behavior.</p>
+</li>
+<li>
+<p>Answer the call by the agent. You should see the screen pop with “No results found” notification.</p>
+</li>
+<li>
+<p>Answer the call and wait few seconds. Then hang up and wrap-up the call.</p>
+</li>
+<li>
+<p>You should see an activity record created with call details captured within MS Dynamics. “Call From” must be empty.</p>
+</li>
+<li>
+<p>Go to “Activities” and you should see both records created after the calls.</p>
+</li>
+</ul>
+<h2 id="service-now-integration">Service Now integration</h2>
+<h3 id="pre-requisites-2">Pre-requisites</h3>
+<ol>
+<li>Administrator access to the organization on <a href="https://admin.webex.com/" rel="noopener" target="_blank">Control Hub</a> and <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Webex Contact Center Management Portal</a>.</li>
+<li>An agent account with access to <a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Agent Desktop</a>.</li>
+<li>Service Now instance. For the details, refer the next section <a href="#optional-start-service-now-trial">Start Service Now Trial</a>.</li>
+<li>Access to the <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/ServiceNow" rel="noopener" target="_blank">Webex Contact Center Desktop Layout for Service Now</a> JSON.</li>
+<li>Lab 2 (IVR Contact Routing) completed.</li>
+</ol>
+<blockquote class="callout callout-tip">
+<h5 id="note-">NOTE :</h5>
+<p class="block-tip">This lab is for Developer Instances only. For Licensed Instances, please refer :
+<br/> https://help.webex.com/en-us/article/54vvw/Integrate-Webex-Contact-Center-with-ServiceNow » Integrate tab » Install ServiceNow for licensed enterprise instances.</p>
+</blockquote>
+<h2 id="optional-start-service-now-trial">Optional: Start Service Now Trial</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/63aeb2e0-4503-4df8-bd6e-ff045dcd66e3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Servicenow CRM Trial Account</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<ul>
+<li>
+<p>Navigate to <a href="https://developer.servicenow.com" rel="noopener" target="_blank">Service Now Developer Portal</a>.</p>
+</li>
+<li>
+<p>Click on <strong>Sign up and Start Building</strong>.</p>
+</li>
+<li>
+<p>Fill the form with requested information. Accept the <strong>Terms and Conditions</strong> check box and click on <strong>Sign Up</strong>.</p>
+</li>
+<li>
+<p>Verify the account by clicking on the verification link received on the email.</p>
+</li>
+<li>
+<p>Now, login to the developer portal.</p>
+</li>
+<li>
+<p>Click on <strong>Request Instance</strong> button and select the appropriate region to request for a Personal Development Instance (PDI).</p>
+</li>
+<li>
+<p>You will be on waitlist for the instance. You will get an email once an instance is assigned to you.</p>
+</li>
+</ul>
+<h2 id="part-1-install-the-openframe-interface">Part 1: Install the OpenFrame Interface</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/1ff4a677-bf6e-4de0-94cb-426ac75431c3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Install the OpenFrame Interface</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Sign in to your ServiceNow developer portal.</p>
+</li>
+<li>
+<p>From the <strong>Filter navigator</strong> at the upper left side of the window, navigate to <strong>Plugins</strong>.</p>
+</li>
+<li>
+<p>Scroll down and search for <strong>Openframe</strong> plugin.</p>
+</li>
+<li>
+<p>Click on <strong>Install</strong> button to install the Openframe plugin.</p>
+</li>
+<li>
+<p>In the Activate Plugin dialog box, click on <strong>Activate</strong> button.</p>
+</li>
+<li>
+<p>Once the plugin activation is completed, click on <strong>Close &amp; Reload Form</strong> button.</p>
+</li>
+<li>
+<p>To verify the plugin activation, from the <strong>Filter navigator</strong> at the upper left side of the window, search for OpenFrame.
+If you are able to see OpenFrame » Configurations listed there, the plugin installation is verified.</p>
+</li>
+</ul>
+<h2 id="part-2-commit-the-update-set--edit-system-properties">Part 2: Commit the Update Set &amp; Edit System Properties</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/a65f5d73-a95f-4529-9d00-bc1cdc63dce3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Update Commit &amp; Editing System Properties</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="a-commit-the-update-set">a. Commit the Update Set</h3>
+<ul>
+<li>
+<p>Navigate to <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/ServiceNow" rel="noopener" target="_blank">Github page</a> to download the latest System Update Set XML file.</p>
+</li>
+<li>
+<p>Save the file <strong>webexcc-servicenow-update-setv(X).xml</strong> on your machine.</p>
+</li>
+<li>
+<p>On your ServiceNow Developer Instance, from the <strong>Filter navigator</strong> at the upper left side of the window, navigate to System Update Sets » <strong>Update Sets to Commit</strong>.</p>
+</li>
+<li>
+<p>Click the <strong>Import Update Set from XML</strong> link.</p>
+</li>
+<li>
+<p>Click <strong>Choose File</strong>, select the System Update Set XML file saved from the previous step, and click on <strong>Upload</strong>.</p>
+</li>
+<li>
+<p>The update set appears in the Retrieved Update Sets list and is in the Loaded state. Click the <strong>Update Set File Name (link)</strong> to open the Update Set.</p>
+</li>
+<li>
+<p>Click <strong>Preview Update Set</strong> to check the update set for any issues.</p>
+</li>
+<li>
+<p>Click <strong>Close</strong> on the dialog box once preview is completed.</p>
+</li>
+<li>
+<p>Click on <strong>Commit Update Set</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Close</strong> on the dialog box once Update Set Commit is completed.</p>
+</li>
+</ul>
+<h3 id="b-edit-system-properties">b. Edit System Properties</h3>
+<ul>
+<li>
+<p>In the <strong>Filter navigator</strong> at the upper left side of the window, type <strong>sys_properties.list</strong> and press enter.</p>
+</li>
+<li>
+<p>On the System Properties page, search for <strong>agentdesktop_url</strong> and click on it to open.</p>
+</li>
+<li>
+<p>In the value field, enter the URL for the <strong>Webex Contact Center Agent Desktop</strong> according to the region of operation.</p>
+<ul>
+<li>North America: https://desktop.wxcc-us1.cisco.com</li>
+<li>UK: https://desktop.wxcc-eu1.cisco.com</li>
+<li>EU: https://desktop.wxcc-eu2.cisco.com</li>
+<li>APJC: https://desktop.wxcc-anz1.cisco.com</li>
+</ul>
+</li>
+<li>
+<p>Click on <strong>Update</strong> to save the changes.</p>
+</li>
+</ul>
+<h3 id="c-optional--change-the-activity-table-name">c. Optional : Change the Activity Table Name</h3>
+<ul>
+<li>
+<p>In the <strong>Filter navigator</strong> at the upper left side of the window, type <strong>sys_properties.list</strong> and press enter.</p>
+</li>
+<li>
+<p>On the System Properties page, search for <strong>webexccactivitytable</strong> and click on it to open.</p>
+</li>
+<li>
+<p>Change the value field as required. Click on <strong>Update</strong> to save the changes.</p>
+</li>
+</ul>
+<h3 id="d-optional--add-user-groups">d. Optional : Add User Groups</h3>
+<ul>
+<li>
+<p>In the <strong>Filter navigator</strong> at the upper left side of the window, navigate to <strong>Groups</strong> under System Security.</p>
+</li>
+<li>
+<p>Create a new user group or use an existing one.</p>
+</li>
+<li>
+<p>Click on the User Group Name to open it. Click on <strong>Edit</strong> button.</p>
+</li>
+<li>
+<p>Search for <strong>sn_openframe_user</strong> under Collection and move it to your user group.</p>
+</li>
+<li>
+<p>Click on <strong>Save</strong>.</p>
+</li>
+</ul>
+<h2 id="part-3-openframe-configurations-and-service-now-desktop-layout-setup">Part 3: OpenFrame Configurations and Service Now Desktop Layout setup</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/9475bd0b-4445-4ee5-8baa-601f52be2cc3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>OpenFrame Configuration and Desktop layout setup</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="a-openframe-configurations">a. OpenFrame Configurations</h3>
+<ul>
+<li>From the <strong>Filter navigator</strong>, navigate to OpenFrame » Configurations.</li>
+<li>Click <strong>New</strong>.</li>
+<li>Enter the following values in the form:</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter Name</th>
+<th>Parameter Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Webex Contact Center Desktop</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Webex Contact Center</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>550 (Recommended)</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>600 (Recommended)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p>To the right of the URL field, click on the <strong>Lock button</strong> and add <strong>agentdesktop.do</strong> as the URL.</p>
+</li>
+<li>
+<p>Click <strong>Submit</strong>.</p>
+</li>
+</ul>
+<h3 id="b-service-now-desktop-layout-setup">b. Service Now Desktop Layout setup</h3>
+<ul>
+<li>
+<p>Navigate to <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/ServiceNow" rel="noopener" target="_blank">Github page</a> to download the latest Desktop Layout file.</p>
+</li>
+<li>
+<p>Click on <strong>ServiceNow_Desktop_xxxxx.jso</strong> file. Copy the contents of the file, paste it in any text editor.</p>
+</li>
+<li>
+<p>Update the properties in the Desktop Layout file, if required. Save the file with <strong>.json extension</strong>.</p>
+</li>
+<li>
+<p>Sign into <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Webex Contact Center Management Portal</a>.</p>
+</li>
+<li>
+<p>Go to Provisioning -&gt; Desktop Layout and press <strong>New Layout</strong> button.</p>
+</li>
+<li>
+<p>Enter layout name (for example, “ServiceNow Desktop Layout”), press <strong>Upload</strong> and choose JSON file created in the previous step. Once the file is uploaded, make sure it is validated successfully.</p>
+</li>
+<li>
+<p>Click on “Teams” row and choose one or more teams.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> The agent, you will use to test the integration with Service Now, must be the part of the team chosen above.</p>
+</blockquote>
+<ul>
+<li>Press <strong>Save</strong> to create the layout. Once the layout is created make sure it is “Active”.</li>
+</ul>
+<h2 id="part-4-test-webex-contact-center-service-now-agent-desktop">Part 4: Test Webex Contact Center Service Now Agent Desktop</h2>
+<h3 id="a-make-an-inbound-test-call-from-a-number-not-registered-in-servicenow-crm">a. Make an inbound test call from a number NOT registered in ServiceNow CRM</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/c6630fe1-ba1b-47aa-ac99-40418126efe3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Test Inbound Calls Part 1 (Updated 2nd May)</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>From the <strong>Filter navigator</strong>, navigate to <strong>Agent Workspace Home</strong>.</p>
+</li>
+<li>
+<p>Click on the phone icon on the bottom left corner and then on <strong>Sign In</strong>.</p>
+</li>
+<li>
+<p>Sign in to Webex Contact Center Agent Desktop using agent credentials. This agent user needs to be part of the same team with which we had associated the Desktop Layout previously.</p>
+</li>
+<li>
+<p>Make sure the agent is in available state and make a test call to your EP.</p>
+</li>
+<li>
+<p>Upon accepting the call, you should be able to see the screenpop with a <strong>new interaction</strong> created.</p>
+</li>
+<li>
+<p>“Opened For” field in the interaction will be blank as there is no matching customer record.</p>
+</li>
+<li>
+<p><strong>Activity details</strong> can be seen in the second vertical section and will be updated with the interaction.</p>
+</li>
+<li>
+<p>If required, an incident can be created by clicking on the <strong>Create Incident</strong> button on the top right corner of the page.</p>
+</li>
+<li>
+<p>Now hang up and wrap-up the call.</p>
+</li>
+</ul>
+<h3 id="b-make-an-inbound-test-call-from-a-number-registered-in-servicenow-crm">b. Make an inbound test call from a number registered in ServiceNow CRM</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/5718590a-f798-4155-bc9f-55c3a24db0b3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Test Inbound Calls Part 2</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> To create a new user, login to the Developer Portal.</p>
+<p>Navigate to Users (under System Security) and click on New button.</p>
+</blockquote>
+<ul>
+<li>
+<p>From the <strong>Filter navigator</strong>, navigate to <strong>Agent Workspace Home</strong>.</p>
+</li>
+<li>
+<p>Click on the phone icon on the bottom left corner and then on <strong>Sign In</strong>.</p>
+</li>
+<li>
+<p>Sign in to Webex Contact Center Agent Desktop using agent credentials. This agent user needs to be part of the same team with which we had associated the Desktop Layout previously.</p>
+</li>
+<li>
+<p>Make sure the agent is in available state and make a test call to your EP.</p>
+</li>
+<li>
+<p>Upon accepting the call, you should be able to see the screenpop with a <strong>new interaction</strong> created.</p>
+</li>
+<li>
+<p>The interaction will be mapped with the matching customer record and “Opened For” field will be pre-populated with the customer name.</p>
+</li>
+<li>
+<p><strong>Activity details</strong> can be seen in the second vertical section and will be updated with the interaction.</p>
+</li>
+<li>
+<p>If required, an incident can be created by clicking on the <strong>Create Incident</strong> button on the top right corner of the page.</p>
+</li>
+<li>
+<p>Now hang up and wrap-up the call.</p>
+</li>
+</ul>
+<h2 id="zendesk-integration">Zendesk integration</h2>
+<h3 id="pre-requisites-3">Pre-requisites</h3>
+<ol>
+<li>Administrator access to the organization on <a href="https://admin.webex.com/" rel="noopener" target="_blank">Control Hub</a> and <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Webex Contact Center Management Portal</a>.</li>
+<li>An agent account with access to <a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Agent Desktop</a>.</li>
+<li>Zendesk instance. For the details, refer the next section <a href="#optional-start-zendesk-trial">Start Zendesk Trial</a>.</li>
+<li>Access to the <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/Zendesk" rel="noopener" target="_blank">Webex Contact Center Desktop Layout for Zendesk</a> JSON.</li>
+<li>Lab 2 (IVR Contact Routing) completed.</li>
+</ol>
+<h2 id="optional-start-zendesk-trial">Optional: Start Zendesk Trial</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/df78bfe5-195d-48c3-bb82-4cf4346ecf33"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Start Zendesk Trial</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<blockquote class="callout callout-tip">
+<h5 id="note--1">NOTE :</h5>
+<p class="block-tip">Zendesk free trial is valid for 14 days only. So, you need to complete the configuration and all tests within this time frame.</p>
+</blockquote>
+<ul>
+<li>
+<p>Navigate to <a href="https://www.zendesk.com/" rel="noopener" target="_blank">Zendesk</a> website.</p>
+</li>
+<li>
+<p>Click on <strong>Free Trial</strong> on the main page of the website.</p>
+</li>
+<li>
+<p>Enter your email address at “Start your free Zendesk trial” page.</p>
+</li>
+<li>
+<p>Provide your First Name, Last Name, Phone number and Job title on the second step of the wizard and press <strong>Next</strong> button.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> The phone number is mandatory, but it is not used for any kind of verification, authentication or authorization. Thus you may provide any number.</p>
+</blockquote>
+<ul>
+<li>
+<p>On the last step of the wizard fill in the following fields:</p>
+<ul>
+<li>Company Name</li>
+<li>Number of employees</li>
+<li>Purpose of the account</li>
+<li>Zendesk subdomain</li>
+</ul>
+<p>Then choose Language, enter new Password and click on <strong>Complete trial signup</strong>.</p>
+</li>
+<li>
+<p>You should receive an email saying <strong>Welcome to Zendesk: Verify your email</strong>. Click on <strong>Verify your account</strong>.</p>
+</li>
+<li>
+<p>You will be redirected to <strong>Improve your trial experience</strong> page, select any answer or Click on <strong>No thanks</strong> button to proceed.</p>
+</li>
+<li>
+<p>You will be taken to your Zendesk instance.</p>
+</li>
+</ul>
+<h2 id="part-1-install-webex-contact-center-application-on-zendesk-instance">Part 1: Install Webex Contact Center application on Zendesk instance</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/5f58f249-f316-4ec3-9d98-2be79781d2e3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Install Webex Contact Center application on Zendesk instance</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="install-webex-contact-center-application-for-zendesk-from-marketplace">Install Webex Contact Center application for Zendesk from Marketplace</h3>
+<ul>
+<li>
+<p>Sign into your Zendesk instance. URL should have format - <strong>https://&lt; your-zendesk-subdomain &gt;.zendesk.com</strong>
+(This is the same page where you were at the end of last section)</p>
+</li>
+<li>
+<p>Once signed into Zendesk, click on “Admin” icon (gear icon at the bottom of the vertical menu bar on the left). Then click on <strong>Go to Admin Center</strong></p>
+</li>
+<li>
+<p>You will be routed to the admin portal. Now, click on <strong>Apps and integrations</strong>. Then click on <strong>Marketplace</strong>.
+Zendesk Marketplace will be opened in a new tab of the web browser.</p>
+</li>
+<li>
+<p>Search for “Webex” on Marketplace and click on <strong>Webex Contact Center</strong> application.</p>
+</li>
+<li>
+<p>Click on <strong>Install</strong> on the page of “Webex Contact Center” application. Then choose an account to install this app from drop-down list (Since you have already created Zendesk instance, you should be able to see your account name in the list) and click on “Install” one more time. You will be redirected to “Zendesk Admin Center” for the app installation.</p>
+</li>
+<li>
+<p>The URL for “AgentDesktopHostUrl” is specific to your geographic location. By default, its value is <strong>https://desktop.wxcc-us1.cisco.com</strong>. Then scroll down and press “Install” button at the bottom of the page.</p>
+</li>
+<li>
+<p>You can set the height and width of the connector widget here or can customize it later.</p>
+</li>
+<li>
+<p>Wait few seconds until installation is completed and “Webex Contact Center” appears in the list of currently installed apps.</p>
+</li>
+</ul>
+<h2 id="part-2-configure-webex-contact-center-tenant-and-zendesk-instance">Part 2: Configure Webex Contact Center tenant and Zendesk instance</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/1dc62037-6473-4a65-9686-57d65a02a123"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Configure Webex Contact Center tenant and Zendesk instance</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="create-custom-desktop-layout-for-zendesk">Create Custom Desktop Layout for Zendesk</h3>
+<ul>
+<li>
+<p>Navigate to <a href="https://github.com/CiscoDevNet/webex-contact-center-crm-integrations/tree/main/Zendesk" rel="noopener" target="_blank">Zendesk Layout</a> GitHub page.</p>
+</li>
+<li>
+<p>Click on “Zendesk_Desktop_xxxxx.json” file. Copy the contents of the file, paste it in any text editor and save with .json extension. For example, <strong>Zendesk_Desktop.json</strong></p>
+</li>
+<li>
+<p>Sign into <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Webex Contact Center Management Portal</a> of your lab pod.</p>
+</li>
+<li>
+<p>Go to Provisioning -&gt; Desktop Layout and press <strong>New Layout</strong> button.</p>
+</li>
+<li>
+<p>Enter layout name (for example, “Zendesk Desktop Layout”), press <strong>Upload</strong> and choose JSON file you have created above. Once file is uploaded, make sure it is validated successfully.</p>
+</li>
+<li>
+<p>Click on “Teams” row and choose one or more teams.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> The agent, you will use to test the integration with Zendesk, must be the part of the team chosen above.</p>
+</blockquote>
+<ul>
+<li>Press <strong>Save</strong> to create the layout. Once layout is created make sure it is “Active”.</li>
+</ul>
+<h3 id="create-new-customer-in-zendesk">Create new Customer in Zendesk</h3>
+<ul>
+<li>
+<p>In Zendesk instance, click on “Customers” icon in the vertical menu bar on the left.</p>
+</li>
+<li>
+<p>Click on <strong>Add customer</strong> button. Provide the Customer Name and Email ID (optional) and press <strong>Add</strong> button.</p>
+</li>
+<li>
+<p>Customer will be created and its info page will be opened. Click on <strong>+add contact</strong> link on the left side and enter the calling number which you will use to make test call to Webex Contact Center.</p>
+</li>
+<li>
+<p>Go to “Customers” tab one more time to make sure new customer is successfully added. If you are unable to see the new customer there, just refresh the browser.</p>
+</li>
+</ul>
+<h2 id="part-3-test-webex-contact-center-agent-desktop-for-zendesk">Part 3: Test Webex Contact Center Agent Desktop for Zendesk</h2>
+<h3 id="sign-into-webex-contact-center-for-zendesk">Sign into Webex Contact Center for Zendesk</h3>
+<ul>
+<li>
+<p>Sign into your Zendesk instance.</p>
+</li>
+<li>
+<p>Click on Webex icon (grey square with Webex logo inside) at the top right corner of Zendesk window to launch embedded agent desktop in the CRM.</p>
+</li>
+<li>
+<p>Press <strong>Sign In</strong> button within “Webex Contact Center” app and provide agent credentials in the new browser tab.</p>
+</li>
+<li>
+<p>Once authentication is completed, provide “Dial Number” / “Extension” and choose proper team within “Webex Contact Center” app.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> This team must have the Custom Desktop Layout for Zendesk applied in Webex Contact Center Management Portal (covered in the previous part of this lab).</p>
+</blockquote>
+<ul>
+<li>Make the agent “Available” by selecting corresponding state.</li>
+</ul>
+<h3 id="a-make-inbound-test-call-from-a-number-registered-in-zendesk-crm">a. Make inbound test call from a number registered in Zendesk CRM</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/0bd7c450-020c-4187-b06f-b152ca8595e3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Call Test Part 1</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Initiate a call from the calling number which should be the same as the phone number of Zendesk customer created in the previous part of this lab.</p>
+</li>
+<li>
+<p>Answer the call on the agent’s end. You will be able to see the screen pop with the details of the customer created in the previous part of this lab and a new ticket will be created.</p>
+</li>
+<li>
+<p>“Requester” field of the ticket will be pre-populated with the customer’s name.</p>
+</li>
+<li>
+<p>Now hang up and wrap-up the call.</p>
+</li>
+<li>
+<p>The ticket that was created at the start of the call will be updated with call details after call wrap up.</p>
+</li>
+</ul>
+<h3 id="b-make-inbound-test-call-from-a-number-not-registered-in-zendesk-crm">b. Make inbound test call from a number NOT registered in Zendesk CRM</h3>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/b5e6a197-5389-4e35-93ba-418f5a5656d3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Call Test Part 2</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Initiate one more call from the calling number which does not match any customer in Zendesk and compare the behavior.</p>
+</li>
+<li>
+<p>Answer the call on the agent’s end. A new customer will be created and the customer details page will be opened as the screen pop. Also, a new ticket will be created.</p>
+</li>
+<li>
+<p>“Requester” field of the ticket will be pre-populated with the new customer’s name.</p>
+</li>
+<li>
+<p>Now hang up and wrap-up the call.</p>
+</li>
+<li>
+<p>The ticket that was created at the start of the call will be updated with call details after call wrap up.</p>
+</li>
+<li>
+<p>Click on “Views” icon on the vertical menu bar on the left. You should be able to see both the tickets created after making the test calls.</p>
+</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> For Custom Desktop Layout configurations, kindly check out <a href="https://help.webex.com/en-us/article/jg2krv/Integrate-Webex-Contact-Center-with-Zendesk#customize" rel="noopener" target="_blank">help.webex docs</a></p>
+</blockquote>
+<hr/>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="05-analyzer-deep-dive.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>05 · Analyzer Deep Dive</b></a><a class="foot-card foot-next" href="07-google-dialogflow-tts.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>07 · Google Dialogflow &amp; TTS</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

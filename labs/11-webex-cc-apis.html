@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 11 · Webex CC APIs | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Authenticate against the Webex Contact Center APIs and drive configuration and reporting programmatically.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 11 · Webex CC APIs | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="11-webex-cc-apis">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#all-new-webex-contact-center-apis-new-version" data-toc="all-new-webex-contact-center-apis-new-version">All New Webex Contact Center APIs (New Version)</a></li><li><a href="#introduction-to-the-new-webex-cc-apis" data-toc="introduction-to-the-new-webex-cc-apis">Introduction to the New Webex CC APIs</a></li><li><a href="#reporting-apis" data-toc="reporting-apis">Reporting APIs</a></li><li><a href="#call-recording-apis" data-toc="call-recording-apis">Call Recording APIs</a></li><li><a href="#configuration-apis" data-toc="configuration-apis">Configuration APIs</a></li><li><a href="#search-api" data-toc="search-api">Search API</a></li><li><a href="#agent-desktop-apis" data-toc="agent-desktop-apis">Agent Desktop APIs</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 11</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 11</span>
+        <span class="chip diff-hard">HARD</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">1 h 30 m · 9 sections · 6 recordings</span>
+      </div>
+      <h1>Webex CC APIs</h1>
+      <p class="lab-lede">Authenticate against the Webex Contact Center APIs and drive configuration and reporting programmatically.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="11-webex-cc-apis">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Mon, 19 Jun 2023</span>
+      </div>
+    </header>
+    
+    
+    <div class="prose" id="prose"><html><body>
+
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#introduction-to-the-new-webex-cc-apis">Introduction to the New Webex CC APIs</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#reporting-apis">Reporting APIs</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#call-recording-apis">Call Recording APIs</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#configuration-apis">Configuration APIs</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#search-api">Search API</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#agent-desktop-apis">Agent Desktop APIs</a></td>
+<td>Practical Lab</td>
+<td>MID</td>
+<td>25 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="introduction">Introduction</h2>
+<p><strong>Important:</strong> Changes to the API Lab.</p>
+<ul>
+<li>The New Webex Contact Center APIs are now available on <strong><a href="https://developer.webex-cx.com" rel="noopener" target="_blank">developer.webex-cx.com</a></strong> and use OAuth2 as opposed to One-time API Keys.</li>
+<li>The Legacy APIs (v1) are still available and are documented in the later section of this lab.</li>
+<li>The lab assumes that you will use the All New Webex Contact Center APIs which are documented below.</li>
+<li>For a quick start and overview, refer to the Overview / Quick start section.</li>
+</ul>
+<h2 id="all-new-webex-contact-center-apis-new-version">All New Webex Contact Center APIs (New Version)</h2>
+<h2 id="introduction-to-the-new-webex-cc-apis">Introduction to the New Webex CC APIs</h2>
+<blockquote class="callout">
+<p>This is the introduction video. It explains what API we have, what application and authorization mechanisms exist and how to get started.</p>
+</blockquote>
+<div class="video" data-src="https://www.youtube-nocookie.com/embed/EiCXsxX2EHI?rel=0"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>WxCC Lab #8 Part 1:Introduction to the New Webex Contact Center APIs and Sample Ap</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+<h3 id="1-walkthrough-of-auth-flow">1. Walkthrough of Auth Flow</h3>
+<ul>
+<li>
+<p>To develop applications with the new APIs, you must build an integration with Webex.</p>
+</li>
+<li>
+<p>See <strong><a href="https://developer.webex-cx.com/documentation/getting-started" rel="noopener" target="_blank">Contact Center Dev Portal Docs</a></strong> for all the details.</p>
+</li>
+</ul>
+<p>Here is a summary:</p>
+<p><strong>API Access- create an Integration</strong></p>
+<ul>
+<li>
+<p>The New  Webex Contact Center APIs are accessed by using Webex OAuth2</p>
+</li>
+<li>
+<p>Watch this <strong><a href="https://app.vidcast.io/share/b8b4de22-7322-45d3-ab9c-070b3a8ec1f3" rel="noopener" target="_blank">video</a></strong> to create an integration and run APIs on postman.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cisco.com/c/en/us/support/docs/contact-center/webex-contact-center/218418-configure-webex-contact-center-apis-with.html" rel="noopener" target="_blank">Steps</a></strong> to create an integration and use on postman</p>
+</li>
+<li>
+<p>OAuth2 by design, requires a client ID, clinet secret, callback URL(Redirect URL)</p>
+</li>
+<li>
+<p>Use the Client ID, Client Secret, Redirect URI (callback URL) to obtain access_token for your Org. Use the Access token to hit the API inside of the Authorization header.</p>
+</li>
+</ul>
+<p><code>Authorization: Bearer yourAccessToken</code></p>
+<ul>
+<li>Use the refresh_token before it expires to renew your access_token - and get a new set of Access and Refresh Tokens.</li>
+</ul>
+<p><code>By Default, the access_token is valid for 12 hours and the refresh token is valid for 60 days, however using another call for the refresh token will give you a new set of tokens. Maintaining this access is important for perpetual access. One can write a simple scheduler that performs this background refresh activity.</code></p>
+<p><strong>OAuth2 Mechanism - Implications</strong></p>
+<ul>
+<li>
+<p>With the OAuth2 support- Will require a “One Time Onboarding” User interface to obtain access to an org</p>
+</li>
+<li>
+<p>“Login with Webex” &gt; Button to access an org</p>
+</li>
+<li>
+<p>You will register an App with us and use it for N orgs</p>
+</li>
+<li>
+<p>Have each Org administrator login into your App at least once to   obtain the tokens</p>
+</li>
+<li>
+<p>This is a “Required Onboarding “ Process</p>
+</li>
+<li>
+<p>Once you obtain an Org’s access_token and refresh_token, you can access their data</p>
+</li>
+</ul>
+<p><strong>OAuth2 Access Token Flow</strong></p>
+<ul>
+<li>Your App redirects to authorize with Webex (GET)</li>
+</ul>
+<ol>
+<li>GET <code>https://webexapis.com/v1/authorize?client_id=______&amp;response_type=code&amp;redirect_uri=_https://your-app/auth___&amp;scope=cjp:config_read&amp;state=set_state_here</code></li>
+</ol>
+<ul>
+<li>Admin user COMPLETES login.Redirect back to your App (GET)</li>
+</ul>
+<ol>
+<li>GET https://your-app/auth?code=___unique_code_sent</li>
+</ol>
+<ul>
+<li>
+<p>Your App usess this code - API Endpoint - and then sends a POST request back to Webex</p>
+</li>
+<li>
+<p>Request Access Token AND/OR Refresh Tokens (POST)</p>
+</li>
+</ul>
+<ol>
+<li>POST https://webexapis.com/v1/access_token`
+application/x-www-form-urlencoded</li>
+</ol>
+<pre class="code" data-lang="javascript"><code>{"access_token":"ZDI3MGEyYzQtNmFlNS00NDNhLWFlNzAtZGVjNjE0MGU1OGZmZWNmZDEwN2ItYTU3",
+"expires_in":1209600,
+"refresh_token":"MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTEyMzQ1Njc4",
+"refresh_token_expires_in":7776000 }
+</code></pre>
+<blockquote class="callout">
+<p>Expiry in seconds and required x-www-form-urlencoded values include</p>
+</blockquote>
+<blockquote class="callout">
+<p>grant_type = <em>authorisation_code OR refresh_token</em></p>
+</blockquote>
+<blockquote class="callout">
+<p>client_id</p>
+</blockquote>
+<blockquote class="callout">
+<p>client_secret</p>
+</blockquote>
+<blockquote class="callout">
+<p>code</p>
+</blockquote>
+<blockquote class="callout">
+<p>redirect_uri</p>
+</blockquote>
+<h3 id="2-initial-setup-of-sample-app">2. Initial Setup of Sample App</h3>
+<ul>
+<li>
+<p>Login with the POD admin account to https://developer.webex-cx.com/.</p>
+</li>
+<li>
+<p>Go to &gt; Documentation &gt; API Reference.</p>
+</li>
+<li>
+<p>Follow the instructions in the video to request access to your sample app.</p>
+</li>
+<li>
+<p>The sample app is available here :<strong><a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/tree/main/app-auth-sample" rel="noopener" target="_blank">https://github.com/CiscoDevNet/webex-contact-center-api-samples/tree/main/app-auth-sample</a></strong></p>
+</li>
+<li>
+<p>Follow the instructions in the video to clone the repository and run the app.</p>
+</li>
+</ul>
+<h2 id="reporting-apis">Reporting APIs</h2>
+<blockquote class="callout">
+<p>In this video we will go through the developer portal and execute your first API calls through Postman.</p>
+</blockquote>
+<div class="video" data-src="https://www.youtube-nocookie.com/embed/CND6N_HpHs8?rel=0"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>WxCC Lab #4 Part 4:Reporting APIs</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+<ul>
+<li>
+<p>Login with the POD admin account to https://developer.webex-cx.com/.</p>
+</li>
+<li>
+<p>Go to &gt; Documentation &gt; API Reference.</p>
+</li>
+</ul>
+<h3 id="1-executing-get-tasks-api">1. Executing “Get Tasks” API</h3>
+<ul>
+<li>
+<p>Go to the Tasks section.</p>
+</li>
+<li>
+<p>Click on GET Tasks  &gt; Try Out</p>
+</li>
+<li>
+<p>Fetch all the tasks using the “From Date/time” in Epoch milliseconds.</p>
+</li>
+<li>
+<p>To get the Epoch time use <a href="https://www.epochconverter.com" rel="noopener" target="_blank">epochconverter</a></p>
+</li>
+<li>
+<p>Enter the Org ID and channel type &gt; Press Run</p>
+</li>
+</ul>
+<p>The same request can be drafted on Postman using your personal Bearer Token.</p>
+<p>Example of a GET Task:  https://api.wxcc-us1.cisco.com/v1/tasks</p>
+<ul>
+<li>
+<p>Create a new collection in Postman</p>
+</li>
+<li>
+<p>Under that add a request</p>
+</li>
+<li>
+<p>Enter the request URL copied from the developer portal. Make changes to the from and to times and the org ID to refelect your tenant.</p>
+</li>
+<li>
+<p>Under Headers enter the <em>Key:</em> <em>Authorization</em> and <em>Value _: _Bearer ‘Your Bearer token copied from the developer portal’</em></p>
+</li>
+<li>
+<p>Under Parameters enter the values you wil be passing as shown in the video</p>
+</li>
+<li>
+<p>Click on Send</p>
+</li>
+</ul>
+<h3 id="2-executing-get-queue-statistics-api">2. Executing “Get Queue Statistics” API</h3>
+<ul>
+<li>
+<p>Go to the Queues section.</p>
+</li>
+<li>
+<p>Click on Get Queue Statistics &gt; Try Out</p>
+</li>
+<li>
+<p>Enter the from date, to date and the interval</p>
+</li>
+<li>
+<p>Click on Run</p>
+</li>
+</ul>
+<p>To try this out in Postman follow the steps outlined in the previous example</p>
+<h3 id="3-executing-get-agent-activities-api">3. Executing “Get Agent Activities” API</h3>
+<ul>
+<li>
+<p>Go to the Agents section.</p>
+</li>
+<li>
+<p>Click on get Agent Activities &gt; Try Out</p>
+</li>
+<li>
+<p>Enter the required parameters as explained in the video .Click on Run</p>
+</li>
+</ul>
+<p>To try this out in Postman follow the steps outlined in the previous example</p>
+<h3 id="4-executing-get-agent-statistics-api">4. Executing “Get Agent Statistics” API</h3>
+<ul>
+<li>
+<p>Go to the Agents section.</p>
+</li>
+<li>
+<p>Click on get Agent Statistics &gt; Try Out</p>
+</li>
+<li>
+<p>Enter the required parameters as explained in the video .Click on Run</p>
+</li>
+</ul>
+<p>To try this out in Postman follow the steps outlined in the previous example</p>
+<h2 id="call-recording-apis">Call Recording APIs</h2>
+<blockquote class="callout">
+<p>In this video we will concentrate on “Captures” API. Captures are audio recordings that can be downloaded through API.</p>
+</blockquote>
+<div class="video" data-src="https://www.youtube-nocookie.com/embed/iehZnNvRzVc?rel=0"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>WxCC Lab #5 Part 5:Call Recording APIs</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+<h3 id="working-with-list-captures-api">Working with “List Captures” API</h3>
+<ul>
+<li>
+<p>Run the Get Tasks API as explained in the video and get teh required task IDs</p>
+</li>
+<li>
+<p>Go to Captures section</p>
+</li>
+<li>
+<p>Click on List Captures &gt; Try Out</p>
+</li>
+<li>
+<p>Enter the parameters :orgid, taskids,urlexpiration</p>
+</li>
+<li>
+<p>Click on Run</p>
+</li>
+<li>
+<p>Use the Filepath in the response to download and listen to the recording</p>
+</li>
+<li>
+<p>Enter the required parameters as explained in the video .Click on Run</p>
+</li>
+</ul>
+<p>To try this out in Postman follow the steps outlined in the previous example</p>
+<h2 id="configuration-apis">Configuration APIs</h2>
+<blockquote class="callout">
+<p>This is the bonus section of New WxCC APIs where you will be able to create/change settings in the Webex Contact Center by using the Configuration APIs.</p>
+</blockquote>
+<div class="video" data-src="https://www.youtube-nocookie.com/embed/W5C3AvTEYmY?rel=0"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>WxCC Lab #5 Part 6:Configuration APIs</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+<h3 id="1-creating-a-site-with-create-sites-api">1. Creating a Site with “Create Sites” API</h3>
+<ul>
+<li>
+<p>Go to Sites section</p>
+</li>
+<li>
+<p>Click on Create Sites &gt; Try Out</p>
+</li>
+<li>
+<p>Enter the parameters :active,orgid, multimediaprofileid,name</p>
+</li>
+<li>
+<p>Click on Run</p>
+</li>
+</ul>
+<p>To try this out in Postman follow the steps outlined in the previous example</p>
+<h3 id="2-changing-the-site-name-with-update-site-by-id-api">2. Changing the Site name with “Update Site By ID” API</h3>
+<ul>
+<li>
+<p>Go to Sites section</p>
+</li>
+<li>
+<p>Click on Update Site by ID &gt; Try Out</p>
+</li>
+<li>
+<p>Enter the parameters orgid and the id (The site ID that was created in the previous exercise)</p>
+</li>
+<li>
+<p>In the request body update the orgid,id, multimediaprofileid, name</p>
+</li>
+<li>
+<p>Click on Run</p>
+</li>
+</ul>
+<p>To try this out in Postman follow the steps outlined in the previous example</p>
+<h3 id="3-practicing-with-bulk-upload">3. Practicing with Bulk Upload</h3>
+<p>Follow the instructions in the video to use Postman and create mutiple sites using a csv file</p>
+<h2 id="search-api">Search API</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/c8c778c5-6659-4145-891a-bafcece29863"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>WebexCC Search API: Getting Started with GraphQL</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="1-search-endpoint-in-developer-portal">1. Search endpoint in developer portal</h3>
+<ul>
+<li>Go to - <strong><a href="https://developer.webex-cx.com/documentation/search" rel="noopener" target="_blank">Search endpoint on Developer Portal</a></strong></li>
+<li>Click on -&gt; Try out -&gt; Expand try out window by clicking box icon on right hand side top section.</li>
+</ul>
+<h3 id="2-forming-a-graphql-query">2. Forming a graphQL query</h3>
+<ul>
+<li>In the interactive editor paste the query from github sample <strong><a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/blob/main/reporting-samples/graphql-sample/simple.graphql" rel="noopener" target="_blank">link</a></strong></li>
+<li>NOTE : To and From should be changed according to your needs, it has to be epoch time in miliseconds, use this <strong><a href="https://www.epochconverter.com/" rel="noopener" target="_blank">link</a></strong> to convert.</li>
+</ul>
+<h3 id="3-running-the-query">3. Running the query</h3>
+<ul>
+<li>Click on run - notice that you will receive all the interaction ID’s between that timeframe.</li>
+<li>Run the query <strong><a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/blob/main/reporting-samples/graphql-sample/totalCallsByAni.graphql" rel="noopener" target="_blank">https://github.com/CiscoDevNet/webex-contact-center-api-samples/blob/main/reporting-samples/graphql-sample/totalCallsByAni.graphql</a></strong> to aggregate calls from a specific phone number.</li>
+<li>NOTE : Change the line 11 to the ANI from your tenant.</li>
+<li>Refer to docs section as shown in video to find explaination for each fields in the schema.</li>
+<li>
+<p>You can also run all the graphQL samples <strong><a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/tree/main/reporting-samples/graphql-sample" rel="noopener" target="_blank">here</a></strong></p>
+<p>NOTE : Change filters and aggregation values according to your tenant.</p>
+</li>
+</ul>
+<h2 id="agent-desktop-apis">Agent Desktop APIs</h2>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%"> <div class="video" data-src="https://app.vidcast.io/share/embed/49fce72a-de94-449a-809e-822ed061d2e3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Agent desktop APIs</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div> </div>
+<h3 id="1-useful-links">1. Useful links</h3>
+<ul>
+<li><strong><a href="https://developer.webex-cx.com/documentation/notification" rel="noopener" target="_blank">Web socket subscription API</a></strong></li>
+<li><strong><a href="https://developer.webex-cx.com/documentation/agents/v1/login" rel="noopener" target="_blank">Login</a></strong></li>
+<li><strong><a href="https://developer.webex-cx.com/documentation/agents/v1/logout" rel="noopener" target="_blank">Logout</a></strong></li>
+<li><strong><a href="https://developer.webex-cx.com/documentation/agents/v1/reload" rel="noopener" target="_blank">Reload</a></strong></li>
+<li><strong><a href="https://developer.webex-cx.com/documentation/agents/v1/state-change" rel="noopener" target="_blank">State change</a></strong></li>
+</ul>
+<h3 id="2-importing-postman-collection-and-setting-up-oauth2">2. Importing postman collection and setting up oauth2.</h3>
+<ul>
+<li>As shown in the <strong><a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/blob/main/desktop-api-sample/WebexCC%20Desktop%20APIs%20-%20Sample.postman_collection.json" rel="noopener" target="_blank">video</a></strong> Import the desktop postman collection.</li>
+<li>Postman -&gt; Import -&gt; Raw Text -&gt; Continue</li>
+<li>Setup Oauth2 connection on postman collection as mentioned in <strong><a href="https://app.vidcast.io/share/b8b4de22-7322-45d3-ab9c-070b3a8ec1f3" rel="noopener" target="_blank">section 1</a></strong></li>
+</ul>
+<h3 id="3-establish-a-websocket-connection">3. Establish a websocket connection</h3>
+<ul>
+<li>Establish a web socket connection from postman as shown in this <strong><a href="https://developer.webex-cx.com/documentation/notification" rel="noopener" target="_blank">video</a></strong></li>
+<li>Collection -&gt; Agent -&gt; Register Web socket Subscription.</li>
+<li>Run the request. A websocket URL will be generated.</li>
+<li>Copy the web socket notification URL received in the above step.</li>
+<li>On Postman Click on New -&gt; WebSocket Request -&gt; Paste the URL -&gt; Click connect.</li>
+<li>At this point a WebSocket will be established successfully.</li>
+</ul>
+<h3 id="4-login-an-agent">4. Login an agent</h3>
+<ul>
+<li>Collection -&gt; Agent -&gt; Station login.</li>
+<li>Change the request body as mentioned in this <strong><a href="https://developer.webex-cx.com/documentation/agents/v1/login" rel="noopener" target="_blank">document</a></strong></li>
+<li>Click on send.</li>
+<li>Agent will be successfully logged in and will be in idle state.</li>
+<li>Click on web socket established in step 5 and notice that an event is received on web socket for successful login.</li>
+</ul>
+<h3 id="5-change-state-of-an-agent">5. Change state of an agent</h3>
+<ul>
+<li>Collection -&gt; Agent -&gt; Change state.</li>
+<li>Change the request body as mentioned in this (To available) <strong><a href="https://developer.webex-cx.com/documentation/agents/v1/state-change" rel="noopener" target="_blank">document</a></strong></li>
+<li>Click on send.</li>
+<li>Agent state will be successfully changed to Available.</li>
+<li>Click on web socket established in step 3 and notice that an event is received on web socket for successful state change.</li>
+</ul>
+<h3 id="6-reload-an-agent">6. Reload an agent</h3>
+<ul>
+<li>Collection -&gt; Agent -&gt; Reload Agent.</li>
+<li>Reload API <strong><a href="https://developer.webex-cx.com/documentation/agents/v1/reload" rel="noopener" target="_blank">documentation</a></strong></li>
+<li>Click on send.</li>
+<li>Agent state data will be successfully received on web socket. this will include the config details aswell as task agent is handling.</li>
+<li>Click on web socket established in step 3 and notice that an event is received on web socket for successful agent reload.</li>
+</ul>
+<h3 id="7-logout-an-agent">7. Logout an agent</h3>
+<ul>
+<li>Collection -&gt; tasks -&gt; Logout Task.</li>
+<li>Change the request body as in this <strong><a href="https://developer.webex-cx.com/documentation/agents/v1/logout" rel="noopener" target="_blank">document</a></strong></li>
+<li>Click on send.</li>
+<li>Agent will be successfully logged out.</li>
+<li>Click on web socket established in step 3 and notice that an event is received on web socket for successful agent reload.</li>
+</ul>
+<hr/>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="10-qm-wfo-calabrio.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>10 · QM/WFO - Calabrio</b></a><a class="foot-card foot-next" href="12-digital-channels.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>12 · Digital Channels</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

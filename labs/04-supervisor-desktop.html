@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 · Supervisor Desktop | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Assign the supervisor licence and work the supervisor tools: team view, real-time dashboards and call monitoring.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 4 · Supervisor Desktop | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="04-supervisor-desktop">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#assign-supervisor-license-to-the-user" data-toc="assign-supervisor-license-to-the-user">Assign supervisor license to the user</a></li><li><a href="#configure-supervisor-in-the-management-portal" data-toc="configure-supervisor-in-the-management-portal">Configure supervisor in the Management Portal</a></li><li><a href="#supervisor-experience" data-toc="supervisor-experience">Supervisor Experience</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 4</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 04</span>
+        <span class="chip diff-easy">EASY</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">40 min · 5 sections · 35 screenshots · 1 recordings</span>
+      </div>
+      <h1>Supervisor Desktop</h1>
+      <p class="lab-lede">Assign the supervisor licence and work the supervisor tools: team view, real-time dashboards and call monitoring.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="04-supervisor-desktop">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Tue, 24 Oct 2023</span>
+      </div>
+    </header>
+    <section class="vars" aria-label="Your lab details">
+    <div class="vars-head">
+      <div>
+        <p class="vars-title">Your lab details</p>
+        <p class="vars-note">Fill these in and every name, queue and extension below updates to match your tenant. Kept in this browser only.</p>
+      </div>
+      <button class="vars-clear" type="button" data-vars-clear>Clear</button>
+    </div>
+    <div class="vars-grid"><label class="vfield"><span>Attendee ID</span><input type="text" data-var-input="attendee" placeholder="ATT042" autocomplete="off" spellcheck="false"></label></div>
+  </section>
+    
+    <div class="prose" id="prose"><html><body>
+
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+<th> </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#assign-supervisor-license-to-the-user">Assign supervisor license to the user</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>5 min</td>
+<td> </td>
+</tr>
+<tr>
+<td>Configure supervisor in Management Portal</td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+<td> </td>
+</tr>
+<tr>
+<td><a href="#supervisor-experience">Supervisor Experience</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+<td> </td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="introduction"><strong>Introduction</strong></h2>
+<h4 id="lab-objective"><strong>Lab Objective</strong></h4>
+<p>This lab is designed to introduce the audience to the Extensible Supervisor Desktop (ESD), its configuration and capabilities. In addition this lab contains demo which shows user experience when working with ESD.</p>
+<h4 id="pre-requisite"><strong>Pre-requisite</strong></h4>
+<ol>
+<li>Admin credentials for sign-in to Control Hub.</li>
+<li>At least one admin and one supervisor user with extensions have been created on Control Hub  according to the instructions provided in <strong><em>Lab 1 - Admin Experience</em></strong>.</li>
+<li>Standard or Premium agent license is assigned to the agent’s account on Control Hub.</li>
+<li>The agent account is configured on the Webex CC management portal and you are able to sign in as an agent.</li>
+</ol>
+<h4 id="example-of-agent-and-supervisor-users-on-control-hub">Example of agent and supervisor users on Control Hub</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>User Role</strong></th>
+<th><strong>User email</strong></th>
+<th><strong>Endpoint</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>wxcclabs+agent_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>@gmail.com</td>
+<td>WebRTC</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>wxcclabs+supvr_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>@gmail.com</td>
+<td>Webex App</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout callout-tip">
+<p><strong>Note:</strong> Please refer <strong><em>Lab 1 - Admin Experience</em></strong> if you need to add agent or supervisor users on Control Hub.</p>
+</blockquote>
+<h4 id="quick-links">Quick Links</h4>
+<blockquote class="callout">
+<p>Control Hub: <strong><a href="https://admin.webex.com/" rel="noopener" target="_blank">https://admin.webex.com</a></strong><br/>
+Webex CC Management Portal: <strong><a href="https://portal.wxcc-us1.cisco.com/portal" rel="noopener" target="_blank">https://portal.wxcc-us1.cisco.com/portal</a></strong><br/>
+Agent / Supervisor Desktop: <strong><a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com</a></strong></p>
+</blockquote>
+<h2 id="assign-supervisor-license-to-the-user">Assign supervisor license to the user</h2>
+<ul>
+<li>Login to Control Hub under the organization admin account.</li>
+<li>Go to <strong><em>Users</em></strong>, click on supervisor’s account, scroll dow to <strong><em>Licenses</em></strong> section and press <strong><em>Edit Licenses</em></strong> button.</li>
+</ul>
+<p><img alt="Lab_4_Supervisor_Config_1" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_Config_1.webp"/></p>
+<ul>
+<li>Press <strong><em>Edit Licenses</em></strong> button on <strong><em>Edit services</em></strong> page.</li>
+</ul>
+<p><img alt="Lab_4_Supervisor_Config_2" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_Config_2.webp"/></p>
+<ul>
+<li>Go to <strong><em>Contact Center</em></strong> tab, tick <strong><em>Licenses Agent</em></strong> checkbox and assign <strong><em>Premium Agent - Supervisor Role</em></strong> license. Then save changes.</li>
+</ul>
+<p><img alt="Lab_4_Supervisor_Config_3" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_Config_3.webp"/></p>
+<ul>
+<li>Check and make sure supervisor license has been assigned. Then click on <strong><em>Close</em></strong> button to return to the user settings.</li>
+</ul>
+<p><img alt="Lab_4_Supervisor_Config_4" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_Config_4.webp"/></p>
+<ul>
+<li>Check and make sure supervisor license is displayed in <strong><em>Licenses</em></strong> section of user seetings on Control Hub.</li>
+</ul>
+<p><img alt="Lab_4_Supervisor_Config_5" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_Config_5.webp"/></p>
+<ul>
+<li>Go to <strong><em>Contact Center</em></strong> -&gt; <strong><em>Settings</em></strong> and press <strong><em>Synchronize Users</em></strong> button to sync all changes from Control Hub to Webex CC Management Portal.</li>
+</ul>
+<p><img alt="Lab_4_Supervisor_Config_6" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_Config_6.webp"/></p>
+<h2 id="configure-supervisor-in-the-management-portal">Configure supervisor in the Management Portal</h2>
+<ul>
+<li>
+<p>Download the latest <a href="https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/cust_contact/contact_center/webexcc/Supervisor-Call-Recordings-review-and-playback/Supervisor_Call_Recordings_review_and_playback_default-config.json" rel="noopener" target="_blank">Supervisor Desktop Layout JSON</a> file with Call Recordings feature.</p>
+</li>
+<li>
+<p>Open the file in any JSON editor, check, and make sure it contains <strong><em>supervisor</em></strong> and <strong><em>supervisorAgent</em></strong> sections.</p>
+<ul>
+<li><strong><em>supervisor</em></strong> section is used when the user signs in to supervisor desktop with <strong><em>Supervisor</em></strong> role.</li>
+<li><strong><em>supervisorAdmin</em></strong> section is used when the user signs in to supervisor desktop with <strong><em>Supervisor and Agent</em></strong> role.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_1" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_1.webp"/></p>
+<ul>
+<li>Go to <strong><em>Provisioning</em></strong> -&gt; <strong><em>Desktop Layout</em></strong> and click on <strong><em>New Layout</em></strong>.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_2" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_2.webp"/></p>
+<ul>
+<li>Provide <strong><em>Name</em></strong>, press <strong><em>Upload</em></strong> button and select JSON layout file downloaded above. After the file is uploaded check and make sure the validation is completed successfully and save desktop layout.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_3" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_3.webp"/></p>
+<ul>
+<li>Go to <strong><em>Provisioning</em></strong> -&gt; <strong><em>Teams</em></strong> and click on <strong><em>New Team</em></strong>.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_4" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_4.webp"/></p>
+<ul>
+<li>Choose the proper <strong><em>Site</em></strong> from the drop-down list according to the lab guide, provide <strong><em>Name</em></strong>, select <strong><em>Desktop Layout</em></strong> for the supervisor created at the previous step, and save the team.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_5" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_5.webp"/></p>
+<ul>
+<li>Go to <strong><em>Provisioning</em></strong> -&gt; <strong><em>User Profiles</em></strong>, find default <strong><em>Supervisor Profile</em></strong>, click on <strong><em>…</em></strong> button next to it, then on <strong><em>Copy</em></strong>.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_6" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_6.webp"/></p>
+<ul>
+<li>Provide the proper user profile name and go to the <strong><em>Module Settings</em></strong> tab.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_7" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_7.webp"/></p>
+<ul>
+<li>Select <strong><em>Module Access</em></strong> as <strong><em>Specific</em></strong>. Check and make sure <strong><em>Send Messages</em></strong> and <strong><em>Mid-Call Monitor</em></strong> capabilities are enabled.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_8" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_8.webp"/></p>
+<ul>
+<li>Scroll to the bottom of the page and save the supervisor profile.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_9" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_9.webp"/></p>
+<ul>
+<li>Go to <strong>Provisioning</strong>* -&gt; <strong><em>Users</em></strong>, find your supervisor user, click on <strong><em>…</em></strong> button next to it, then on <strong><em>Edit</em></strong>.</li>
+</ul>
+<p><img alt="Lab_4_WebexCC_Config_10" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_10.webp"/></p>
+<ul>
+<li>Set the following parameters and save changes:</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Parameter Name</strong></th>
+<th><strong>Parameter Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contact Center Enabled</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Primary Team</td>
+<td>Select the supervisor team created above</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Select the proper site according the to lab guide</td>
+</tr>
+<tr>
+<td>Teams</td>
+<td>Add teams that the supervisor can use when signing in as an agent</td>
+</tr>
+<tr>
+<td>Agent Profile</td>
+<td>Select the default one - <strong><em>Agent-Profile</em></strong></td>
+</tr>
+<tr>
+<td>Multimedia Profile</td>
+<td>Select the default one - <strong><em>Default_Multimedia_Profile</em></strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Lab_4_WebexCC_Config_11" class="shot" decoding="async" loading="lazy" src="../assets/img/images/DC_Lab_4_Supervisor_WebexCC_11.webp"/></p>
+<h2 id="supervisor-experience">Supervisor Experience</h2>
+<p>In this section, you will act as a supervisor and perform activities. The Supervisor Desktop provides a holistic supervisor experience within a centralized interface. It enables supervisors to manage, monitor, assess, guide, and assist agents. It also enables administrators to customize the Supervisor Desktop with widgets to address specific Contact Center business needs</p>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/2d7fd721-b192-43d1-83f9-68c7f2d544b3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Supervisor Desktop Demonstration</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<h4 id="pre-requisite-1"><strong>Pre-requisite</strong></h4>
+<ol>
+<li>A supervisor user configured as described above</li>
+<li>One agent logged in and in conversation with a customer so you can monitor the call.</li>
+</ol>
+<h4 id="supervisor-log-in"><strong>Supervisor Log in</strong></h4>
+<ul>
+<li>
+<p>Sign in to the <strong>Supervisor Desktop</strong>: https://desktop.wxcc-us1.cisco.com with your supervisor credentials.</p>
+</li>
+<li>
+<p>In the next window, set your role as <strong>supervisor</strong> and your <strong>own extension</strong>. Please note that you can set your role either as <strong>supervisor</strong> or <strong>agent and supervisor</strong>. We will select this second option at the end of this lab.</p>
+</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_11.webp"/></p>
+<ul>
+<li>When you sign in to the <strong>Supervisor Desktop</strong>, the appearance depends on how the Webex Contact Center administrator has configured the desktop layout. The <strong>Supervisor Desktop</strong> display size must be greater than 500 x 500 pixels (width x height). You must set your web browser zoom to 100% for the best experience with the Supervisor Desktop. With this lab layout you get :</li>
+</ul>
+<ol>
+<li><strong>Home Page</strong>: Displays a user-friendly interface that provides a consolidated view of key contact center metrics and filters. This is the default landing page in the Supervisor Desktop. The administrator can customize the Home Page in the layout JSON file.</li>
+<li><strong>Task</strong>: Displays all the tasks when you sign in to the Desktop in a dual role (supervisor and agent) or as a supervisor, interactions such as voice, chat, email, and social messaging conversations, along with monitoring. The icon displays a badge indicating the number of requests that you have not accepted across various channels.</li>
+<li><strong>Team Performance</strong>: Displays real-time information about an agent and a consolidated view of an agent’s performance as part of the team. You can also monitor and send 1:1 messages to an agent.</li>
+</ol>
+<blockquote class="callout callout-tip">
+<p>Note the <strong>Supervisor Desktop</strong> UI supports localization in 30 languages. The following are the supported languages:
+Bulgarian, Catalan, Chinese (China), Chinese (Taiwan), Croatian, Czech, Danish, Dutch, English (UK), English (US), Finnish, French, German, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Portuguese (Portugal), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Turkish, and Ukrainian. The Supervisor Desktop UI language is based on the language preference settings on your browser. For example, let us consider that you have selected the preferred language as French on the Google Chrome browser. When you launch the Supervisor Desktop in the Google Chrome browser, the Supervisor Desktop UI appears in Français (French).</p>
+</blockquote>
+<ul>
+<li><strong>Home Page</strong> :</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_2.webp"/></p>
+<ul>
+<li>click on the third menu option, and now you should see the <strong>Team Performance Details</strong> page where your agent’s activities are displayed: status, call duration, team, etc. In the last column, you are presented with two options: <strong>chat</strong> or <strong>monitor</strong>. The monitoring option is obviously only enabled when an agent is in conversation with a customer otherwise the icon will be greyed.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_3.webp"/></p>
+<ul>
+<li>The columns displayed are the following</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent Name</td>
+<td>Displays name and avatar (Webex image) of the agent.</td>
+</tr>
+<tr>
+<td>Agent State</td>
+<td>The work status while using the Supervisor Desktop. The agent availability state includes Available, Idle codes, or RONA.</td>
+</tr>
+<tr>
+<td>Agent State Duration</td>
+<td>The time that the agent has been in the current state. The state timer format is hh:mm:ss (for example, 01:10:25).</td>
+</tr>
+<tr>
+<td>Phone Number</td>
+<td>Dial number or extension of the agent signed in.</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Name of the site with which the agent is associated.</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>Name of the team with which the agent is associated.</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>The mode of communication through which an agent can communicate. For example, voice calls.</td>
+</tr>
+<tr>
+<td>Contact Queue</td>
+<td>Name of the queue from where the agent receives the incoming call.</td>
+</tr>
+<tr>
+<td>Contact Status</td>
+<td>The status of the agent in an active call. Example: Connected, Consulting, Conference, or Wrap up</td>
+</tr>
+<tr>
+<td>Time in Contact Status</td>
+<td>The time spent by an agent in an active call. For example, the time an agent is in a conference call.</td>
+</tr>
+<tr>
+<td>Total Contact Duration</td>
+<td>Total duration of the contact from when it was first connected (including any other state like consult or conference in the same contact). The time elapsed since the agent accepted the request. The connected timer format is hh:mm:ss (for example, 01:10:25).</td>
+</tr>
+<tr>
+<td>Sign In Time</td>
+<td>The time an agent has signed in to the Supervisor Desktop. The date and time format is dynamic and displays according to location.</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>You can perform the following actions:• Review and Monitor - Based on the privilege provided by Administrator as part of user profile, you can review and monitor an ongoing agent call silently. • Send1:1 message to Agent – Based on the privilege provided by Administrator as part of a user profile, you can send a 1:1 message to an agent.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>you can customize this view to show/hide columns or group information at your convenience.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_32.webp"/></p>
+<h4 id="chat-with-your-agents"><strong>Chat with your agents</strong></h4>
+<p>Collaboration between agents and supervisors can help your Contact Center to be more effective and efficient for your customers and this is why we have enabled Webex messaging features in both Agent and Supervisor desktops.</p>
+<ul>
+<li>Click on the <strong>Send Message</strong> button</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_4_chat.webp"/></p>
+<ul>
+<li>Fill the chat window with a message to send to your agent</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_5_chat.webp"/></p>
+<ul>
+<li>On the agent side, observe the message notification received</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_6_chat.webp"/></p>
+<ul>
+<li>If, as an agent, you want to answer to the supervisor, your will need to click on the <strong>Webex logo</strong> to open the Webex app embedded in the <strong>Agent Desktop</strong>. You can then reply to the supervisor directly.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_7_chat.webp"/></p>
+<ul>
+<li>On the supervisor side, observe the message notification received</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_8_chat.webp"/></p>
+<h4 id="monitor-calls"><strong>Monitor calls</strong></h4>
+<ul>
+<li>As a supervisor, the <strong>Team Performance Details</strong> page allows you to see all connected agents and decide to monitor calls by clicking on the <strong>Review and Monitor</strong> icon.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_9_monitor.webp"/></p>
+<ul>
+<li>The following popup will be displayed. Click on <strong>Start Monitoring</strong>. Please note a supervisor can monitor other call types such as callbacks, outdial calls, outbound preview campaign calls.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_10_monitor.webp"/></p>
+<ul>
+<li>In your <strong>Supervisor Desktop</strong>, an incoming popover window will be displayed and your softphone will ring as Webex Contact Center is now trying to reach you. You recognize the agent you want to monitor and other call variables are displayed. The Flow configuration defines variables to display on this popover (max 6). Accept the call on your supervisor softphone.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_11_monitor.webp"/></p>
+<ul>
+<li>As a supervisor, the call you are now monitoring is displayed in your desktop with agent and customer details of which the call variables so you are aware of the context of the call. You can view  previous communications with a customer across all channels (voice, email, chat, and social) in the <strong>Contact History</strong> pane. The pane displays details for the last 24 hours.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_12_monitor.webp"/></p>
+<ul>
+<li>You can pause the monitoring and start is again if you will</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_13_monitor.webp"/></p>
+<h4 id="particular-case-when-a-supervisor-is-also-an-agent"><strong>Particular case when a supervisor is also an agent</strong></h4>
+<ul>
+<li>When you sign in to the Supervisor Desktop, you can - depending or your team assignment - choose either the supervisor role or supervisor AND agent role.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_14_monitor.webp"/></p>
+<ul>
+<li>In this case, the supervisor experience is a bit different as your agent status appears in the header section of the Desktop.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_15_monitor.webp"/></p>
+<ul>
+<li>If, as a supervisor, you choose to monitor a call, your status is set to <strong>Engaged</strong> and you cannot take other calls as an agent.</li>
+</ul>
+<p><img alt="Lab_4_ESD" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab4_ESD_16_monitor.webp"/></p>
+<hr/>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="03-agent-desktop.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>03 · Agent Desktop</b></a><a class="foot-card foot-next" href="05-analyzer-deep-dive.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>05 · Analyzer Deep Dive</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

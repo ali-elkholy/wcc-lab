@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 9 · Outbound Campaign (Preview &amp; Progressive) | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Verify tenant provisioning and run preview and progressive outbound campaigns with Acqueon.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 9 · Outbound Campaign (Preview &amp; Progressive) | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="09-outbound-campaign">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#lab-objective" data-toc="lab-objective">Lab Objective</a></li><li><a href="#lab-pre-requisites" data-toc="lab-pre-requisites">Lab Pre-requisites</a></li><li><a href="#lab-section" data-toc="lab-section">Lab Section</a></li><li><a href="#lab-91-verify-tenant-provisioning" data-toc="lab-91-verify-tenant-provisioning">Lab 9.1 Verify Tenant Provisioning</a></li><li><a href="#lab-92-preview-campaign" data-toc="lab-92-preview-campaign">Lab 9.2 Preview Campaign</a></li><li><a href="#lab-93-progressive-campaign" data-toc="lab-93-progressive-campaign">Lab 9.3 Progressive Campaign</a></li><li><a href="#lab-94-predictive-campaign" data-toc="lab-94-predictive-campaign">Lab 9.4 Predictive Campaign</a></li><li><a href="#lab-95-call-guide" data-toc="lab-95-call-guide">Lab 9.5 Call Guide</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 9</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 09</span>
+        <span class="chip diff-mid">MID</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">30 min · 10 sections · 70 screenshots</span>
+      </div>
+      <h1>Outbound Campaign (Preview &amp; Progressive)</h1>
+      <p class="lab-lede">Verify tenant provisioning and run preview and progressive outbound campaigns with Acqueon.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="09-outbound-campaign">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated"></span>
+      </div>
+    </header>
+    
+    
+    <div class="prose" id="prose"><html><body>
+<pre class="code" data-lang="plaintext"><code>author: Gagarin Sathiyanarayanan (gasathiy@cisco.com)
+Last modified: Wed, 16 Apr 2025
+</code></pre>
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab 9.1 Verify Tenant Provisioning</td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#lab-92-preview-campaign">Lab 9.2 Preview Campaign</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#lab-93-progressive-campaign">Lab 9.3 Progressive Campaign</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#lab-94-predictive-campaign">Lab 9.4 Predictive Campaign</a></td>
+<td>Coming Soon</td>
+<td>Coming Soon</td>
+<td>Coming Soon</td>
+</tr>
+<tr>
+<td><a href="#lab-95-call-guide">Lab 9.5 Call Guide</a></td>
+<td>Coming Soon</td>
+<td>Coming Soon</td>
+<td>Coming Soon</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="introduction">Introduction</h2>
+<p>In this lab you will learn about configuring Webex Contact centre to manage outbound voice campaigns using the LCM (List and Campaign Manager) application.</p>
+<h2 id="lab-objective">Lab Objective</h2>
+<ol>
+<li>Configure Webex Contact Centre and LCM (List and Campaign Manager) application</li>
+<li>Verify that the Agents can accept outbound campaign calls from the Webex CC Agent Desktop</li>
+</ol>
+<h2 id="lab-pre-requisites">Lab Pre-requisites</h2>
+<ul>
+<li>In this lab tenant, the tenant provisioning and integration is already completed. If you are using a different tenant, you can configure and use outbound campaigns only if your enterprise has purchased the Acqueon SKU and provisioning, integration is completed.</li>
+<li>You should also be able to login to agent desktop with your respective team created in previous labs</li>
+<li>This step should have been completed as part of previous lab sections. If not already done, please create a team and add your agent to this new team</li>
+<li>Acqueon tenant version should be <code>v4.2.1.2310 and above</code> ( instructions in this guide are based on <code>v4.2.1.2401</code>)</li>
+</ul>
+<h2 id="lab-section">Lab Section</h2>
+<h2 id="lab-91-verify-tenant-provisioning">Lab 9.1 Verify Tenant Provisioning</h2>
+<ul>
+<li>Login to Control Hub, navigate to Contact Center Settings &gt; Addons and ensure <code>Campaign Management</code> option is enabled</li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.1.1.webp"/></p>
+<ul>
+<li>Navigate to <code>Integrations</code> option and ensure a custom connector with the name <code>CampaignManagerCredential</code> is created</li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.1.2.webp"/></p>
+<blockquote class="callout callout-tip">
+<p>Note: The steps mentioned above are integral to the Acqueon provisioning and integration process and should have been completed as part of your initial setup. This current step serves merely as a verification to ensure everything is in place before you begin with the lab. This has already been completed for the lab tenant. If you are using a different tenant and discover that any of the necessary steps have not been completed on your tenant, please consult the Webex Contact Center Ordering Guide available at https://www.cisco.com/c/en/us/partners/tools/collaboration-ordering-guides.html. Here, you can find the relevant SKUs and instructions on how to place your order.</p>
+</blockquote>
+<h2 id="lab-92-preview-campaign">Lab 9.2 Preview Campaign</h2>
+<h3 id="step-1-navigate-to-flows--manage-flows--create-flows">Step 1: Navigate to Flows &gt; Manage Flows &gt; Create Flows</h3>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.1.webp"/></p>
+<h3 id="step-2-provide-a-desired-flow-name-and-click-start-building-flow">Step 2: Provide a desired <code>Flow Name</code> and click <code>Start building Flow</code></h3>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.2.webp"/></p>
+<h3 id="step-3-connect-the-newphonecontact-activity-to-endflow-activity-set-validations-to-on-and-publish-flow">Step 3: Connect the <code>NewPhoneContact</code> activity to <code>EndFlow</code> activity. Set <code>Validations</code> to On and <code>Publish Flow</code></h3>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.3.webp"/></p>
+<blockquote class="callout callout-tip">
+<p>Note: A flow must be configured with each campaign, referenced by the outdial entrypoint. The flow is simple, but dictates which variables are shown on the agent desktop and in which order. This is done via global variables. Configure variables in the flow as required. In this lab exercise, we will not be configuring any variables.</p>
+</blockquote>
+<h3 id="step-4-create-outdial-queue">Step 4: Create Outdial Queue</h3>
+<ul>
+<li>
+<p>Navigate to <code>Queues</code> and click <code>Create Queue</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.4.webp"/></p>
+</li>
+<li>Configure the outdial queue
+    <ul>
+<li><strong>Name:</strong> <code>Provide any desired Name</code></li>
+<li><strong>Queue Type:</strong> <code>Outdial Queue</code></li>
+<li><strong>Outbound Campaign:</strong> <code>ON</code></li>
+<li><strong>Queue Routing Type:</strong> <code>Longest Available Agent</code></li>
+<li><strong>Call Distribution:</strong> Create Group &gt; Select the team that the agent is part of</li>
+<li><strong>Service Level Threshold:</strong> <code>Set a desired value</code></li>
+<li><strong>Maximum Time in Queue:</strong> <code>Set a desired value</code></li>
+<li><strong>Default Music in Queue:</strong> <code>Set a desired value</code></li>
+</ul>
+</li>
+<li>Click <code>Create</code></li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.5.webp"/></p>
+<h3 id="step-5-create-outdial-entrypoint">Step 5: Create Outdial EntryPoint</h3>
+<ul>
+<li>
+<p>Navigate to <code>Channels</code> and click <code>Create Channel</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.6.webp"/></p>
+</li>
+<li>Configure the outdial EntryPoint
+    <ul>
+<li><strong>Name:</strong> <code>Provide any desired Name</code></li>
+<li><strong>Channel Type:</strong> <code>Outbound Telephony</code></li>
+<li><strong>Service Level Threshold:</strong> <code>Set a desired value</code></li>
+<li><strong>Routing Flow:</strong> <code>Select flow created in Step1</code></li>
+<li><strong>Version Label:</strong> <code>Latest</code> (or as per your configuration)</li>
+<li><strong>Outdial Queue:</strong> <code>Select the Queue created in previous step</code></li>
+</ul>
+</li>
+<li>Click <code>Create</code></li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.7.webp"/></p>
+<h3 id="step-6-configure-desktop-layout-for-preview">Step 6: Configure Desktop layout for preview</h3>
+<ul>
+<li>
+<p>Navigate to <code>Desktop Layouts</code> and click <code>Create Desktop Layout</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.8.webp"/></p>
+</li>
+<li>
+<p>Provide a desired name and select the team that the agent is part of. Also, download the dekstop layout.
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.9.webp"/></p>
+</li>
+<li>
+<p>Edit the downloaded layout in any desired text editor and follow the instructions as per the desktop layout customization guide available <a href="https://help.webex.com/en-us/article/ng08gqeb/Create-custom-desktop-layout" rel="noopener" target="_blank">here</a> to update the layout. (search for <code>agentx-preview-campaign</code> in this article to view the respective content)</p>
+</li>
+<li>
+<p>Save this layout as a new file and upload it to desktop layout configuration. Click <code>Save</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.11.webp"/></p>
+</li>
+<li>
+<p>Login to Agent desktop with the team that is assigned this layout and verify that the campaign management icon is visible on the desktop
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.12.webp"/></p>
+</li>
+</ul>
+<h3 id="step-7-create-campaign-group-preview">Step 7: Create Campaign Group (Preview)</h3>
+<ul>
+<li>
+<p>Navigate to Contact Center Administration portal
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.13.webp"/></p>
+</li>
+<li>
+<p>Cross launch into Acqueon administration portal
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.14.webp"/></p>
+</li>
+<li>
+<p>Navigate to <code>Group</code> and click <code>+</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.15.webp"/></p>
+</li>
+<li>
+<p>Select <code>Voice Campaign Group</code> option
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.16.webp"/></p>
+</li>
+<li>Configure the below:
+    <ul>
+<li>Name: <code>Enter desired Name</code></li>
+<li>Dialer Name: <code>Select the dialer configured in your tenant</code></li>
+<li>Entry POint: <code>Select the outdial entrypoint created in Step 5</code></li>
+<li>Pacing Mode: <code>Preview</code></li>
+</ul>
+</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.17.webp"/></p>
+</li>
+<li>Select ANI based on your requirement</li>
+<li>
+<p>From the list of available teams, select the respective team that is assigned to agent and move it under <code>Assigned Teams</code>. Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.18.webp"/></p>
+</li>
+<li>
+<p>Click <code>Save</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.19.webp"/></p>
+</li>
+<li>Verify group status shows as <code>Executing</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.20.webp"/></li>
+</ul>
+<h3 id="step-8-create-campaign-preview">Step 8: Create Campaign (Preview)</h3>
+<ul>
+<li>
+<p>Navigate to <code>Campaign</code> and click <code>Add Campaign</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.21.webp"/></p>
+</li>
+<li>Configure the below:
+    <ul>
+<li>Name: <code>Enter desired Name</code></li>
+<li>Select Date Range, Time Range, TimeZone as per your requirement</li>
+</ul>
+</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.22.webp"/></p>
+</li>
+<li>Select <code>Dedicated Campaign Group</code> and select the group created in previous step</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.23.webp"/></p>
+</li>
+<li>Select <code>Default_Simple_Strategy</code> as the contact strategy</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.24.webp"/></p>
+</li>
+<li>Leave the default values as such and click <code>Save</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.25.webp"/></li>
+</ul>
+<h3 id="step-9-create-and-upload-contact-list">Step 9: Create and upload contact list</h3>
+<ul>
+<li>Create a text file with comma seperated values as shown in the image below</li>
+<li>The first row in the file should be : Firstname,Lastname,Phone</li>
+<li>The second row in the file should be: Test,Agent1,&lt;<code>Any US phone number of your choice</code>&gt;</li>
+<li>Save the file</li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.31.webp"/></p>
+<ul>
+<li>
+<p>Navigate to “Contact Lists” section. Click on the “+” sign at the bottom right and click “Upload Contacts”
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.27.webp"/></p>
+</li>
+<li>Verify “Source Type” is <code>Formatted File</code></li>
+<li>Verify “File Type” is <code>Text/CSV</code> and “Delimiter” is <code>,</code></li>
+<li>
+<p>Click “Choose File” and select the file created in the previous step
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.28.webp"/></p>
+</li>
+<li>
+<p>Navigate to “Field Mapping”, select “ZoneName” as <code>Campaign Specific TimeZone</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.29.webp"/></p>
+</li>
+<li>Navigate to “Modes Mapping”, select “Mobile” as <code>Mobile</code></li>
+<li>
+<p>Click “Upload”
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.30.webp"/></p>
+</li>
+<li>
+<p>Click “Refresh” and verify that the list shows up under the list of records
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.32.webp"/></p>
+</li>
+<li>Navigate to <code>Campaign</code> &gt; <code>Actions</code> &gt; <code>Start</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.33.webp"/></li>
+</ul>
+<h3 id="step-10-accept-the-campaign-contact-from-agent-desktop">Step 10: Accept the Campaign Contact from Agent Desktop</h3>
+<ul>
+<li>Login to desktop with agent credentials and select the appropriate team that was selected during the outdial queue creation.</li>
+<li>Click <code>Campaign Contact</code> and accept the preview contact
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.34.webp"/></li>
+</ul>
+<h2 id="lab-93-progressive-campaign">Lab 9.3 Progressive Campaign</h2>
+<h3 id="step-1-navigate-to-flows--manage-flows--create-flows-1">Step 1: Navigate to Flows &gt; Manage Flows &gt; Create Flows</h3>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.1.webp"/></p>
+<h3 id="step-2-provide-a-desired-flow-name-and-click-start-building-flow-1">Step 2: Provide a desired <code>Flow Name</code> and click <code>Start building Flow</code></h3>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.2.webp"/></p>
+<h3 id="step-3-connect-the-newphonecontact-activity-to-endflow-activity-set-validations-to-on-and-publish-flow-1">Step 3: Connect the <code>NewPhoneContact</code> activity to <code>EndFlow</code> activity. Set <code>Validations</code> to On and <code>Publish Flow</code></h3>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.3.webp"/></p>
+<blockquote class="callout callout-tip">
+<p>Note: A flow must be configured with each campaign, referenced by the outdial entrypoint. The flow is simple, but dictates which variables are shown on the agent desktop and in which order. This is done via global variables. Configure variables in the flow as required. In this lab exercise, we will not be configuring any variables.</p>
+</blockquote>
+<h3 id="step-4-optional-configure-custom-messages-for-answering-machine-or-abandoned-calls">Step 4: [Optional] Configure custom messages for Answering Machine or Abandoned Calls</h3>
+<ul>
+<li>Navigate to <code>Event Flows</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.9.webp"/></li>
+</ul>
+<blockquote class="callout">
+<p>There is a new <code>OutboundCampaignCallResult</code> handler event which can be used to trigger a message to be played to the customer when the call has terminated at a voicemail/Answering machine or will be abandoned. In the diaexample below, a message is played for each case and the call is then disconnected. If the handler is not configured, the call will terminate when these two conditions occur.</p>
+</blockquote>
+<ul>
+<li>Add the <code>Case</code> activity and configure the below 2 cases
+    <ul>
+<li>Case1: <code>AMD</code></li>
+<li>Case2: <code>ABANDONED</code></li>
+<li>Select the variable as <code>OutboundCampaignCallResult.CPAResult</code></li>
+</ul>
+</li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.4.webp"/></p>
+<ul>
+<li>
+<p>Add two <code>PlayMessage</code> activity and configure the custom message for both the cases. You can use Text-To-Speech (TTS) or a audio file as required.</p>
+</li>
+<li>
+<p>Case1 (AMD)
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.5.webp"/></p>
+</li>
+<li>
+<p>Case2 (ABANDONED)
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.6.webp"/></p>
+</li>
+<li>Add <code>DisconnectContact</code> activity and conenct the output of the <code>PlayMessage</code> activity to it</li>
+<li>Also connect the <code>Default</code> outcome of the <code>Case</code> activity to the <code>DisconnectContact</code> activity</li>
+<li>Connect the outcome of <code>OutboundCampaignCallResult</code> activity to the <code>Case</code> activity</li>
+<li>Connect the <code>Case</code> outcome nodes to its respective <code>PlayMessage</code> activity</li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.7.webp"/></p>
+<ul>
+<li>Set <code>Validations</code> to On and <code>Publish Flow</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.8.webp"/></li>
+</ul>
+<h3 id="step-5-create-outdial-queue">Step 5: Create Outdial Queue</h3>
+<ul>
+<li>
+<p>Navigate to <code>Queues</code> and click <code>Create Queue</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.4.webp"/></p>
+</li>
+<li>Configure the outdial queue
+    <ul>
+<li><strong>Name:</strong> <code>Provide any desired Name</code></li>
+<li><strong>Queue Type:</strong> <code>Outdial Queue</code></li>
+<li><strong>Outbound Campaign:</strong> <code>ON</code></li>
+<li><strong>Queue Routing Type:</strong> <code>Longest Available Agent</code></li>
+<li><strong>Call Distribution:</strong> Create Group &gt; Select the team that the agent is part of</li>
+<li><strong>Service Level Threshold:</strong> <code>Set a desired value</code></li>
+<li><strong>Maximum Time in Queue:</strong> <code>Set a desired value</code></li>
+<li><strong>Default Music in Queue:</strong> <code>Set a desired value</code></li>
+</ul>
+</li>
+<li>Click <code>Create</code></li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.1.webp"/></p>
+<h3 id="step-6-create-outdial-entrypoint">Step 6: Create Outdial EntryPoint</h3>
+<ul>
+<li>
+<p>Navigate to <code>Channels</code> and click <code>Create Channel</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.6.webp"/></p>
+</li>
+<li>Configure the outdial EntryPoint
+    <ul>
+<li><strong>Name:</strong> <code>Provide any desired Name</code></li>
+<li><strong>Channel Type:</strong> <code>Outbound Telephony</code></li>
+<li><strong>Service Level Threshold:</strong> <code>Set a desired value</code></li>
+<li><strong>Routing Flow:</strong> <code>Select flow created in Step1</code></li>
+<li><strong>Version Label:</strong> <code>Latest</code> (or as per your configuration)</li>
+<li><strong>Outdial Queue:</strong> <code>Select the Queue created in previous step</code></li>
+</ul>
+</li>
+<li>Click <code>Create</code></li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.10.webp"/></p>
+<h3 id="step-7-create-campaign-group-progressive">Step 7: Create Campaign Group (Progressive)</h3>
+<ul>
+<li>
+<p>Navigate to Contact Center Administration portal
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.13.webp"/></p>
+</li>
+<li>
+<p>Cross launch into Acqueon administration portal
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.14.webp"/></p>
+</li>
+<li>
+<p>Navigate to <code>Group</code> and click <code>+</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.15.webp"/></p>
+</li>
+<li>
+<p>Select <code>Voice Campaign Group</code> option
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.16.webp"/></p>
+</li>
+<li>Configure the below:
+    <ul>
+<li>Name: <code>Enter desired Name</code></li>
+<li>Dialer Name: <code>Select the dialer configured in your tenant</code></li>
+<li>Entry POint: <code>Select the outdial entrypoint created in Step 6</code></li>
+<li>Pacing Mode: <code>Progressive</code></li>
+</ul>
+</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.11.webp"/></p>
+</li>
+<li>Select ANI based on your requirement</li>
+<li>Configure <code>Dial Rate</code> and <code>No Answer Ring Limit</code> as required or as shown in the image below</li>
+<li>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.12.webp"/></li>
+</ul>
+<blockquote class="callout">
+<p>The <code>CPA Parameters</code> tab of the Campaign Group specifies whether CPA and AMD are needed for the call. The CPA parameters are considered advanced and are not typically modified. CPA is performed on the call by the dialer directly - there is no agent awareness. It has the ability to detect FAX machines, busy signals, invalid numbers, no answer calls and answering machines / voicemails.</p>
+</blockquote>
+<ul>
+<li>Enable <code>CPA</code> , <code>AMD Detection</code>, <code>Terminating Tone Detection</code> and click <code>Next</code></li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.13.webp"/></p>
+<ul>
+<li>
+<p>Configure <code>Contact Parameters</code> values as per the requirement and Click <code>Save</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.14.webp"/></p>
+</li>
+<li>
+<p>Verify group status shows as <code>Executing</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.15.webp"/></p>
+</li>
+</ul>
+<h3 id="step-8-create-campaign-progressive">Step 8: Create Campaign (Progressive)</h3>
+<ul>
+<li>
+<p>Navigate to <code>Campaign</code> and click <code>Add Campaign</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.21.webp"/></p>
+</li>
+<li>Configure the below:
+    <ul>
+<li>Name: <code>Enter desired Name</code></li>
+<li>Business Outcome Group: <code>Default group</code></li>
+</ul>
+</li>
+<li>Select Date Range, Time Range, TimeZone as per your requirement</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.16.webp"/></p>
+</li>
+<li>Select <code>Dedicated Campaign Group</code> and select the group created in previous step</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.17.webp"/></p>
+</li>
+<li>Select <code>Default_Simple_Strategy</code> as the contact strategy</li>
+<li>
+<p>Click <code>Next</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.18.webp"/></p>
+</li>
+<li>Leave the default values as such and click <code>Save</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.18.webp"/></li>
+</ul>
+<h3 id="step-9-create-and-upload-contact-list-1">Step 9: Create and upload contact list</h3>
+<ul>
+<li>Create a text file with comma seperated values as shown in the image below</li>
+<li>The first row in the file should be : Firstname,Lastname,Phone</li>
+<li>The second row in the file should be: Test,Agent1,&lt;<code>Any US phone number of your choice</code>&gt;</li>
+<li>Save the file</li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.20.webp"/></p>
+<ul>
+<li>
+<p>Navigate to <code>Contact Lists</code> section. Click on the <code>+</code> sign at the bottom right and click <code>Upload Contacts</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.21.webp"/></p>
+</li>
+<li>Verify “Source Type” is <code>Formatted File</code></li>
+<li>Verify “File Type” is <code>Text/CSV</code> and “Delimiter” is <code>,</code></li>
+<li>
+<p>Click “Choose File” and select the file created in the previous step
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.28.webp"/></p>
+</li>
+<li>
+<p>Navigate to “Field Mapping”, select “ZoneName” as <code>Campaign Specific TimeZone</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.29.webp"/></p>
+</li>
+<li>Navigate to “Modes Mapping”, select “Mobile” as <code>Mobile</code></li>
+<li>
+<p>Click “Upload”
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.2.30.webp"/></p>
+</li>
+<li>
+<p>Click “Refresh” and verify that the list shows up under the list of records
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.22.webp"/></p>
+</li>
+<li>Navigate to <code>Campaign</code> &gt; <code>Actions</code> &gt; <code>Start</code>
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.23.webp"/></li>
+</ul>
+<h3 id="step-10-accept-the-campaign-contact-from-agent-desktop-1">Step 10: Accept the Campaign Contact from Agent Desktop</h3>
+<ul>
+<li>Login to desktop with agent credentials and select the appropriate team that was selected during the outdial queue creation.</li>
+<li>Change agent status to <code>Available</code></li>
+</ul>
+<blockquote class="callout">
+<p>The below example/demo covers a progressive 1:N dialer with Call Progress Analysis (CPA).</p>
+</blockquote>
+<ul>
+<li>
+<p>Once an agent is available, the system will place <code>N</code> customer calls (This value is configured in Step 7 under <code>Dial Rate</code> configuration)</p>
+</li>
+<li>
+<p>For calls which result in live voice, the system will connect the agents</p>
+</li>
+<li>
+<p>If customer call is abandoned or goes to voicemail, our system will invoke the flow to determine how to handle the scenario (Through Configurations done in <code>Step4</code>)</p>
+</li>
+</ul>
+<p><img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.24.webp"/></p>
+<ul>
+<li>In the <code>Progressive &amp; Predictive Campaign Realtime Report</code> we can verify that both the numbers in the contact list were dialed once an agent was available
+<img alt="Outbound" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Acqueon/AE_9.3.25.webp"/></li>
+</ul>
+<h2 id="lab-94-predictive-campaign">Lab 9.4 Predictive Campaign</h2>
+<p>Stay Tuned. Coming Soon !!!</p>
+<h2 id="lab-95-call-guide">Lab 9.5 Call Guide</h2>
+<p>Stay Tuned. Coming Soon !!!</p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="08-feedback-and-journey.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>08 · Feedback and Journey</b></a><a class="foot-card foot-next" href="10-qm-wfo-calabrio.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>10 · QM/WFO - Calabrio</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

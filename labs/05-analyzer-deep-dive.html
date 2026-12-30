@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5 · Analyzer Deep Dive | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Stock and custom reports, visualisations, enhanced fields, threshold alerts and exports in Analyzer.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 5 · Analyzer Deep Dive | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="05-analyzer-deep-dive">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#overview-of-the-lab" data-toc="overview-of-the-lab">Overview of the Lab</a></li><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#admin-portal-dashboard-and-analyzer-user-interfaces" data-toc="admin-portal-dashboard-and-analyzer-user-interfaces">Admin Portal Dashboard and Analyzer User Interfaces</a></li><li><a href="#1-portal-dashboards" data-toc="1-portal-dashboards">1. Portal Dashboards</a></li><li><a href="#2-analyzer-user-interface" data-toc="2-analyzer-user-interface">2. Analyzer User Interface</a></li><li><a href="#3-access-control" data-toc="3-access-control">3. Access Control</a></li><li><a href="#getting-data-insight-using-stock-visualizations" data-toc="getting-data-insight-using-stock-visualizations">Getting Data Insight using Stock Visualizations</a></li><li><a href="#1-execute-stock-reports" data-toc="1-execute-stock-reports">1. Execute Stock Reports</a></li><li><a href="#2-execute-ccx-transition-reports" data-toc="2-execute-ccx-transition-reports">2. Execute CCX Transition Reports</a></li><li><a href="#3-create-custom-visualization-using-stock-visualizations" data-toc="3-create-custom-visualization-using-stock-visualizations">3. Create Custom Visualization using Stock Visualizations</a></li><li><a href="#understanding-data-and-creating-custom-visualizations" data-toc="understanding-data-and-creating-custom-visualizations">Understanding Data and Creating Custom Visualizations</a></li><li><a href="#1-understanding-the-data" data-toc="1-understanding-the-data">1. Understanding the Data</a></li><li><a href="#2-create-realtime-agent-visualization" data-toc="2-create-realtime-agent-visualization">2. Create Realtime Agent Visualization</a></li><li><a href="#3-create-chart-visualization-with-interval" data-toc="3-create-chart-visualization-with-interval">3. Create Chart Visualization with Interval</a></li><li><a href="#dashboards" data-toc="dashboards">Dashboards</a></li><li><a href="#1-stock-dashboards" data-toc="1-stock-dashboards">1. Stock Dashboards</a></li><li><a href="#2-creating-custom-dashboards" data-toc="2-creating-custom-dashboards">2. Creating Custom Dashboards</a></li><li><a href="#new-data-insights" data-toc="new-data-insights">New Data Insights</a></li><li><a href="#1-queue-based-reporting" data-toc="1-queue-based-reporting">1. Queue Based Reporting</a></li><li><a href="#2-global-variable-reporting" data-toc="2-global-variable-reporting">2. Global Variable Reporting</a></li><li><a href="#3-data-reporting-for-digital-channels" data-toc="3-data-reporting-for-digital-channels">3. Data Reporting for Digital Channels</a></li><li><a href="#4-skill-based-reporting" data-toc="4-skill-based-reporting">4. Skill Based Reporting</a></li><li><a href="#5-preferred-agent-reporting" data-toc="5-preferred-agent-reporting">5. Preferred Agent Reporting</a></li><li><a href="#agent-data-insights" data-toc="agent-data-insights">Agent Data Insights</a></li><li><a href="#1-agent-personal-statistics" data-toc="1-agent-personal-statistics">1. Agent Personal Statistics</a></li><li><a href="#2-agent-direct-url-access" data-toc="2-agent-direct-url-access">2. Agent Direct URL Access</a></li><li><a href="#3-embedding-the-report-into-agent-desktop" data-toc="3-embedding-the-report-into-agent-desktop">3. Embedding the report into Agent Desktop</a></li><li><a href="#supplementary-data-capabilities" data-toc="supplementary-data-capabilities">Supplementary Data Capabilities</a></li><li><a href="#1-exportimport-visualizations-template" data-toc="1-exportimport-visualizations-template">1. Export/Import Visualizations Template</a></li><li><a href="#2-visualization-scheduler" data-toc="2-visualization-scheduler">2. Visualization Scheduler</a></li><li><a href="#3-threshold-alerting" data-toc="3-threshold-alerting">3. Threshold Alerting</a></li><li><a href="#using-data-apis" data-toc="using-data-apis">Using Data APIs</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 5</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 05</span>
+        <span class="chip diff-mid">MID</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">2 h · 40 sections · 25 screenshots</span>
+      </div>
+      <h1>Analyzer Deep Dive</h1>
+      <p class="lab-lede">Stock and custom reports, visualisations, enhanced fields, threshold alerts and exports in Analyzer.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="05-analyzer-deep-dive">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Mon, 20 Feb 2023</span>
+      </div>
+    </header>
+    <section class="vars" aria-label="Your lab details">
+    <div class="vars-head">
+      <div>
+        <p class="vars-title">Your lab details</p>
+        <p class="vars-note">Fill these in and every name, queue and extension below updates to match your tenant. Kept in this browser only.</p>
+      </div>
+      <button class="vars-clear" type="button" data-vars-clear>Clear</button>
+    </div>
+    <div class="vars-grid"><label class="vfield"><span>Attendee ID</span><input type="text" data-var-input="attendee" placeholder="ATT042" autocomplete="off" spellcheck="false"></label></div>
+  </section>
+    
+    <div class="prose" id="prose"><html><body>
+
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#admin-portal-dashboard-and-analyzer-user-interfaces">Admin Portal Dashboard and Analyzer User Interfaces</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#getting-data-insight-using-stock-visualizations">Getting Data Insight using Stock Visualizations</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td><a href="#understanding-data-and-creating-custom-visualizations">Understanding Data and Creating Custom Visualizations</a></td>
+<td>Practical Lab</td>
+<td>MEDIUM</td>
+<td>60 min</td>
+</tr>
+<tr>
+<td><a href="#dashboards">Dashboards</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#new-data-insights">New Data Insights</a></td>
+<td>Practical Lab</td>
+<td>HARD</td>
+<td>65 min</td>
+</tr>
+<tr>
+<td><a href="#agent-data-insights">Agent Data Insights</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#supplementary-data-capabilities">Supplementary Data Capabilities</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#using-data-apis">Using Data APIs</a></td>
+<td>Read &amp; Understand</td>
+<td>MEDIUM</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="overview-of-the-lab">Overview of the Lab</h2>
+<p>This hands-on Lab will provide you fundamental and advanced knowledge of Webex Contact Center Data and Analytics, you will learn about data points and metrics across various existing and new capabilities, you will learn how to use stock reports and dashboards.</p>
+<p>This session will guide you step-by-step on how to design and build analytic Visualizations and Dashboards to capture your business &amp; operational KPIs and Actionable Insights.</p>
+<p>You will also learn about new capabilities developed around the new cloud Data platform. Across the sessions, you will get useful tips and tricks to reap the full benefits of the solution and how easily you can mine your data for key insights.</p>
+<h2 id="introduction">Introduction</h2>
+<h3 id="define-your-attendee-id">Define your Attendee ID</h3>
+<p>Enter your attendee ID below and click on <code>SAVE</code>. This will update any relevant names in this lab with your specific attendee ID as prefix, so that your configuration is unique amongst the other attendees.</p>
+
+
+
+<blockquote class="callout callout-tip">
+<p class="block-tip"><strong>NOTE:</strong> the <strong>Attendee ID</strong> should be provided with the admin credentionals. You can share your tenant and dial number with your colleagues so they can do the configuration in parallel. In that case, the <strong>Attendee ID</strong> is the same for all of you, but you can add a sub prefix with the number. _Ex: attendeeID<strong>1</strong>_MMP, attendeeID<strong>2</strong>_MMP, etc.</p>
+</blockquote>
+<h3 id="pre-requisites">Pre-requisites</h3>
+<ul>
+<li>
+<p>To complete all the exercises of this lab, you need to have a <code>Supervisor</code> user, an <code>Agent</code> user as well as an <code>Administrator</code> user created.
+The administrator user should be already provided to you, while the supervisor and agent users should already be created in Lab 1.</p>
+<ul>
+<li>If you have not create these users yet, please follow the steps from <a href="01-admin-experience.html">Lab 1 - Admin Experience</a> to create both of them.</li>
+</ul>
+</li>
+<li>
+<p>For <code>Lab 5</code> exercises, we will need to generate some data that include global variables, callback requests as well as preferred agent routing. To do so, a flow template named <code>AnalyzerLab_Flow</code> has been created (If you do not have the flow, you can download it from <a href="../index.html">here</a> ). To create your own flow based on that and generate data, please do the following steps:</p>
+<ul>
+<li>
+<p>Go to <code>Admin Portal -&gt; Routing Strategy -&gt; Flows</code>.</p>
+</li>
+<li>
+<p>Click on the dots <img alt="Dots" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/dots.webp"/>icon next to the <code>AnalyzerLab_Flow</code> and click on <code>Copy</code>.</p>
+</li>
+<li>
+<p>Open the newly copied flow.</p>
+</li>
+<li>
+<p>Make the following changes:</p>
+<ul>
+<li>
+<p>Rename the flow as <span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span>_AnalyzerLab_Flow.</p>
+</li>
+<li>
+<p>In the <code>Queue Contact</code> node, update the Queue with your own.</p>
+</li>
+<li>
+<p>Find the <code>SetAgentEmail</code> node, update it with the email address of the supervisor user you have created.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Save the flow.</p>
+</li>
+<li>
+<p>Map this flow with your Entry Point and make a few test calls.</p>
+<ul>
+<li>Make sure to make at least one normal call (Agent available &amp; Answers), one callback call (Agent idle, press 1 to prompt for callback and then make agent available to receive the callback) and one preferred agent routing (agent idle, press 2, then make agent available).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><code>Lab 5 - Data Reporting for Digital Channels</code>, we will need digital channel (Chat, Email or Social) data to be generated first. However, as Digital Channels is on a later lab (<a href="12-digital-channels.html">Lab 12</a>), you can skip this specific exercise until some digital data is generated on your tenant to report on.</p>
+</li>
+<li>
+<p>For <code>Lab 6 - Embedding the report in the Agent Desktop</code>, you will need to update the Desktop Layout of your supervisor user, so a unique User Profile needs to be created and linked to your Supervisor user. To achieve this, complete the following steps.</p>
+<ol>
+<li>
+<p>In <a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Admin Portal</a>, go to <code>Provisioning -&gt; User Profiles</code>.</p>
+</li>
+<li>
+<p>Fine the profile named <code>Supervisor_Analyzer</code>. Click on the dots <img alt="Dots" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/dots.webp"/> on the left of the line and then click on <code>Copy</code> <img alt="Copy" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/Copy.webp"/>.</p>
+</li>
+<li>
+<p>Change the <code>Name</code> of the User Profile to <span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span>Supervisor_Analyzer (based on your attendee ID) and <code>Save</code>.</p>
+</li>
+<li>
+<p>Navigate to <code>Provisioning -&gt; Users</code>. Search for your <strong>supervisor</strong> user, click on the dots <img alt="Dots" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/dots.webp"/> on the left of the line and then click on <code>Edit</code>.</p>
+</li>
+<li>
+<p>Change the <code>User Profile</code> of that user to the one you just created and then click on <code>Save</code>.</p>
+</li>
+</ol>
+</li>
+</ul>
+<h3 id="quick-links">Quick Links</h3>
+<blockquote class="callout">
+<p>Admin Portal: <strong><a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">https://portal.wxcc-us1.cisco.com/</a></strong><br/>
+Agent Desktop: <strong><a href="https://desktop.wxcc-us1.cisco.com" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com</a></strong><br/>
+Analyzer: <strong><a href="https://analyzer-v2.wxcc-eu1.cisco.com/analyzer/home" rel="noopener" target="_blank">https://analyzer-v2.wxcc-eu1.cisco.com/analyzer/home</a></strong></p>
+</blockquote>
+<h2 id="admin-portal-dashboard-and-analyzer-user-interfaces">Admin Portal Dashboard and Analyzer User Interfaces</h2>
+<p>This lab is designed to give you basic understanding of Analyzer, <code>user interface</code> features, <code>access controls</code> and permissions as well as the <code>default dashboards</code> available in the Admin Portal. In the following exercises, the goal is the familiarization with the product, interfaces and terminology.</p>
+<h2 id="table-of-contents-1">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-portal-dashboards">Portal Dashboards</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#2-analyzer-user-interface">Analyzer User Interface</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#3-access-control">Access Control</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-portal-dashboards">1. Portal Dashboards</h2>
+<ol>
+<li>
+<p>Login to the <code>Webex CC Administration Portal</code> using the Portal link. Login using your created supervisor user from <a href="01-admin-experience.html">Lab 1</a>.</p>
+</li>
+<li>
+<p>Navigate through the various dashboards via the dropdown to see current tenant information and to familiarize yourself with the four different dashboard views.</p>
+</li>
+<li>
+<p>Search through all the dashboards to find following information:</p>
+<ul>
+<li>Contacts in Queue</li>
+<li>Total Contacts Handled</li>
+<li>Longest Contact Currently in Queue (Realtime)</li>
+<li>Agent State Data (Listing all logged-in agents with their current state)</li>
+<li><strong>Team Details Real-Time</strong> from <code>Contact Centre Overview - Realtime</code> Dashboard <br/></li>
+</ul>
+</li>
+<li>
+<p>Return to the <code>Entry Point - Site Level Dashboard</code> and complete some navigation exercises:</p>
+<ul>
+<li>In <code>Site Interval Realtime - Chart</code> report, filter calls for <strong>Inbound Connected Count</strong> (by clicking on profile variable next to the gear icon)</li>
+<li>Click on <img alt="Expand" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/Expand.webp"/> to open <code>Entry Point Contact Volume – Chart</code> report in a separate window.</li>
+<li>Try the <strong>Duration</strong> filter on top right.</li>
+<li>Open <code>Incoming, Short Contacts - Entry Point</code> report in separate browser tab and <strong>export</strong> the Data as <strong><em>Excel</em></strong>.</li>
+</ul>
+</li>
+</ol>
+<h2 id="2-analyzer-user-interface">2. Analyzer User Interface</h2>
+<ol>
+<li>
+<p><strong>Login</strong> to the <code>Webex CC Analyzer</code> using the Analyzer link above or cross-launch from the Administration portal by clicking on <code>Reporting and Analytics</code>.</p>
+</li>
+<li>
+<p>Navigate around the home screen learning the different features available on this screen.</p>
+</li>
+<li>
+<p>Click on the <code>Visualizations</code> tab on the left.</p>
+</li>
+<li>
+<p>On the top in <code>Search</code> field, search for keyword <strong>“agent”</strong>:</p>
+<ul>
+<li>Click on <code>Agent Realtime</code> report and note down the path for this report.</li>
+<li>Searched items can be further filtered to show Visualizations or Folders from the “Show” dropdown menu. <br/></li>
+</ul>
+</li>
+<li>
+<p>Then, navigate to the path <code>Stock Reports &gt; Real-Time Reports &gt; Agent Reports &gt; Interval Reports</code>.</p>
+<ul>
+<li>Click <img alt="Grid" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/grid.webp"/> to change the view to List view.</li>
+<li>Here you can sort the reports based on a specific header by clicking on it.</li>
+<li>Notice the <code>Temporal Scope</code>, which can be either Realtime or Historical.</li>
+<li><ins>ID is unique for every report and a report can also be searched by its ID.</ins></li>
+</ul>
+</li>
+<li>
+<p>Click the <img alt="Dots" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/dots.webp"/> icon next to the report and then click on Details.</p>
+<ul>
+<li>Make a note of the <code>Date Range</code> and <code>Scheduled Jobs</code>.</li>
+<li>Try the same for any Historical stock report. <br/></li>
+</ul>
+</li>
+<li>
+<p>On the top, click on your <strong>username</strong> and then <code>Help</code> to open the help manual for Analyzer.</p>
+<ul>
+<li>This provides you with an online version of the <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cust_contact/contact_center/webexcc/Analyzer_2/b_analyzeronloinehelp/_b_analyzeronloinehelp_chapter_01.html" rel="noopener" target="_blank">Analyzer User Guide</a>, a great document that provides information about <ins>all the available stock reports, variables as well as functionalities of Analyzer.</ins></li>
+</ul>
+</li>
+<li>
+<p>Click on <code>Threshold Alerts</code> next to the username. Check if there are any active alerts.</p>
+</li>
+<li>
+<p>Click on <code>Tenant Time zone</code> option on the header. Set it to the time-zone in which you want to Run Visualizations (Tenant or Browser).</p>
+</li>
+</ol>
+<h2 id="3-access-control">3. Access Control</h2>
+<p>The goal of this exercise is to review the access controls and permissions you can apply for Analyzer reporting.</p>
+<ol>
+<li>
+<p>Ensure you are logged into the Admin portal with your supervisor user.</p>
+</li>
+<li>
+<p>Open Analyzer in a new tab to enable you to switch between tasks in Portal and Analyzer.</p>
+</li>
+<li>
+<p>You would notice two folders: <code>Admin</code> and <code>Stock</code> Reports.</p>
+</li>
+<li>
+<p>Create a folder for yourself under Visualisations with the name Team_<span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span>, based on your attendee ID.</p>
+</li>
+<li>
+<p>In Admin Portal, navigate on the left to <code>Provisioning -&gt; Users</code>. Use the Search bar to find your user. You can search for your student number to make it easy. Check which <code>User Profile</code> is being used by your user.</p>
+</li>
+<li>
+<p>Edit your User profile by navigating to <code>User Profiles</code> and selecting the ellipsis menu next to that profile, then click <code>Edit</code>. Then, in your User Profile, navigate to <code>Access Rights</code>.</p>
+<ul>
+<li>Set all folders except yours to “None”.</li>
+</ul>
+<p><strong><em>Note: Stock Folder cannot be modified and is visible to all.</em></strong></p>
+</li>
+<li>
+<p><code>Save</code> the User profile.</p>
+</li>
+<li>
+<p><strong>Logout</strong> from the Administrator portal, <strong>close</strong> the Browser and login back with your supervisor user.</p>
+</li>
+<li>
+<p>Go Back to the <code>Analyzer -&gt; Visualizations</code> and check if the applied folder restrictions are visible. You should be able to see only the Stock Reports and your own folder.</p>
+</li>
+</ol>
+<p>You can always consult the <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cust_contact/contact_center/webexcc/Analyzer_2/b_analyzeronloinehelp/_b_analyzeronloinehelp_chapter_01.html#topic_38C3FADD09C46F7A0073A1F4452D23F2" rel="noopener" target="_blank">Analyzer User Guide Access Control</a> chapter on complete information on permissions and access control for each type of user.</p>
+<h2 id="getting-data-insight-using-stock-visualizations">Getting Data Insight using Stock Visualizations</h2>
+<p>This lab is designed to give you a basic understanding of <code>stock visualizations</code>, how to execute them and how to use them to create custom visualizations as per your business requirements.</p>
+<p><ins>Reports created in this lab will be used in later labs to create a custom dashboard.</ins></p>
+<h2 id="table-of-contents-2">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-execute-stock-reports">Execute Stock Reports</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#2-execute-ccx-transition-reports">Execute CCX Transition Reports</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#3-create-custom-visualization-using-stock-visualizations">Create Custom Visualization using Stock Visualizations</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-execute-stock-reports">1. Execute Stock Reports</h2>
+<ol>
+<li>
+<p>Go to <code>Visualizations</code>. Navigate to <code>Stock Reports</code> folder.</p>
+</li>
+<li>
+<p>Review the below Stock report structure.</p>
+</li>
+</ol>
+<p><img alt="StockStructure" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/StockStructure.webp"/></p>
+<ol>
+<li>
+<p>Search for and execute the <code>Agent Details</code> report.</p>
+</li>
+<li>
+<p>Update the <code>Filters</code> to show data for <strong>Today</strong> and at <strong>Hourly</strong> interval.</p>
+</li>
+<li>
+<p>Click on the hamburger menu to check the <code>Data summary</code> and <code>Details</code>. Review the following information:</p>
+<ul>
+<li>Records found</li>
+<li>Time to compute</li>
+<li>Number of Rows and Columns</li>
+<li>Report Duration and Interval
+<br/></li>
+</ul>
+</li>
+<li>
+<p>Click on the <code>Settings</code> button. The Row segments and report variables are now visible.</p>
+</li>
+<li>
+<p>Drag all <code>Row segments</code> fields except <strong><em>Agent name</em></strong> and <strong><em>Interval</em></strong> to the <code>Hidden Segments</code> section.</p>
+</li>
+<li>
+<p>Also, by Clicking the Eye <img alt="eye" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/eye.webp"/> symbol, hide the <code>Initial Log In Time</code> and <code>Final Log Out Time</code> fields.</p>
+</li>
+<li>
+<p>Now, click again the <code>Settings</code> to hide Row and Profile variables.</p>
+</li>
+<li>
+<p>Go to the <strong>Table Summary</strong> on the bottom and review the summary results of each column.</p>
+</li>
+<li>
+<p>Review the Analyzer URL for the report which shows the <code>tid</code> which is the <strong>Tenant ID</strong> and <code>rid</code> which is the <strong>report ID</strong>. <ins>The tenant ID is unique to every tenant</ins>. The report ID allows you to also search in the search box for visualization using the ID for that visualization.
+For example, searching –100 will bring up the Agent Details Report.</p>
+</li>
+<li>
+<p>Search through the stock reports and find below information:</p>
+<ul>
+<li>Historical Agent Details with Staff hours information</li>
+<li>Agent Idle state information</li>
+<li>Realtime Queue Statistics</li>
+<li>Agent Usage Report</li>
+<li>Average service level in Card format</li>
+</ul>
+</li>
+</ol>
+<p><strong><em>Tips:</em></strong></p>
+<ol>
+<li><strong><em>Look in the Stock folder structure to find the type of reports that possibly contain the requested information.</em></strong></li>
+<li><strong><em>Use search functionality with keywords used in the requested data.</em></strong></li>
+</ol>
+<h2 id="2-execute-ccx-transition-reports">2. Execute CCX Transition Reports</h2>
+<p>For customers migrating from CCX over to Contact Center, Cisco has provided <ins>nine historical stock reports</ins> that have the same look and feel as CCX reports. This provides those customers with the most common CCX reports in Webex CC as prebuilt reports.</p>
+<ol>
+<li>
+<p>From the Analyzer portal, go to <code>Stock Reports -&gt; Transition Reports</code>.</p>
+</li>
+<li>
+<p>All 9 of these reports can be run, copied to be edited or scheduled just like any other historical report.</p>
+</li>
+<li>
+<p>Execute the <code>CSQ All Fields Report</code>. Take note that <code>CSQ All Fields</code> is a common CCX report. This stock report mirrors the same column headers contained in the CCX report. Rather than name this report simply a Queue Report, we have used the CCX terminology for queues as well as to map the same fields into the report and make the transition smoother.</p>
+</li>
+</ol>
+<h2 id="3-create-custom-visualization-using-stock-visualizations">3. Create Custom Visualization using Stock Visualizations</h2>
+<p>In this exercise we will copy a stock report to create a new custom report. The new report will show the Team Performance from yesterday. As a supervisor, you will be able to use the report to view:</p>
+<ul>
+<li>Team Name</li>
+<li>Agent name</li>
+<li>Login and logout time</li>
+<li>Total contacts handled</li>
+</ul>
+<p><strong>Objective</strong> is to create a report to see the following Queue level data insights:</p>
+<ul>
+<li>% Service Level</li>
+<li>% Abandoned Calls</li>
+<li>Number of Total Calls</li>
+<li>ASA (Average Speed of Answer)</li>
+<li>Telephony only Contacts</li>
+</ul>
+<p><strong><em>Tips:How to search for the right report to match your requirements?</em></strong> <ins>There are three ways</ins> :</p>
+<ol>
+<li>Go into the <code>Stock Report Directory</code> structure (Step 2 in exercise <a href="05-analyzer-deep-dive.html#1-execute-stock-reports">2.1</a>) and look for something similar, e.g. we are looking for a <code>Historical -&gt; Multimedia Report</code>.</li>
+<li>Search for keywords matching your desired report data, e.g. search for <code>Service level</code>.</li>
+<li>Search in the <code>Analyzer User Guide</code> for the data point and identify the report.</li>
+</ol>
+<p><code>Queue Service Level</code> report comes as a result in all three ways and seems to be covering what we are looking for, so execute that report and validate the data.</p>
+<p>Based on the data inside that report, we need to do the following steps:</p>
+<ol>
+<li>
+<p>Identify what needs to be changed to meet the requirements.</p>
+<ul>
+<li><code>Duration</code> needs to be updated to <strong>Yesterday</strong>.</li>
+<li>Few field name headers need to be renamed.</li>
+<li><code>Channel Type</code> need to be set to <strong>Telephony</strong>.</li>
+<li><code>Not-required</code> fields to be <strong>removed</strong>.</li>
+<li><code>% Abandoned</code> is missing in this report (needs to be added).</li>
+</ul>
+</li>
+<li>
+<p>Create a copy of this report by clicking on the <code>dots</code> icon and <code>Create a Copy</code>.</p>
+</li>
+<li>
+<p>Complete below changes:</p>
+<ul>
+<li>Update the <code>Start Time</code> to <strong>Today</strong> and <code>Interval</code> as <strong>None</strong>.</li>
+<li>Right click on the <code>Channel type</code> and add a filter for <strong>Telephony</strong>.
+<ins>Filters are a very powerful tool that allows us to only extract the data that meet specific criteria. They can be applied on a variable on a report level. In this case, we make sure to only account for the calls that have their Channel Type marked as “telephony”.</ins></li>
+<li>Since we created a filter to only show telephony Channel, we can <code>remove Channel Type</code> from the Row segment as it is redundant. <ins>Filter has been applied on report level from the previous step.</ins></li>
+<li>Right click on the field <code>In Service Level%</code>. Click <code>Edit</code> and update the name as <code>%ServiceLevel</code>.</li>
+<li>Hide unnecessary fields by clicking on <code>Eye</code> symbol on the <code>Profile Variables</code>.</li>
+<li>Notice that <code>% Abandoned field</code> is there in the report, but it’s hidden. <code>Unhide</code> it.</li>
+</ul>
+</li>
+<li>
+<p>You can already see a preview of the report in <code>Edit</code> mode. Scroll through it to see if it meets what we are looking for.</p>
+</li>
+<li>
+<p>If yes, click <code>Save As</code>. Name report as <code>2.3_Queue Service Level</code>. Select your folder and click <code>OK</code>.</p>
+</li>
+<li>
+<p>Click <code>Preview</code>.</p>
+</li>
+<li>
+<p>Notice that some Fields are taking too much width like the <code>Avg Speed Of Answer</code> column.</p>
+</li>
+<li>
+<p><code>Double click</code> the column lines. This will adjust the width of each column to the size of the values. Any change on the column width is stored and remains on the report even after refresh. You can also adjust the width manually by clicking on the column line and dragging left or right to resize it.</p>
+</li>
+</ol>
+<h2 id="understanding-data-and-creating-custom-visualizations">Understanding Data and Creating Custom Visualizations</h2>
+<p><img alt="DataRepos" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/DataRepos.webp"/></p>
+<p>There are 4 key <code>repositories</code> that we will learn about in this chapter:</p>
+<p><strong>Customer</strong></p>
+<ul>
+<li>Customer Session Record (CSR)</li>
+<li>Customer Activity Record (CAR)</li>
+</ul>
+<p><strong>Agent</strong></p>
+<ul>
+<li>Agent Session Record (ASR)</li>
+<li>Agent Activity Record (AAR)</li>
+</ul>
+<h2 id="table-of-contents-3">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-understanding-the-data">Understanding the Data</a></td>
+<td>Practical Lab</td>
+<td>MEDIUM</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#2-create-realtime-agent-visualization">Create Realtime Agent Visualization</a></td>
+<td>Practical Lab</td>
+<td>MEDIUM</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#3-create-chart-visualization-with-interval">Create Chart Visualization with Interval</a></td>
+<td>Practical Lab</td>
+<td>MEDIUM</td>
+<td>20 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-understanding-the-data">1. Understanding the Data</h2>
+<p>In this exercise, you will spend some time understanding the Webex Contact Center data and schema in which data is stored.</p>
+<ol>
+<li>
+<p>Navigate to Analyzer and click on <code>Create New</code> and select <code>Visualization</code> to create a new report that will be saved in your attendee folder.</p>
+</li>
+<li>
+<p>Select the Type as <code>Customer Session Record</code>.</p>
+</li>
+<li>
+<p>Select <code>Start Time</code> as <strong>Today</strong>.</p>
+</li>
+<li>
+<p>Click on <code>Profile variables</code>.</p>
+</li>
+<li>
+<p>Add the following profile variable of type <strong>Fields</strong>:</p>
+<ul>
+<li>Search for <strong><em>session</em></strong> and select <code>Contact Session ID</code> under fields and drag&amp;drop it into Profile Variables.</li>
+<li>Select the <code>Value of Contact Session ID</code> under Formula.</li>
+</ul>
+</li>
+<li>
+<p>Similarly, add the values of below fields:</p>
+<ul>
+<li>DNIS</li>
+<li>Entry point</li>
+<li>IVR Script Name</li>
+<li>Final Queue Name</li>
+<li>Team</li>
+<li>Agent</li>
+</ul>
+</li>
+<li>
+<p>Save the report as <code>3.1_CSR_Today_ValueReport</code> in your attendee folder after you have added all of them.</p>
+</li>
+<li>
+<p><code>Preview</code> the Report.</p>
+</li>
+<li>
+<p>Next click on any session ID, then click on <code>Zoom</code> icon <img alt="Zoom" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/zoom.webp"/>.</p>
+</li>
+<li>
+<p>Make a note of all the Call Activities during this session (Call Activity Records).</p>
+</li>
+<li>
+<p>On the Drill Down on the left, search for <code>Team Name</code> and click on it.</p>
+</li>
+<li>
+<p>Team name will be added to Drill-down view.</p>
+</li>
+<li>
+<p>Launch it in a separate tab.</p>
+</li>
+<li>
+<p>Move <code>Contact Start Timestamp</code> and <code>Contact End Timestamp</code> next to <code>nextState_s</code> by dragging them.</p>
+</li>
+<li>
+<p>Click <code>Export as Excel</code> and save a copy of Call Activity records.</p>
+</li>
+<li>
+<p>Now, apply everything you learnt and create a similar report for <code>Agent Session Record</code> with below value fields and <code>Start Time</code> as <strong>Today</strong>.</p>
+<ul>
+<li>Agent Session ID</li>
+<li>Agent Name</li>
+<li>Agent Endpoint (DN)</li>
+<li>Team Name</li>
+<li>Current State</li>
+<li>Channel type</li>
+</ul>
+</li>
+<li>
+<p>Save it as <code>3.1_ASR_Today_ValueReport</code> in your folder and Click <code>Preview</code>.</p>
+</li>
+<li>
+<p>Click on <code>hamburger</code> menu next to Value of Current State.</p>
+</li>
+<li>
+<p>Uncheck all the states except <code>Idle</code>.</p>
+</li>
+</ol>
+<h2 id="2-create-realtime-agent-visualization">2. Create Realtime Agent Visualization</h2>
+<p>In this exercise, we will create a custom visualization to showcase the state of agents on a Realtime basis. While completing this Exercise, you will be able to understand and use some key capabilities like:</p>
+<ul>
+<li>Fields and Measures</li>
+<li>Enhanced Fields</li>
+<li>Formulas</li>
+<li>Drill-down</li>
+<li>Group Summary</li>
+<li>On the Fly-filter</li>
+<li>Filtering</li>
+</ul>
+<p><strong>Objective</strong>: Create an Agent Real-time state report with following data insights:</p>
+<ul>
+<li>State of Agents on real-time basis for Telephony channel</li>
+<li>Capture key metrics
+    <ul>
+<li>Agent Team</li>
+<li>Agent Name</li>
+<li>Agent State</li>
+<li>Idle Code</li>
+<li>Total number of agents logged-in</li>
+<li>Number of Agents in Available and idle state for each team</li>
+<li>Duration in the State</li>
+</ul>
+</li>
+<li>Create a high-level view, based on Line of business (Group or Teams)</li>
+<li>Have Data summarize based on each Line of Business (LOB)</li>
+<li>Have options to filter the data based on LOB and Idle code</li>
+<li>Create some visual indication when certain agents are in Idle state for long duration</li>
+</ul>
+<p>To create a report with all the above requirements, we need to complete the following steps:</p>
+<ol>
+<li>
+<p>Create a new visualization in Analyzer as an <code>Agent Activity Record</code>.</p>
+</li>
+<li>
+<p>Set <code>Start Time</code> as <strong>Realtime</strong>.</p>
+</li>
+<li>
+<p>Set <code>Duration</code> as <strong>None (Snapshot)</strong>.</p>
+</li>
+<li>
+<p>Set <code>Refresh</code> duration as <strong>3 Seconds</strong>.</p>
+</li>
+<li>
+<p>Next, we will begin adding variables to the visualization. Click on <code>Row Segment</code> and add:</p>
+<ul>
+<li>Team Name</li>
+<li>Agent Name</li>
+<li>Activity State</li>
+<li>Idle Code Name</li>
+</ul>
+</li>
+<li>
+<p>Next, click on <code>Profile Variables</code>, search for <code>Agent Session ID</code> and add the Count of it under formulas. Rename the name as <strong><em>#Total</em></strong>.</p>
+</li>
+<li>
+<p>To capture Available Agent Count, add <code>Agent Session ID</code> again. Name it as <strong><em>#Available</em></strong>.</p>
+<ul>
+<li>Drag <code>Activity State</code> as Filter with value <strong>“available”</strong> and save it.</li>
+</ul>
+</li>
+<li>
+<p>Repeat step 7 to add Idle Agent count, this time with filter value <strong>“idle”</strong>. Name it as <strong><em>#Idle</em></strong>.</p>
+</li>
+<li>
+<p>Next, we need to capture the <code>State Duration</code>. We will achieve this by using a <strong><em>formula</em></strong> to subtract the activity start time from current time, which will give us the activity duration.</p>
+<ul>
+<li>Search for Profile variable Measure <code>Activity Start Timestamp</code>.</li>
+<li>Under formula, select <code>Minimum Activity Start Timestamp</code> and save it.</li>
+<li><strong>Right click</strong> on the field and click <code>New Formula</code>.</li>
+<li>Name it <code>Duration</code>, swap the fields by clicking <img alt="Swap" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/swap.webp"/>.</li>
+<li>Click on the empty field and select <code>Current Timestamp</code>.</li>
+<li>Select <code>Subtraction</code> operator <img alt="Substract" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/substract.webp"/>.</li>
+<li>Right click the <code>Duration</code> profile variable, and set the <code>Duration Number Format</code> as <strong>Duration &gt; MM:SS</strong>.</li>
+<li><code>Hide</code> Minimum Activity Start Timestamp.</li>
+</ul>
+</li>
+<li>
+<p>Re-order the variables by dragging and dropping the variables in the order that you wish to see them in the report.</p>
+</li>
+<li>
+<p>Save the report as <code>3.2_AAR_RT_AgentState</code> in your folder and click <code>Preview</code>.</p>
+</li>
+<li>
+<p>Notice that the <strong>#Total</strong> count for each agent is “7”.</p>
+<ul>
+<li>This is because each agent is a multi-channel agent (with total 7 channels, 1 voice, and 6 Digital ones).</li>
+<li>In this case, we want to capture data for <code>Telephony channel</code> only so let’s add a Channel Filter for Telephony.</li>
+<li>Go back to the report edit mode and add <code>Filter</code> with Channel Type as Telephony.</li>
+</ul>
+</li>
+<li>
+<p>Save the visualization and click on <code>Preview</code> to run it again.</p>
+</li>
+<li>
+<p>We are still missing below asks:</p>
+<ul>
+<li>Create a high-level view, based on Line of Business (Groups or Teams)</li>
+<li>Have data summarized based on each Line of Business (LOB)</li>
+<li>Have options to filter the data based on LOB and idle code</li>
+<li>Create some visual indication when certain agents in idle state for long duration.</li>
+</ul>
+</li>
+<li>
+<p>Update the <code>Output Type</code> to <strong>Heatmap</strong>.</p>
+</li>
+<li>
+<p>To create a LOB group:</p>
+<ul>
+<li>
+<p>Right click on the Team name and then <code>Create Enhanced Field</code>.</p>
+</li>
+<li>
+<p>Name the Field LOB_Grouping<span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span>, based on your attendee IT.</p>
+</li>
+<li>
+<p>Add 2 groups containing the following teams:
+Group1 : Select your Team only
+Group2 : Select any other team available.</p>
+</li>
+<li>
+<p><code>Save</code> it.</p>
+</li>
+<li>
+<p>Make this <code>Enhanced Field</code> global so it can be used for any other visualizations with need of creating it again.</p>
+</li>
+<li>
+<p>Right click LOB_Grouping<span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span> -&gt; Click Save -&gt; When prompted, click Save again.</p>
+</li>
+<li>
+<p>Field is now saved and can be used in any other report.</p>
+</li>
+<li>
+<p>Optionally, you can verify this by deleting the LOB_Grouping<span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span>.</p>
+</li>
+<li>
+<p>Next, click on <code>Row Segments</code>, search for the enhanced field you created under <code>Enhanced Fields</code> and drag&amp;drop LOB_Grouping<span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span></p>
+</li>
+<li>
+<p>Move LOB_Grouping<span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span> as top Row Segment.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>To Create a <strong><em>Summary</em></strong> at LOB level:</p>
+<ul>
+<li>
+<p>Click <code>Show Summary</code> option and select LOB_Grouping<span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span></p>
+</li>
+<li>
+<p>Click <code>Customize</code>.</p>
+</li>
+<li>
+<p>Go to LOB_Grouping level</p>
+</li>
+<li>
+<p>Select <code>SUM</code> for #Total, #Idle, #Avaliable and <code>Save</code> it.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Lastly, add the on-the fly filters for the LOB Grouping and Idle Code Name.</p>
+<ul>
+<li>Click on <code>Show Filter On Run Mode</code> on the settings on the left.</li>
+<li>Select <code>LOB_Grouping</code> and <code>Idle Code Name</code>.</li>
+</ul>
+</li>
+<li>
+<p>Save visualizations and check the <code>Preview</code>.</p>
+</li>
+</ol>
+<h2 id="3-create-chart-visualization-with-interval">3. Create Chart Visualization with Interval</h2>
+<p>In this exercise, we will create a visualization in chart view of historical data for total calls and abandoned calls.</p>
+<ol>
+<li>
+<p>Create a new <code>Visualization</code>.</p>
+</li>
+<li>
+<p>Set it as a <code>Customer Session Record</code>.</p>
+</li>
+<li>
+<p>Next, set this visualization as a <strong>Monthly</strong> report, select <strong>This Month</strong> as the <code>Start Time</code>. Then under <code>Compute</code>, we will select <code>Interval</code> as <strong>Daily</strong>.</p>
+</li>
+<li>
+<p>Click on <code>Profile Variables</code>. Find <code>Contact Session ID</code> and drag and drop that into the report. When prompted, we will select <code>Count of Session IDs</code> as formula and rename the field as <strong>Total Calls</strong>.</p>
+</li>
+<li>
+<p>Next, we will add <code>Abandoned Calls</code> to the report.</p>
+<ul>
+<li>Drag and drop the <code>Contact Session ID</code> over to the report again.</li>
+<li>Select <code>Count of Contact Session ID</code> under formula and name it <strong>AbandonedCalls</strong>.</li>
+<li>In order to get abandoned calls, we will need to create a <code>Filter</code>.</li>
+<li>In this same window, search for <code>Termination Type</code> from the drop down menu. Select it and drag and drop as a Filter.</li>
+<li>From the filter select only <code>Abandoned</code>. Click <code>Save</code>.</li>
+</ul>
+</li>
+<li>
+<p>Lastly, we want this visualization to render as a <code>Chart</code>, so we will change the <code>Output type</code> from Table to <code>Line Chart</code>.</p>
+</li>
+<li>
+<p>Click <code>Hide table</code> and <code>Save</code> the report.</p>
+</li>
+<li>
+<p>Save this chart as <code>3.3_CSR_ContactVolume</code> in your folder and Run the report.</p>
+</li>
+<li>
+<p>Execute the visualization, you can hover over points of the line chart to see values of total calls and abandoned calls.</p>
+</li>
+<li>
+<p>Alternatively, we can re-save the report in a Bar chart format. To do this, go back to Edit mode and change the output type to <code>Bar chart</code>. Save and refresh the report.</p>
+</li>
+</ol>
+<h2 id="dashboards">Dashboards</h2>
+<p>This lab is designed to introduce you to the <code>dashboards</code> available in Analyzer. Dashboards are available for Historical, Realtime and Business Metrics. You will learn about and run some useful stock dashboards as well as create a custom one.</p>
+<h2 id="table-of-contents-4">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-stock-dashboards">Stock Dashboards</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#2-creating-custom-dashboards">Creating Custom Dashboards</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-stock-dashboards">1. Stock Dashboards</h2>
+<ol>
+<li>
+<p>Start at the <code>Analyzer</code> home page.</p>
+</li>
+<li>
+<p>Navigate to the <code>Dashboard</code> folder from the menu icon on the left-hand side. Once there, you will notice that <ins>all the same folders created under Visualizations exist in Dashboards as well.</ins></p>
+</li>
+<li>
+<p>Click on the <code>Stock Reports</code> folder. You will notice dashboards are categorized under the following types: Historical, Realtime and Business Metrics.</p>
+</li>
+<li>
+<p>Under <code>Business Metrics</code>, run the <code>Abandoned Contacts</code> dashboard by double clicking the dashboard.</p>
+</li>
+<li>
+<p>This dashboard contains several different types of data reports. Take some time to familiarize yourself with them.</p>
+</li>
+<li>
+<p>Expand the <code>Customer Journey</code> dashboard by clicking on the blue launch button and observe contact distribution across IVR, Queue and Agent.</p>
+</li>
+<li>
+<p>Navigate back to the main dashboard directory and open a dashboard named <code>Contact Volume Historical Dashboard</code> under the <strong>Stock reports &gt; Historical &gt; Multimedia</strong> directory.</p>
+</li>
+<li>
+<p><code>Create a copy</code> of this dashboard and edit to make some changes.</p>
+<ul>
+<li>Click the <code>ellipses</code> buttons to create a copy.</li>
+</ul>
+</li>
+<li>
+<p>Remove the <code>Contact Volume dashboard</code> table format from the bottom of the dashboard.</p>
+</li>
+<li>
+<p>Next, we will add another report to this dashboard. Find the report created in Lab 3.2 called <code>3.2_AAR_RT_AgentState</code> under your Team folder and drag that into the dashboard on top of the chart. Adjust the height and width of the report.</p>
+</li>
+<li>
+<p>Update the Dashboard name as <code>4.1_Contact_Volume_AgentState</code> below <code>Save</code> option.</p>
+</li>
+<li>
+<p>Save this Dashboard as <code>4.1_Contact_Volume_AgentState</code> and execute it.</p>
+</li>
+</ol>
+<h2 id="2-creating-custom-dashboards">2. Creating Custom Dashboards</h2>
+<p>We will create a new Dashboard using the below visualizations which we have created in previous labs together with some stock visualizations.</p>
+<p><strong>Objective</strong>: Create a dashboard to provide insights on:</p>
+<ul>
+<li>How are contacts trending historically around Total vs Abandoned calls?
+    <ul>
+<li>Via 3.3_CSR_ContactVolume</li>
+</ul>
+</li>
+<li>How are Agents performing today?
+    <ul>
+<li>Via Team Details Real-Time</li>
+</ul>
+</li>
+<li>How is the Customer experience right now?
+    <ul>
+<li>Via Average Service Level Card Real-Time</li>
+<li>Via Longest Contact Currently in Queue Card Real-Time</li>
+</ul>
+</li>
+<li>What are agents doing (what is their state) in Realtime?
+    <ul>
+<li>Via 3.2_AAR_RT_AgentState</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>
+<p>Navigate to the <code>Dashboards</code> section of Analyzer and <code>Create New Dashboard</code>.</p>
+</li>
+<li>
+<p>Drag the following created reports from your attendee folder to the dashboard.</p>
+<ul>
+<li>3.2_AAR_RT_AgentState</li>
+<li>3.3_CSR_ContactVolume</li>
+</ul>
+</li>
+<li>
+<p>Search for the other visualizations and drag them in the panel.</p>
+<ul>
+<li>Team Details Real-Time</li>
+<li>Average Service Level Card Real-Time</li>
+<li>Longest Contact Currently in Queue Card Real-Time</li>
+</ul>
+<p><strong><em>Tip: If you are having issues with dragging the visualizations, try dragging it next to an already added report instead of a random free space in the dashaboard.</em></strong></p>
+</li>
+<li>
+<p>Arrange them in a presentable view by moving them around and extending.</p>
+</li>
+<li>
+<p>Name the dashboard as <code>Lab Custom Dashboard</code>.</p>
+</li>
+<li>
+<p><code>Save</code> this dashboard as <code>4.2_CustomDashboard</code> inside your student folder.</p>
+</li>
+<li>
+<p>Run the dashboard by clicking <code>Preview</code>.</p>
+</li>
+<li>
+<p>Recently, we have added the <ins>ability to use filters in dashboards as well</ins> (this is controlled by a Feature Flag, you need to request this through your PSM/CSM). Depending on the type of reports included in your dashboard, you will have option to filter to customize the information that is displayed on the dashboard. In this screenshot we have Run filter with option for Interval and Duration.</p>
+</li>
+</ol>
+<h2 id="new-data-insights">New Data Insights</h2>
+<h2 id="table-of-contents-5">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-queue-based-reporting">Queue Based Reporting</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#2-global-variable-reporting">Global Variable Reporting</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#3-data-reporting-for-digital-channels">Data Reporting for Digital Channels</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#4-skill-based-reporting">Skill Based Reporting</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#5-preferred-agent-reporting">Preferred Agent Reporting</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-queue-based-reporting">1. Queue Based Reporting</h2>
+<blockquote class="callout callout-tip">
+<p><strong>NOTE:</strong> Queue Based Reporting feature is still <strong>in development</strong> and not yet GA. Please discuss with your PSM/CSM if you want to enable and test this feature in your own tenant.</p>
+</blockquote>
+<p>Queue Based Reports offer the standard fields and measures you know but aggregated at Queue level (i.e. Per Queue level &amp; Per Agent Level Metrics).</p>
+<ul>
+<li><code>Call statistics</code>, such as calls presented, handled, abandoned, and dequeued.</li>
+<li><code>Service Level statistics</code>, such as Average Queue Time, Average Speed of Answer, and Average Abandoned Time.</li>
+</ul>
+<p>There are additionally <strong>3 new stock reports</strong>:</p>
+<ul>
+<li>Queue Activity by Queue</li>
+<li>Queue All Fields Report</li>
+<li>Queue Call Distribution Summary</li>
+</ul>
+<p>In this exercise, you will see how Queue based data is different from Contact Session and Contact Activity Data and how you can use Queue based reports to capture more precise insights for your contact center at the queue level which help with more accurate and predictive actions.</p>
+<p>Before continuing with this exercise make, sure you have made some test calls and used <code>Preferred Agent Routing</code> to handle the calls (Refer to instructions on <a href="05-analyzer-deep-dive.html">Pre-requisites</a>).</p>
+<p>In this exercise you will notice how data are captured across 3 different types of repositories: Customer Session Record (CSR) , Customer Activity Record (CAR) and Queue Record and how <code>Queue Record</code> offers much clear data points for contact center.</p>
+<p><img alt="Queue1" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/Queue1.webp"/></p>
+<p><img alt="Queue2" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/Queue2.webp"/></p>
+<p>Follow the steps below to complete this exercise:</p>
+<ol>
+<li>
+<p>Edit <code>3.1_CSR_Today_ValueReport</code> and add <code>Preferred Agent Name</code> as a filter -&gt; Select your user in the field.</p>
+</li>
+<li>
+<p>Save the visualizations and <code>Preview</code>.</p>
+</li>
+<li>
+<p>Make a Note of Call session along with the Queue Name and capture in this document (For future use).</p>
+</li>
+<li>
+<p>Next Click on any Session Id and click on Zoom <img alt="Zoom" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/zoom.webp"/> to drill down into the Session.</p>
+</li>
+<li>
+<p>Here, makes a note of all the Activities for this session and make a note of the Queue name across various activities (Click on Next page at the bottom if applicable).</p>
+</li>
+<li>
+<p>Navigate to Analyzer and Create a new report visualization that will be saved in your atendee folder. Create <code>New Visualization</code>.</p>
+</li>
+<li>
+<p>Select the Type as <code>Queue Record</code>.</p>
+</li>
+<li>
+<p>Select <code>Duration</code> as <strong>Today</strong>.</p>
+</li>
+<li>
+<p>Click on <code>Profile variables</code>.</p>
+</li>
+<li>
+<p>Add the Profile variable Fields.</p>
+<ul>
+<li>Search for session and select <code>Contact Session ID</code> and drop it into Profile Variable .</li>
+<li>Select the <code>Value of Contact Session ID</code>.</li>
+<li>Next Add below fields and Save the report as <code>5.1_QBR_Today_ValueReport</code> in your folder:
+        <ul>
+<li>CallLeg ID</li>
+<li>CallLeg Start Timestamp (Set Date/Time Format )</li>
+<li>CallLeg End Timestamp (Set Date/Time Format )</li>
+<li>Queue Name</li>
+<li>Agent Name</li>
+<li>Is Within Service Level</li>
+<li>Service Level Threshold (Set Duration format)</li>
+<li>Handle Type</li>
+</ul>
+</li>
+<li><code>Preview</code> the Report.</li>
+</ul>
+</li>
+<li>
+<p>Click Hamburger icon next to Customer Session ID</p>
+</li>
+<li>
+<p>Filter it for the session selected in step-4 above. You will notice all Call legs associated with this Contact session.</p>
+</li>
+<li>
+<p>Next, Go to <code>Stock Reports &gt; Historical Reports &gt; Queue Reports</code>.</p>
+<ul>
+<li>Preview all three Queue Stock reports and make a note of various data points.</li>
+</ul>
+</li>
+</ol>
+<h2 id="2-global-variable-reporting">2. Global Variable Reporting</h2>
+<p><strong><em>Global Variables)</em></strong> allow you to save Call associated or Agent entered Data or data from external applications into the reporting. You must mark the Global variable as Reportable (Max 100 Reportable) to report on this data. Variable can be of following types:</p>
+<ul>
+<li>Boolean</li>
+<li>String: 256-character limit</li>
+<li>Integer</li>
+<li>Decimal</li>
+<li>Date Time</li>
+</ul>
+<p>In this Exercise you see how you can capture the data using Global variable and use in visualizations to capture the key insights.</p>
+<ul>
+<li>Before continuing with this Lab, make sure you have made some test calls and opted for Callback by keeping your agent in Idle state.</li>
+<li>Next, change your agent state to Available, callback will be established.</li>
+<li>Make a note of your agent desktop call data information.</li>
+</ul>
+<p>You would notice two Global Variables: TODO</p>
+<ul>
+<li>Global_IsCallback (Integer)</li>
+<li>Global_AttendeeID (String)</li>
+</ul>
+<p>The Data insights we want to capture is two fold:</p>
+<ul>
+<li>Value of Caller entered digits in IVR</li>
+<li>Number of calls opted for Callback Per Student and SUM total</li>
+</ul>
+<ol>
+<li>
+<p>Create a visualization with the following characteristics:</p>
+<ul>
+<li>Choose <code>Start Time</code> as <strong>Today</strong>.</li>
+<li>Select <code>Global_StudentID</code> in <code>Row Segments</code>.</li>
+<li>In profile variable under <code>Measure</code> select <code>Sum of Global_IsCallback</code> (Note: Check Measures as this is an integer variable not string)</li>
+<li>Enable <code>Run mode filter</code> for Global_StudentID</li>
+</ul>
+</li>
+<li>
+<p>Save the visualizations as <code>5.2_GlobalVariable</code> in your Folder and <code>Preview</code>.</p>
+</li>
+</ol>
+<p>This will provide you number of callbacks for each Attendee ID.</p>
+<h2 id="3-data-reporting-for-digital-channels">3. Data Reporting for Digital Channels</h2>
+<p>Besides voice data, Analyzer reporting offers similar insights on <strong><em>digital channel interactions</em></strong> as well, such as conversation statistics (conversations presented, handled, abandoned) and service levels (In Service Level, Average Speed of Answer, Average Abandoned Time). Global variables are also recently available in Webex Connect flows to capture additional data.</p>
+<p>In this Exercise, you will explore the available stock reports for Digital Channel reporting as well as create your own custom visualization, capturing some data from the non-voice conversations.</p>
+<ul>
+<li>Before continuing with the exercise, make sure to create some test digital interactions. If you do not have any digital interactions created, you can skip this exercise until you complete <a href="12-digital-channels.html">Lab 12 - Digital Channels</a>.</li>
+</ul>
+<ol>
+<li>
+<p>Stock visualizations for multiple channels are available inside the <code>Multimedia Reports</code> folders.</p>
+</li>
+<li>
+<p>Navigate to <code>Stock Reports &gt; Historical Reports &gt; Multimedia Reports</code>.</p>
+</li>
+<li>
+<p>Search for the <code>Queue Service Level</code> report, click on the 3 dots and then <code>Run</code>.</p>
+</li>
+<li>
+<p>Make sure to change the Duration filter on the top-right to <code>This Week</code>.</p>
+</li>
+<li>
+<p>Familiarize yourself with the visualization. Feel free to use the Channel Type filter to search for specific channel interactions (e.g. chat, email, social).</p>
+</li>
+<li>
+<p>After becoming familiar with the report, you can close current tab and search for the <code>Agent Trace</code> stock visualization and run it.</p>
+</li>
+<li>
+<p>Make sure again that Duration filter is for <code>This Week</code>. Investigate the report and <ins>notice how agent has a different state for each channel their Multimedia Profile includes.</ins></p>
+</li>
+<li>
+<p>After becoming familiar with the report, you can close current tab and go back to the Visualizations tab in Analyzer.</p>
+</li>
+<li>
+<p>Create a new CSR visualization, utilizing the knowledge gathered so far, with the following requirements:</p>
+<ul>
+<li>Set the <code>Start Time</code> as <strong>This Week</strong>.</li>
+<li>Value of variables <code>Channel Type</code>, <code>ANI</code>, <code>DNIS</code> and <code>Contact Start Timestamp</code> as profile variables.</li>
+<li>Verify that Contact Start Timestamp has the proper Number Format to show Date Time, by right clicking on variable Contact Start Timestamp and selecting the desired format.</li>
+<li>Create a filter on <code>Channel Type</code> to only include chat, email &amp; social.</li>
+</ul>
+</li>
+<li>
+<p>Save the report as <code>5.3_CSR_Digital_Channels</code> under your student folder.</p>
+</li>
+<li>
+<p>Click <code>Preview</code> to see the report.</p>
+</li>
+</ol>
+<h2 id="4-skill-based-reporting">4. Skill Based Reporting</h2>
+<p><strong><em>Skill Reporting</em></strong> has been launched recently, which offers new data insights into Call and Agent skill assignments, providing information for agents and flows that utilize the Skill-Based Routing logic.</p>
+<p>Fields added for CSR, CAR, ASR and AAR:</p>
+<ul>
+<li>Agent Skill Profile (ASR and AAR)</li>
+<li>Agent Skills (ASR and AAR)</li>
+<li>Contact Required skills (CSR and CAR)</li>
+<li>Contact Matched skills (CSR and CAR)</li>
+<li>Contact matched Skill profile (CSR and CAR)</li>
+</ul>
+<p>Supported Skill Types:</p>
+<ul>
+<li>Enum: A named set of predefined values</li>
+<li>Proficiency: 0-10</li>
+<li>Text: Free-form text, support 40 characters</li>
+<li>Boolean: True, False</li>
+</ul>
+<p>In this Exercise you would try to capture skill information for the caller and Agents.</p>
+<p>The visualization we will create will capture the numbers of agent available for each skill set.</p>
+<ol>
+<li>
+<p>Leverage the learning so far to build a custom report with below characteristics:</p>
+<ul>
+<li>
+<p>Data Type: <code>Agent Session Record</code></p>
+</li>
+<li>
+<p><code>Realtime</code> with <strong>5 sec refresh</strong> duration.</p>
+</li>
+<li>
+<p><code>Agent Skill</code> and <code>Agent Name</code> as Row Segment.</p>
+</li>
+<li>
+<p><strong>Count of Agent</strong> as <code>Profile Variable</code>.</p>
+</li>
+<li>
+<p>Filter on <code>Channel Type</code> <strong>Telephony</strong>.</p>
+</li>
+<li>
+<p>Select <code>Agent Skills</code> for Filter on Run Mode.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Save the Visualizations as <code>5.4_Agent_RT_SkillCount</code>.</p>
+</li>
+<li>
+<p>Click <code>Preview</code>.</p>
+</li>
+<li>
+<p>Click on <code>Agent Skills Filter -&gt; Click Custom Select</code>.</p>
+</li>
+</ol>
+<h2 id="5-preferred-agent-reporting">5. Preferred Agent Reporting</h2>
+<p>In this exercise, you will explore key reporting data points when using <strong><em>Preferred Agent Routing</em></strong>.</p>
+<ol>
+<li>
+<p>Create a new visualization in Analyzer as <code>Customer Session Record</code>.</p>
+</li>
+<li>
+<p>Set <code>Start Time</code> as <code>Today</code>.</p>
+</li>
+<li>
+<p>Next, Click on <code>Row Segments</code> and add:</p>
+<ul>
+<li>Routing Type</li>
+<li>Preferred Agent Name</li>
+<li>Final Queue Name</li>
+</ul>
+</li>
+<li>
+<p>Next, Click on Profile Variables and add <code>Count of Contact Session ID</code> and rename the name as <code>#CallCount</code>.</p>
+</li>
+<li>
+<p>Customize the Report Summary:</p>
+<ul>
+<li>Uncheck <code>Table level</code> and check <code>Routing Type</code>.</li>
+<li>Click <code>Customize</code>, set the <code>Routing Type</code> Level to <code>SUM</code> and <code>Save</code>.</li>
+</ul>
+</li>
+<li>
+<p>Save the visualization as <code>5.5_PrefferedAgent_CallToday</code> in your folder.</p>
+</li>
+<li>
+<p><code>Preview</code> the visualization. Review the information in the report.</p>
+</li>
+</ol>
+<h2 id="agent-data-insights">Agent Data Insights</h2>
+<p>In many cases, it’s not only supervisors or administrators but also agents that need access to some reporting and statistics. Since Analyzer is, by default, not accessible to agents, there are other ways that we can share such data insights with them. In this lab, you will explore some of them, such as the <code>Agent Personal Statistics (APS)</code> tab in Agent desktop, the <code>direct access via URL</code> as well as <code>embedding reports on the Agent Desktop</code> itself.</p>
+<h2 id="table-of-contents-6">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-agent-personal-statistics">Agent Personal Statistics</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#2-agent-direct-url-access">Agent Direct URL Access</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#3-embedding-the-report-into-agent-desktop">Embedding the report into Agent Desktop</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-agent-personal-statistics">1. Agent Personal Statistics</h2>
+<ol>
+<li>
+<p>If not already logged in to the Agent Desktop, open a new window and <strong>login</strong> with your agent user.</p>
+</li>
+<li>
+<p>On the left-hand side menu, select the <code>APS</code> icon <img alt="APS" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/APS.webp"/>.</p>
+</li>
+<li>
+<p>Within APS, there are multiple tabs of data. Navigate through the APS dashboards available in the Agent Desktop.</p>
+</li>
+<li>
+<p>Go back to the first tab called <code>Summary</code>. While on the Summary report, the agent can filter their view. We now have the ability to <strong>save</strong> these filters in cache so that next time agent logs in, the filters will already be in place.</p>
+</li>
+<li>
+<p>Choose different options in the <code>Team Name</code>, <code>Queue Name</code>, <code>Channel Type</code> filters. Notice that the data on the screen updates.</p>
+</li>
+<li>
+<p>The tabs inside the APS reports are <strong><em>persistent</em></strong>, i.e. the agent desktop will remember the last tab you visited if you navigate away to the home screen or any other page. Select the <code>Queue Stats – Realtime</code> tab. Then, click the <code>Home</code> tab <img alt="AgentHome" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/AgentHome.webp"/> on the left side.</p>
+</li>
+<li>
+<p>Go back to the APS tab. You will notice that the <code>Queue Stats – Realtime</code> is the default tab in your APS viewer.</p>
+</li>
+</ol>
+<h2 id="2-agent-direct-url-access">2. Agent Direct URL Access</h2>
+<p>Analyzer is a premium functionality which is only accessible for Supervisors or Administrators but there are few use-cases where supervisors would like to share certain visualizations with Agents (Standard or Premium) for sharing the insights they are looking. This is possible with the <code>Share Browser Links</code> functionality.</p>
+<ol>
+<li>
+<p>Run the dashboard <code>4.2_CustomDashboard</code> you created in <a href="#2-creating-custom-dashboards">previous exercise 4.2</a> with your <strong><em>supervisor user</em></strong>.</p>
+</li>
+<li>
+<p><strong><em>Copy</em></strong> the dashboard link from the browser.</p>
+</li>
+<li>
+<p>Now, <strong>Login</strong> with your <strong><em>agent user</em></strong> in a separate browser or incognito mode.</p>
+</li>
+<li>
+<p><strong><em>Paste</em></strong> the dashboard link in a new tab on the agent’s browser session. You can see that you can now the dashboard as an agent, seeing only the statistics in which you have access.</p>
+</li>
+</ol>
+<h2 id="3-embedding-the-report-into-agent-desktop">3. Embedding the report into Agent Desktop</h2>
+<p><code>Desktops layout</code> configuration drives the Agent desktop UI. By default, all Agent teams are mapped to a default global Desktop Layout. To <strong><em>embed</em></strong> a custom report into Agent desktop, follow below instructions:</p>
+<ol>
+<li>
+<p>Run the dashboard <code>4.2_CustomDashboard</code> you created in <a href="#2-creating-custom-dashboards">previous exercise 4.2</a>.</p>
+</li>
+<li>
+<p>Now, download and open the below custom desktop layout file provided to you.</p>
+<p><a href="../index.html">Custom Desktop Layout JSON File</a></p>
+</li>
+<li>
+<p>Go to the Line 114 or look for <code>src</code> and paste the dashboard link from step 1 as src value.</p>
+</li>
+<li>
+<p><code>Save</code> the file.</p>
+</li>
+<li>
+<p>Go back to the <code>Admin Portal</code>.</p>
+</li>
+<li>
+<p>Go to <code>Desktop Layout</code> under Provisioning.</p>
+</li>
+<li>
+<p>Click on the dots <img alt="Dots" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/dots.webp"/> and then Copy the layout and name it as <span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span>_DesktopLayout, based on your attendee ID.</p>
+</li>
+<li>
+<p>Upload the saved file in step 4 and save the desktop layout.</p>
+</li>
+<li>
+<p>Now, navigate to <code>Provisioning -&gt; Team</code>.</p>
+</li>
+<li>
+<p>Select your team and edit by clicking 3 dots -&gt; Edit.</p>
+</li>
+<li>
+<p>Under <code>Advanced settings -&gt; Desktop Layout</code>, select your newly created personalized desktop layout and save the Team.</p>
+</li>
+<li>
+<p>Now refresh the agent desktop, you will notice <code>Analyzer iFrame Widget</code> on the agent desktop <img alt="DesktopWidget" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/DesktopWidget.webp"/>.</p>
+</li>
+<li>
+<p>Click on it and you will see the dashboard loading on agent desktop!</p>
+</li>
+</ol>
+<h2 id="supplementary-data-capabilities">Supplementary Data Capabilities</h2>
+<p>There are various additional capabilities that Analyzer offers in terms of automating and monitoring the system. In this lab, we will explore how we can <code>import/export report templates</code>, how we can <code>schedule reports</code> to be run and sent on predefined time periods as well as how we can create <code>alerts</code> when specific threshold criteria are surpassed.</p>
+<h2 id="table-of-contents-7">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Export/Import Visualizations Template</td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#2-visualization-scheduler">Visualization Scheduler</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#3-threshold-alerting">Threshold Alerting</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-exportimport-visualizations-template">1. Export/Import Visualizations Template</h2>
+<p>You can <strong><em>export or import visualizations</em></strong> as a single file or as folders containing multiple files. Exporting /Import report templates helps in reusability across multiple tenants.</p>
+<p><strong><em>This is an Administrator only functionality and these options won’t be visible for supervisor role.</em></strong> <br/></p>
+<p>For this exercise, you need to login in the Analyzer portal in a separate browser or incognito window with your <strong>administrator user</strong>. Also, you will need to download the zip file below named <strong><em>ImportZIP</em></strong>.</p>
+<p><a href="../index.html">ImportZIP</a></p>
+<ol>
+<li>
+<p>Go to the <code>Visualizations</code> tab, click on the ellipsis <img alt="Ellipsis" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/Ellipsis.webp"/> on the right of your student folder and click <code>Export Templates</code>. Confirm by clicking <code>Export</code> on the popup window.</p>
+</li>
+<li>
+<p>Zip file with the templates of all the created visualizations will be downloaded on your computer. <strong><em>Note: During export, the filter names are retained but the values are not, thus filter values are blank after export and need to be re-configured.</em></strong></p>
+</li>
+<li>
+<p>To import the downloaded template, first to go your student folder and create a subfolder named <strong><em>Import</em></strong>.</p>
+</li>
+<li>
+<p>Go Inside the Import folder, and click on <code>Import</code> on the top.</p>
+</li>
+<li>
+<p>Browse to the Downloads Folder of your computer.</p>
+</li>
+<li>
+<p>Select the zip file <strong><em>ImportZIP.zip</em></strong> , and click Import.</p>
+</li>
+<li>
+<p>You can verify from the new popup window that the templates were imported successfully.</p>
+</li>
+<li>
+<p>Try to run these reports (e.g. Agent Monitor by State). <ins>You will see that most will fail and will ask provide you the details of filters which need to be updated due to the values being blank </ins>.</p>
+</li>
+<li>
+<p>Go inside the report and <code>fill all the filters</code>. Once filter values are added, you can run these reports. You can also remove the filter all together, if not required.</p>
+</li>
+</ol>
+<h2 id="2-visualization-scheduler">2. Visualization Scheduler</h2>
+<p>In this exercise we will learn how to <strong><em>schedule visualizations</em></strong> within Analyzer. In Analyzer, you can schedule any historical visualization to be run and sent in a predefined time period to an email address. This is very handy for admins or supervisors who need to see reports on a scheduled daily, weekly or monthly basis.</p>
+<ol>
+<li>
+<p>Find the report <code>2.3_Queue Service Level</code> report that we created previously from your student folder.</p>
+</li>
+<li>
+<p>Next, in the right-hand corner of the report, select the three ellipsis <img alt="Ellipsis" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/Ellipsis.webp"/> and, from the dropdown, select the option <code>Schedule Job</code>.</p>
+</li>
+<li>
+<p>Fill in the schedule information for the scheduled report.</p>
+<ul>
+<li>Start with the <code>Job Name</code>. Let’s set this to run daily, so we will give it the name <strong>2.3 Daily</strong>.</li>
+<li>Choose a start date and time. Select today’s date with a time of a few minutes ahead of your current time to give it time to trigger.</li>
+<li>Lastly, complete the details for the email notification by entering in your email address and a subject line.</li>
+</ul>
+</li>
+<li>
+<p>Once saved, the scheduled job will show up under the <code>Jobs</code> list.</p>
+</li>
+<li>
+<p>If everything was setup correctly, check your email for the report after the trigger time has passed.</p>
+</li>
+<li>
+<p>If your job was only set to run once, once it runs, <ins>that job is deleted from the jobs list</ins>.</p>
+</li>
+<li>
+<p>Close the job scheduling window. Go back to the folder structure and look at the <code>Details</code> of the report, it will show the number of jobs scheduled. You should see 1 scheduled job to reflect the job we just scheduled in this exercise.</p>
+</li>
+</ol>
+<h2 id="3-threshold-alerting">3. Threshold Alerting</h2>
+<p><strong><em>Threshold Rules</em></strong> can be set to trigger when specific threshold criteria (e.g. number of calls in Queue) are met. This is another useful feature for administrators, as they can be notified both inside the Analyzer and via email when an undesired condition is met in the tenant in order to take action.</p>
+<ol>
+<li>
+<p>Navigate to the <code>Admin Portal</code> and under the Provisioning menu, go to <code>Threshold Rules</code>.</p>
+</li>
+<li>
+<p>Create a <code>New Threshold Rule</code>.</p>
+</li>
+<li>
+<p>Let’s setup a Queue threshold alert. Name it <span class="var" data-default="attendee-id" data-var="attendee">attendee-id</span>_LabQueueThreshold, based on your attendee number. <ins>Threshold rules can be set according to Agent or Contact records.</ins></p>
+</li>
+<li>
+<p>Set the entity type to be <code>Queue</code>.</p>
+</li>
+<li>
+<p>Select the name of your queue.</p>
+</li>
+<li>
+<p>Next select the <code>Longest Time in Queue</code> as the Threshold Metric with the <code>&gt;=</code> operand and <code>Trigger Value</code> of 10 seconds, as well as <code>Trigger Interval</code> of 120 seconds.</p>
+</li>
+<li>
+<p>Type your email address for the alert. After you entered your email address, you need to hit <code>Enter</code> key for the email to save.</p>
+</li>
+<li>
+<p>Test the new threshold with a call into the queue. Let the call be in the queue for more than 10 seconds.</p>
+</li>
+<li>
+<p>Check your email after a few minutes to verify that you got the alert.</p>
+</li>
+<li>
+<p>Next, in Analyzer, check your threshold alerts on the top-right. You should see an alert notification <img alt="ThresholdAlert" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/ThresholdAlert.webp"/>. Click on <code>Threshold Alerts</code>.</p>
+</li>
+<li>
+<p>Next, acknowledge this threshold alert by checking the box next to the alert <img alt="MarkAsRead" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Analyzer/MarkAsRead.webp"/> and clicking <code>Mark as Read</code>.</p>
+</li>
+<li>
+<p>Lastly, you will notice that the threshold alert also gives ability to filter on (1) Notification Types (2) Duration and (3) Entity Type as well as the option to turn off the auto refresh function. You can also switch between Realtime and Historical Alerts, to view any past alerts in the system.</p>
+</li>
+</ol>
+<h2 id="using-data-apis">Using Data APIs</h2>
+<p>Webex Contact Center Analyzer utilizes <code>GraphQL</code> for its API capabilities. GraphQL endpoint enables users to search for various Contact Center objects, such as tasks (= contacts/calls) or agent sessions, as per the graphQL schema.</p>
+<p>The queries supported by the search graphQL endpoint optionally accept filters and aggregations, whose format, is also defined in the schema. The search results are paginated, with max page size being different across various queries, and a maximum of 10000 results across multiple pages are returned.</p>
+<p><ins>It is important to note that SearchTasks API is not querying the reports we create in Analyzer but the raw data directly,</ins> compared to previous versions.</p>
+<p>Additionally to the <a href="https://developer.webex-cx.com/documentation/search/v1/search-tasks" rel="noopener" target="_blank">Developer Documentation</a>, Cisco has created various additional Search Task endpoint samples and help videos to get started with Analyzer API, which can be found in <a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/tree/main/graphql-sample" rel="noopener" target="_blank">Cisco DevNet Github page</a>.</p>
+<ul>
+<li>Navigate through both of these links to familiarize yourself with the Data API capabilities in Webex Contact Center.</li>
+</ul>
+<p>To learn everything about Reporting and Search APIs, you can follow and complete <a href="11-webex-cc-apis.html#all-new-webex-contact-center-apis-new-version">Lab 11</a>.</p>
+<hr/>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="04-supervisor-desktop.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>04 · Supervisor Desktop</b></a><a class="foot-card foot-next" href="06-crm-integration.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>06 · CRM Integration</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

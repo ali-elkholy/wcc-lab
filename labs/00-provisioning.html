@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 0 · Provisioning (Trials &amp; Production) | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Stand up a Webex Contact Center trial tenant, assign the licences and pick up the admin credentials you need for every later lab.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 0 · Provisioning (Trials &amp; Production) | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="00-provisioning">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item is-current"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#webex-contact-center-provisioning" data-toc="webex-contact-center-provisioning">Webex Contact Center Provisioning</a></li><li><a href="#how-to-create-webex-contact-center-trial" data-toc="how-to-create-webex-contact-center-trial">How to create Webex Contact Center Trial</a></li><li><a href="#provisioning-a-new-customer-organization" data-toc="provisioning-a-new-customer-organization">Provisioning a New Customer Organization</a></li><li><a href="#rtms-overview" data-toc="rtms-overview">RTMS Overview</a></li><li><a href="#webex-contact-center-developer-sandbox" data-toc="webex-contact-center-developer-sandbox">Webex Contact Center Developer Sandbox</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 0</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 00</span>
+        <span class="chip diff-easy">EASY</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">40 min · 6 sections · 4 recordings</span>
+      </div>
+      <h1>Provisioning (Trials &amp; Production)</h1>
+      <p class="lab-lede">Stand up a Webex Contact Center trial tenant, assign the licences and pick up the admin credentials you need for every later lab.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="00-provisioning">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Fri, 10 May 2024</span>
+      </div>
+    </header>
+    
+    
+    <div class="prose" id="prose"><html><body>
+
+<h2 id="webex-contact-center-provisioning">Webex Contact Center Provisioning</h2>
+<p>This is a supportive videos that do not require any actions since your tenant is already provisioned. Videos demonstrate the initial provisioning tasks for New Webex Contact Center as well as applying production subscriptions to existing organizations.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#how-to-create-webex-contact-center-trial">How to create Webex Contact Center Trial</a></td>
+<td>Watch &amp; Understand</td>
+<td>EASY</td>
+<td>6 min</td>
+</tr>
+<tr>
+<td><a href="#provisioning-a-new-customer-organization">Provisioning New Customer Organization</a></td>
+<td>Watch &amp; Understand</td>
+<td>EASY</td>
+<td>9 min</td>
+</tr>
+<tr>
+<td><a href="#webex-contact-center-developer-sandbox">Webex Contact Center Developer Sandbox</a></td>
+<td>Read &amp; Understand</td>
+<td>EASY</td>
+<td>30 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-create-webex-contact-center-trial">How to create Webex Contact Center Trial</h2>
+<p>This video demonstrates the process of creation Webex Contact Center Trial. To create a Trial it is not necessary to go through the ordering process. Trial tenants are a great option for partners who are willing to start with the configuration before billing started.</p>
+<blockquote class="callout callout-tip">
+<p>NOTE: By default the Webex Contact Center trial feature is not available in Partner Hubs. It can be activated only after approval. Please contact your PSM/CSM.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/fec4d3dd-b168-4604-b130-080457feb703"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Creating Webex Contact Center Trial</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h2 id="provisioning-a-new-customer-organization">Provisioning a New Customer Organization</h2>
+<p>This video demonstrates how to create a new Customer organization by using Provisioning email generated in Web Order.</p>
+<blockquote class="callout callout-tip">
+<p>Note: The demo explains how to provision a Gold Tenant order but the process is identical to production Webex Contact Center environment</p>
+</blockquote>
+<div style="padding-bottom:56.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/3f80d074-8f60-40bf-9062-655ed0c8dde3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>[BEGINNER] How to provision a Webex Contact Center Gold Tenant</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<hr/>
+<h2 id="rtms-overview">RTMS Overview</h2>
+<blockquote class="callout">
+<p>Real Time Media Services (RTMS) is a media processing layer for Webex Contact Center customers. This video will discuss what RTMS is, how it fits into the existing Webex Contact Center ecosystem, the customer onboarding process and a brief description of our roadmap and feature support.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/425661cc-0d89-4d4a-a7a0-6dcc2604de63"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>RTMS Launch</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<p>RTMS PDF: <a href="../index.html">RTMS GA Launch.pdf</a></p>
+<blockquote class="callout">
+<p>RTMS is a media processing layer for Webex Contact Center customers. This video will discuss what RTMS regional media is, how it fits into the existing Webex Contact Center ecosystem, the customer activation process and configuration of regional media.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/5db4d59a-e80a-465a-b254-574afa969893"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>RTMS Regional Media</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<p>RTMS Regional Media PDF: <a href="../index.html">RTMS EA Regional Media.pdf</a></p>
+<h2 id="webex-contact-center-developer-sandbox">Webex Contact Center Developer Sandbox</h2>
+<p>A Contact Center Developer Sandbox provides you with administrator access to a licensed Webex organization. A licensed org lets you create and test capabilities of the Webex platform not available with Webex free plans.</p>
+<p>To get started with a Sandbox please follow the instructions in <a href="https://developer.webex-cx.com/sandbox" rel="noopener" target="_blank">Contact Center for Developers portal</a>.</p>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><span></span><a class="foot-card foot-next" href="01-admin-experience.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>01 · Admin Experience</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

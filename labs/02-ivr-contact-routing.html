@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 · IVR Contact Routing | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Build a Flow Designer flow end to end: queues, teams, routing strategy, schedules and a working inbound number.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 2 · IVR Contact Routing | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="02-ivr-contact-routing">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#overview-of-the-lab" data-toc="overview-of-the-lab">Overview of the lab:</a></li><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#lab-section" data-toc="lab-section">Lab Section</a></li><li><a href="#introduction-to-flow-designer" data-toc="introduction-to-flow-designer">Introduction to Flow Designer</a></li><li><a href="#configuring-tenant-for-call-delivery" data-toc="configuring-tenant-for-call-delivery">Configuring tenant for Call Delivery</a></li><li><a href="#adding-functionality-to-your-flow" data-toc="adding-functionality-to-your-flow">Adding Functionality to Your Flow</a></li><li><a href="#adding-a-comfort-message-while-a-call-is-in-queue" data-toc="adding-a-comfort-message-while-a-call-is-in-queue">Adding a comfort message while a call is in queue</a></li><li><a href="#creating-alternating-comfort-messages-while-a-call-is-in-queue" data-toc="creating-alternating-comfort-messages-while-a-call-is-in-queue">Creating alternating comfort messages while a call is in queue</a></li><li><a href="#creating-an-opt-out-option-with-ani-readout" data-toc="creating-an-opt-out-option-with-ani-readout">Creating an opt-out option with ANI readout</a></li><li><a href="#adding-the-ability-to-receive-a-callback-at-a-different-number" data-toc="adding-the-ability-to-receive-a-callback-at-a-different-number">Adding the ability to receive a callback at a different number</a></li><li><a href="#adding-the-ability-to-collect-an-extension-and-present-it-to-an-agent-during-a-callback" data-toc="adding-the-ability-to-collect-an-extension-and-present-it-to-an-agent-during-a-callback">Adding the ability to collect an extension and present it to an agent during a callback</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 2</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 02</span>
+        <span class="chip diff-mid">MID</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">1 h · 12 sections · 6 screenshots · 1 recordings</span>
+      </div>
+      <h1>IVR Contact Routing</h1>
+      <p class="lab-lede">Build a Flow Designer flow end to end: queues, teams, routing strategy, schedules and a working inbound number.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="02-ivr-contact-routing">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Tue, 27 Jun 2023</span>
+      </div>
+    </header>
+    <section class="vars" aria-label="Your lab details">
+    <div class="vars-head">
+      <div>
+        <p class="vars-title">Your lab details</p>
+        <p class="vars-note">Fill these in and every name, queue and extension below updates to match your tenant. Kept in this browser only.</p>
+      </div>
+      <button class="vars-clear" type="button" data-vars-clear>Clear</button>
+    </div>
+    <div class="vars-grid"><label class="vfield"><span>Attendee ID</span><input type="text" data-var-input="attendee" placeholder="ATT042" autocomplete="off" spellcheck="false"></label><label class="vfield"><span>Support number (DN)</span><input type="text" data-var-input="DN" placeholder="8940" autocomplete="off" spellcheck="false"></label><label class="vfield"><span>Supervisor extension</span><input type="text" data-var-input="supervisorEXT" placeholder="8901" autocomplete="off" spellcheck="false"></label></div>
+  </section>
+    
+    <div class="prose" id="prose"><html><body>
+
+
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#introduction-to-flow-designer">Introduction to Flow Designer</a></td>
+<td>Watch &amp; Understand</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#configuring-tenant-for-call-delivery">Configuring tenant for Call Delivery</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#adding-a-comfort-message-while-a-call-is-in-queue">Adding a comfort message while a call is in queue</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>8 min</td>
+</tr>
+<tr>
+<td><a href="#creating-alternating-comfort-messages-while-a-call-is-in-queue">Creating alternating comfort messages while a call is in queue</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#creating-an-opt-out-option-with-ani-readout">Creating an opt-out option with ANI readout</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#adding-the-ability-to-receive-a-callback-at-a-different-number">Adding the ability to receive a callback at a different number</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#adding-the-ability-to-collect-an-extension-and-present-it-to-an-agent-during-a-callback">Adding the ability to collect an extension and present it to an agent during a callback</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="overview-of-the-lab">Overview of the lab:</h2>
+<p>In this lab, we will configure all of the required elements to deliver a call into a queue.  We will then create a new flow and iterate on it adding functionality and exploring opportunities for improvement.</p>
+<h2 id="introduction">Introduction</h2>
+<h3 id="lab-objective">Lab Objective</h3>
+<ul>
+<li>Configure Entry Point, Entry Point Mapping, Routing Strategy, and Queue</li>
+<li>Create a basic flow</li>
+<li>Add functionality to the flow by making small changes</li>
+</ul>
+<hr/>
+<h3 id="pre-requisites">Pre-requisites</h3>
+<ul>
+<li>Complete Lab 1 “Admin Experience”
+    <ul>
+<li>You have the administrator’s access to the Tenant Management Portal.</li>
+<li>Agent and Supervisor users created and configured</li>
+<li>You have agent’s access to the Agent Desktop</li>
+<li>You have the supervisor’s access to the Tenant Management Portal.</li>
+<li>Agent is part of 2 Teams.</li>
+<li>Webex Calling extensions are assigned to a WxCC users (agent and supervisor).</li>
+</ul>
+<hr/>
+</li>
+</ul>
+<h3 id="quick-links">Quick Links</h3>
+<blockquote class="callout">
+<p>Control Hub: <strong><a href="https://admin.webex.com" rel="noopener" target="_blank">https://admin.webex.com</a></strong><br/>
+Portal: <strong><a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">https://portal.wxcc-us1.cisco.com/</a></strong><br/>
+Agent Desktop: <strong><a href="https://desktop.wxcc-us1.cisco.com" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com</a></strong>\</p>
+</blockquote>
+<hr/>
+<h3 id="fill-in-the-form-with-the-details-provided-and-agent-email-address-you-created-in-the-previous-lab-then-click-update-directions">Fill in the form with the details provided and agent email address you created in the previous lab, then click “Update Directions”</h3>
+<blockquote class="callout">
+<p>Please skip the task if you are doing the labs on the Gold Tenant. The task below is only for the Lab Tenant option where you have received an email with the Lab tenant credentials. In a such case, please copy and paste the data from the email into the corresponding fields.</p>
+</blockquote>
+
+
+<hr/>
+<h2 id="lab-section">Lab Section</h2>
+<h2 id="introduction-to-flow-designer">Introduction to Flow Designer</h2>
+<blockquote class="callout">
+<p>Flow designer is a simple drag-and-drop user interface (UI) to define the flows. The following video explains the Flow Designer layout, activity library, and terminology used in the Flow Designer.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/47f262bb-b0a4-4222-9347-db942e21d5e3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Introduction to Flow Designer</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h2 id="configuring-tenant-for-call-delivery">Configuring tenant for Call Delivery</h2>
+<p>⚠️ If you are using your Gold Tenant you can use this link to download the <a href="../index.html" target="\_blank">Audio Files</a>. Those files are already pre-uploaded on the Lab Tenant.</p>
+<h3 id="create-a-queue">Create a queue</h3>
+<ol>
+<li>
+<details class="fold"> <summary class="fold-sum">In the left pane of Control Hub &gt; Select Contact Center &gt; Queues (click for details)</summary>
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/IVR/openQueueNew.webp" style="height:350"/>
+</details>
+</li>
+<li>Click Create Queue
+    <blockquote class="callout">
+<p>Name your queue Q_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span></p>
+<p>Description: optional</p>
+<p>Queue Type: Inbound Queue</p>
+<p>Channel Type: Telephony</p>
+<p>Queue Routing Type: Longest Available Agent</p>
+<p>Call Distribution:</p>
+<blockquote class="callout">
+<p>Click Create Group</p>
+<p>Select <span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team1</p>
+<p>Save Group</p>
+<p>Create second group</p>
+<p>Select <span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team2</p>
+<p>After: 60 Seconds in queue</p>
+<p>Priority: 2</p>
+<p>Save Group</p>
+<p>Click Close</p>
+</blockquote>
+<hr/>
+<p>Service Level Threshold: 60</p>
+<p>Maximum Time in Queue: 600</p>
+<p>Default Music in Queue: defaultmusic_on_hold.wav</p>
+<p>Save</p>
+</blockquote>
+<hr/>
+</li>
+</ol>
+<h3 id="create-your-first-flow">Create your first flow</h3>
+<ol>
+<li>Download the <a href="../index.html" target="\_blank">Flow Template</a>
+<blockquote class="callout">
+<p>The file will open in a separate window.</p>
+<blockquote class="callout">
+<details class="fold"> <summary class="fold-sum">If using Firefox, Select the save option. (click for details) </summary>
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/IVR/saveJson.webp"/>
+</details>
+<details class="fold"> <summary class="fold-sum">If using Chrome or Edge, right click and select save. (click for details)</summary>
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/IVR/saveJsonChrome.webp" style="max-width:243px" width="243"/>
+</details>
+<details class="fold"> <summary class="fold-sum">If using Chrome on a MAC, click the share icon in the URL bar and select save. (click for details)</summary>
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/IVR/saveJsonChromeMac.webp" style="max-width:243px" width="243"/>
+</details>
+</blockquote>
+</blockquote>
+</li>
+<li>In the left pane of Control Hub, click Flows</li>
+<li>Click Manage Flows</li>
+<li>Click Import Flows</li>
+<li>Click Choose file or drag the flow template into the upload box</li>
+<li>
+<p>Click Import</p>
+</li>
+<li>Click the name of the newly imported flow_template
+    <blockquote class="callout">
+<p>Rename the flow to <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_TechSummit by clicking on the pencil icon at the top of the screen, next to the flow name</p>
+<p>Click on the Play Message node</p>
+<blockquote class="callout">
+<p>Audio File: welcome.wav</p>
+</blockquote>
+<hr/>
+<p>Click on the Queue Contact node</p>
+<blockquote class="callout">
+<p>Select Static Queue</p>
+<p>Queue: Q_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span></p>
+<hr/>
+</blockquote>
+<p>Click on the Play Music node</p>
+<blockquote class="callout">
+<p>Select Static Audio File</p>
+<p>Music File: defaultmusic_on_hold.wav</p>
+<hr/>
+</blockquote>
+<p>Click the Validation switch to turn on validation</p>
+<p>Click Publish Flow</p>
+<p>Add a Publish Note of your choosing</p>
+<p>Click Publish Flow</p>
+<p>Click Return to Flow</p>
+<p>Turn off Validation</p>
+</blockquote>
+<hr/>
+</li>
+</ol>
+<h3 id="create-your-channel">Create your Channel</h3>
+<ol>
+<li>In the left pane of Control Hub, click Channels</li>
+<li>Click Create Channel
+    <blockquote class="callout">
+<p>Name your Channel EP_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span></p>
+<p>Description: optional</p>
+<p>Channel Type: telephony</p>
+<p>Service Level Threshold: 60</p>
+<p>Routing Flow: <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_TechSummit</p>
+<p>Music on Hold: defaultmusic_on_hold.wav</p>
+<p>In Support Number section:</p>
+<blockquote class="callout">
+<p>Click Add</p>
+<p>In Webex Calling location, select “Office”</p>
+<p>In Available Numbers select <span class="var" data-default="Your Support Number" data-var="DN">Your Support Number</span></p>
+<p>Click the check mark</p>
+</blockquote>
+<p>Click Save</p>
+<hr/>
+</blockquote>
+</li>
+</ol>
+<h3 id="test-your-configuration">Test your configuration</h3>
+<ol>
+<li>Call <span class="var" data-default="Your Support Number" data-var="DN">Your Support Number</span> from your supervisor extension
+    <blockquote class="callout">
+<p>You should hear the greeting message and then the music in queue</p>
+<p>Go available in the agent desktop</p>
+<blockquote class="callout">
+<p>The call should be delivered to your agent extension</p>
+</blockquote>
+<p>End the call, Wrap-up, and Go unavailable</p>
+<hr/>
+</blockquote>
+</li>
+</ol>
+<h2 id="adding-functionality-to-your-flow">Adding Functionality to Your Flow</h2>
+<h2 id="adding-a-comfort-message-while-a-call-is-in-queue">Adding a comfort message while a call is in queue</h2>
+<ol>
+<li>Delete the connection which loops from the end of the Play Music node back to the beginning of the Play Music node.</li>
+<li>Drag a new Play Message node under the Play Music node.</li>
+<li>Click on the Play message node
+    <blockquote class="callout">
+<p>Activity Label: comfortMessage</p>
+<p>Audio File: comfort_1_English</p>
+<hr/>
+</blockquote>
+</li>
+<li>Click on the Play Music node
+    <blockquote class="callout">
+<p>Set the music duration to 15 seconds</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the end of the Play Music node to the beginning of the play message node.</li>
+<li>Connect the end of the Play Message node to the beginning of the Play Music node.</li>
+<li>Validate and Publish the flow:
+    <blockquote class="callout">
+<p>Click the Validation switch to turn on validation</p>
+<p>Click Publish Flow</p>
+<p>Add a Publish Note of your choosing</p>
+<p>Click Publish Flow</p>
+<p>Click Return to Flow</p>
+<p>Turn off Validation</p>
+<p><a href="../index.html" target="\_blank">Compare</a></p>
+<hr/>
+</blockquote>
+</li>
+<li>Place a test call to <span class="var" data-default="Your Support Number" data-var="DN">Your Support Number</span>
+<blockquote class="callout">
+<p>Did you hear the comfort message every 15 seconds?</p>
+<hr/>
+</blockquote>
+</li>
+</ol>
+<h2 id="creating-alternating-comfort-messages-while-a-call-is-in-queue">Creating alternating comfort messages while a call is in queue</h2>
+<ol>
+<li>Create a new flow variable:
+    <blockquote class="callout">
+<p>Click on the cog in the lower left corner of the canvas <img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/IVR/flowCog.webp"/> (or on the background of the flow)</p>
+<p>Click Add Flow Variables</p>
+<blockquote class="callout">
+<p>Name: Loop_Count</p>
+<p>Variable Type: Integer</p>
+<p>Default value: 0</p>
+</blockquote>
+<p>Click Save</p>
+<hr/>
+</blockquote>
+</li>
+<li>Delete the connection from the Play Music node to the comfortMessage node.</li>
+<li>Drag a Set Variable node onto the canvas and place it below the Play Music node</li>
+<li>Click on the Set Variable node
+    <blockquote class="callout">
+<p>Activity Label: lCount</p>
+<p>Variable: Loop_Count</p>
+<p>Set Value: {{ Loop_Count + 1 }}</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the Play Music node to lCount</li>
+<li>Drag a Condition node on the canvas</li>
+<li>Connect the end of the Set Variable node to the Condition node</li>
+<li>Click on the condition node
+    <blockquote class="callout">
+<p>Activity Label: evenOdd</p>
+<p>Expression: {{ Loop_Count is odd}}</p>
+<hr/>
+</blockquote>
+</li>
+<li>Drag another Play Message node onto the canvas
+    <blockquote class="callout">
+<p>Activity Label: websiteMessage</p>
+<p>Audio File: website_English.wav</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the True node edge from evenOdd to comfortMessage</li>
+<li>Connect the False node edge from evenOdd to websiteMessage</li>
+<li>Connect the end of websiteMessage node to the Play Music node</li>
+<li>Publish your flow <a href="../index.html" target="\_blank">Compare</a></li>
+<li>Place a test call to <span class="var" data-default="Your Support Number" data-var="DN">Your Support Number</span>
+<blockquote class="callout">
+<p>Did you hear the comfort message and website message alternate every 15 seconds?</p>
+<hr/>
+</blockquote>
+</li>
+</ol>
+<h2 id="creating-an-opt-out-option-with-ani-readout">Creating an opt-out option with ANI readout</h2>
+<ol>
+<li>Create new flow variables:
+    <blockquote class="callout">
+<p>Name: callbackANI</p>
+<blockquote class="callout">
+<p>Type: String</p>
+<p>No default value</p>
+</blockquote>
+<hr/>
+<p>Name: rDigit</p>
+<blockquote class="callout">
+<p>Type: string</p>
+<p>No default value</p>
+</blockquote>
+<hr/>
+<p>Name: sPosition</p>
+<blockquote class="callout">
+<p>Type: Integer</p>
+<p>Default Value: 0</p>
+<hr/>
+</blockquote>
+</blockquote>
+</li>
+<li>Delete the connection from the websiteMessage node to Play Music</li>
+<li>Drag a Menu node onto the canvas
+    <blockquote class="callout">
+<p>Activity Label: callback_opt</p>
+<p>Audio File: opt_out_English.wav</p>
+<p>Make Prompt Interruptible: True</p>
+<p>Digit Number: 1 Link Description: optOut</p>
+<p>Connect the No-Input Timeout node edge to Play Music</p>
+<p>Connect the Unmatched Entry node edge to Play Music</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the websiteMessage to the callback_opt node</li>
+<li>Add a Set Variable node
+    <blockquote class="callout">
+<p>Activity Label: callbackANI_set</p>
+<p>Select Variable: callbackANI</p>
+<p>Set to Value: {{NewPhoneContact.ANI | slice (NewPhoneContact.ANI.length -10,NewPhoneContact.ANI.length)}}</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the callback_opt optOut node edge to callbackANI_set</li>
+<li>Add a Play Message Node
+    <blockquote class="callout">
+<p>Activity Label: cfrom</p>
+<p>Audio File: calling_from_English.wav</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect callbackANI_set to cfrom</li>
+<li>Add a Set Variable node
+    <blockquote class="callout">
+<p>Activity Label: rDigit_set</p>
+<p>Select Variable: rDigit</p>
+<p>Set to Value: {{callbackANI | slice (sPosition,sPosition+1)}}</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect cfrom to rDigit_set</li>
+<li>Add a Play Message node
+    <blockquote class="callout">
+<p>Activity Label: playDigit</p>
+<p>Click Add Audio Prompt Variable</p>
+<blockquote class="callout">
+<p>Audio Prompt Variable: {{rDigit}}_English.wav</p>
+<p>Delete the Audio File Drop Down</p>
+<hr/>
+</blockquote>
+</blockquote>
+</li>
+<li>Connect rDigit_set to playDigit</li>
+<li>Add a Set Variable node
+    <blockquote class="callout">
+<p>Activity Label: advance</p>
+<p>Select Variable: sPosition</p>
+<p>Set to Value: {{sPosition+1}}</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect playDigit to advance</li>
+<li>Add a Condition node
+    <blockquote class="callout">
+<p>Activity Label: positionCheck</p>
+<p>Condition: {{sPosition &lt;= (callbackANI.length -1) }}</p>
+<p>True: Connect to rDigit_set</p>
+<p>False: Add a new Disconnect Contact node and connect it here</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect advance to positionCheck</li>
+<li>Publish your flow <a href="../index.html" target="\_blank">Compare</a></li>
+<li>Place a test call to <span class="var" data-default="Your Support Number" data-var="DN">Your Support Number</span>
+<blockquote class="callout">
+<p>When you are given the option for a callback, press 1.</p>
+<blockquote class="callout">
+<p>Did you hear your 10 digit callback number being read back?</p>
+</blockquote>
+</blockquote>
+<hr/>
+</li>
+</ol>
+<h2 id="adding-the-ability-to-receive-a-callback-at-a-different-number">Adding the ability to receive a callback at a different number</h2>
+<ol>
+<li>Add a new Menu node
+    <blockquote class="callout">
+<p>Activity Label: confirmNumber</p>
+<p>Prompt: number_confirm_English.wav</p>
+<p>Make Prompt Interruptible: True</p>
+<p>Digit Number: 1 Link Description: confirm number</p>
+<p>Digit Number: 2 Link Description: change number</p>
+<p>Connect No-Input Timeout to the front of the confirmNumber node</p>
+<p>Connect Unmatched Entry to the front of the confirmNumber node</p>
+<hr/>
+</blockquote>
+</li>
+<li>Delete the False node edge from positionCheck to Disconnect Contact</li>
+<li>Connect the False node edge from positionCheck to confirmNumber</li>
+<li>Connect the confirm number node edge to Disconnect Contact</li>
+<li>Add a Collect Digits node
+    <blockquote class="callout">
+<p>Activity Label: newNumber</p>
+<p>Audio File: new_number_English.wav</p>
+<p>Make Prompt Interruptible: True</p>
+<p>Minimum Digits: 10</p>
+<p>Maximum Digits: 10</p>
+<p>Connect No-Input Timeout to the front of the newNumber node</p>
+<p>Connect Unmatched Entry to the front of the newNumber node</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the change number node edge to newNumber</li>
+<li>Add a Set Variable Node
+    <blockquote class="callout">
+<p>Activity Label: newCB</p>
+<p>Variable: callbackANI</p>
+<p>Set Value: {{newNumber.DigitsEntered}}</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect newNumber to newCB</li>
+<li>Add a Set Variable Node
+    <blockquote class="callout">
+<p>Activity Label:resetPosition</p>
+<p>Variable: sPosition</p>
+<p>Set Value: 0</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect newCB to resetPosition</li>
+<li>Add a Play message node
+    <blockquote class="callout">
+<p>Activity Label: rcontext</p>
+<p>Audio File: entered_English.wav</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect resetPosition to rcontext</li>
+<li>Connect rcontext to rDigit_set</li>
+<li>Publish your flow <a href="../index.html" target="\_blank">Compare</a></li>
+<li>Place a test call to <span class="var" data-default="Your Support Number" data-var="DN">Your Support Number</span>
+<blockquote class="callout">
+<p>When you are given the option for a callback, press 1.</p>
+<p>Press 2 to enter a different number.</p>
+<blockquote class="callout">
+<p>Did you hear your 10 digit callback number being read back?</p>
+<p>Did you hear the number you entered read back?</p>
+</blockquote>
+</blockquote>
+<hr/>
+</li>
+</ol>
+<h2 id="adding-the-ability-to-collect-an-extension-and-present-it-to-an-agent-during-a-callback">Adding the ability to collect an extension and present it to an agent during a callback</h2>
+<ol>
+<li>Create new flow variable:
+    <blockquote class="callout">
+<p>Name: Extension</p>
+<blockquote class="callout">
+<p>Type: String</p>
+<p>No default value</p>
+<p>Set as agent Viewable: True</p>
+<p>Desktop Label: Extension</p>
+</blockquote>
+<hr/>
+</blockquote>
+</li>
+<li>Add a Menu node
+    <blockquote class="callout">
+<p>Activity Label: needExt</p>
+<p>Audio File: ext_English.wav</p>
+<p>Make Prompt Interruptible: True</p>
+<p>Digit Number: 1 Link Description: collect ext</p>
+<hr/>
+</blockquote>
+</li>
+<li>Delete to connection from the confirm number node edge of confirmNumber to Disconnect Contact</li>
+<li>Connect the confirm number node edge of confirmNumber to needExt</li>
+<li>Add a Collect Digits node
+    <blockquote class="callout">
+<p>Activity Label: getEXT</p>
+<p>Audio File: enter_ext_English</p>
+<p>Make Prompt Interruptible: True</p>
+<p>Connect the No-Input Timeout node edge to the front of the getEXT node</p>
+<p>Connect the Unmatched Entry node edge to the front of the getEXT node</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the collect ext node edge of needExt to getEXT</li>
+<li>Add a Set Variable node
+    <blockquote class="callout">
+<p>Activity Label: setExt</p>
+<p>Variable: Extension</p>
+<p>Set Value: {{getEXT.DigitsEntered}}</p>
+</blockquote>
+</li>
+<li>Connect getEXT to setEXT</li>
+<li>Add a Set variable node
+    <blockquote class="callout">
+<p>Activity Label: clrsPos</p>
+<p>Variable: sPosition</p>
+<p>Set Value: 0</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect setEXT to clrsPos</li>
+<li>Add a Play Message node
+    <blockquote class="callout">
+<p>Activity Label: entEXT</p>
+<p>Audio File: entered_English.wav</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect clrsPos to entEXT</li>
+<li>Use Shift + left click to select nodes:
+    <ul>
+<li>rDigit_set</li>
+<li>playDigit</li>
+<li>advance</li>
+<li>positionCheck</li>
+</ul>
+</li>
+<li>Click the copy button in the lower left corner of the canvas</li>
+<li>Drag the copied versions of the nodes under the clrsPos node</li>
+<li>Rename the copied nodes the original names = _EXT (example: rDigit_set_EXT)</li>
+<li>Connect entEXT &gt; rDigit_set_EXT &gt; playDigit_EXT &gt; advance_EXT &gt; positionCheck_EXT</li>
+<li>Edit rDigit_set_EXT
+    <blockquote class="callout">
+<p>Set value: {{Extension | slice (sPosition,sPosition+1)}}</p>
+<hr/>
+</blockquote>
+</li>
+<li>Edit positionCheck_EXT
+    <blockquote class="callout">
+<p>Expression: {{sPosition &lt;= (Extension.length -1) }}</p>
+<p>Connect True node edge to rDigit_set_EXT</p>
+<hr/>
+</blockquote>
+</li>
+<li>Add a Menu node
+    <blockquote class="callout">
+<p>Activity Label: confirmEXT</p>
+<p>Audio File: ext_confirm_English.wav</p>
+<p>Make Prompt Interruptible: True</p>
+<p>Digit Number: 1 Link Description: confirmed</p>
+<p>Digit Number: 2 Link Description: again</p>
+<p>Connect No-Input Timeout to the front of the confirmEXT node</p>
+<p>Connect Unmatched Entry to the front of the confirmEXT node</p>
+<p>Connect the Again node edge to getEXT</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the False node edge of positionCheck_EXT to confirmEXT</li>
+<li>Add a Callback node
+    <blockquote class="callout">
+<p>Activity Label: callback</p>
+<p>Callback Dial Number: callbackANI</p>
+<p>Callback Queue: Q_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span></p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect the confirmed node edge of confirmedEXT to callback</li>
+<li>Add a Play Message node
+    <blockquote class="callout">
+<p>Activity Label: callbackConfirm</p>
+<p>Audio File: callback_confirm_English.wav</p>
+<hr/>
+</blockquote>
+</li>
+<li>Connect callback to callbackConfirm</li>
+<li>Connect callbackConfirm to Disconnect Contact</li>
+<li>Connect the No-Input Timeout and Unmatched Entry node edges from needExt to Disconnect Contact</li>
+<li>Publish your flow <a href="../index.html" target="\_blank">Compare</a></li>
+<li>Place a test call to <span class="var" data-default="Your Support Number" data-var="DN">Your Support Number</span>
+<blockquote class="callout">
+<p>Press one to receive a callback</p>
+<p>Press one to keep the number which was read back</p>
+<p>Press one to receive a callback at an extension</p>
+<p>Enter <span class="var" data-default="Your Supervisor Extension" data-var="supervisorEXT">Your Supervisor Extension</span> and press #.</p>
+<p>In the agent desktop, go available.</p>
+<p>When your agent phone rings, answer the call.</p>
+<p>Listen to the prompts and enter the Extension shown on the agent desktop.</p>
+<p>Your Supervisor extension should ring, answer it.</p>
+<hr/>
+</blockquote>
+</li>
+</ol>
+<h3 id="coming-soon">Coming soon:</h3>
+<h4 id="making-the-flow-bi-lingual">Making the flow bi-lingual</h4>
+<h4 id="cisco-tts">Cisco TTS</h4>
+<h4 id="adding-http-request">Adding HTTP Request</h4>
+<h4 id="pubble-template">Pubble Template</h4>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="01-admin-experience.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>01 · Admin Experience</b></a><a class="foot-card foot-next" href="03-agent-desktop.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>03 · Agent Desktop</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

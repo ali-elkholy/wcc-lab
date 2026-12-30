@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 · Agent Desktop | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Station login, agent states, call handling, outdial and a custom desktop layout for your own tenant.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 3 · Agent Desktop | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="03-agent-desktop">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#overview-of-the-lab" data-toc="overview-of-the-lab">Overview of the lab:</a></li><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#lab-section" data-toc="lab-section">Lab Section</a></li><li><a href="#agent-desktop-overview" data-toc="agent-desktop-overview">Agent Desktop Overview</a></li><li><a href="#station-login" data-toc="station-login">Station Login</a></li><li><a href="#agent-desktop-interface" data-toc="agent-desktop-interface">Agent Desktop Interface</a></li><li><a href="#calls-handling" data-toc="calls-handling">Calls Handling</a></li><li><a href="#basic-features" data-toc="basic-features">Basic Features</a></li><li><a href="#testing-incoming-call" data-toc="testing-incoming-call">Testing Incoming call</a></li><li><a href="#exploring-user-profile" data-toc="exploring-user-profile">Exploring User Profile</a></li><li><a href="#outdial" data-toc="outdial">Outdial</a></li><li><a href="#custom-desktop-layout" data-toc="custom-desktop-layout">Custom Desktop Layout</a></li><li><a href="#basic-json-elements" data-toc="basic-json-elements">Basic JSON elements</a></li><li><a href="#personalize-the-title-and-logo" data-toc="personalize-the-title-and-logo">Personalize the title and logo</a></li><li><a href="#reorder-components-of-horizontal-header" data-toc="reorder-components-of-horizontal-header">Reorder components of Horizontal Header</a></li><li><a href="#create-iframe-widget--change-default-landing-page" data-toc="create-iframe-widget--change-default-landing-page">Create iFrame Widget &amp; change default landing page</a></li><li><a href="#populate-custom-widget-with-desktop-parameters" data-toc="populate-custom-widget-with-desktop-parameters">Populate Custom Widget with desktop parameters</a></li><li><a href="#javascript-sdk-and-modules" data-toc="javascript-sdk-and-modules">JavaScript SDK and Modules</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 3</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 03</span>
+        <span class="chip diff-mid">MID</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">55 min · 19 sections · 2 screenshots · 11 recordings</span>
+      </div>
+      <h1>Agent Desktop</h1>
+      <p class="lab-lede">Station login, agent states, call handling, outdial and a custom desktop layout for your own tenant.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="03-agent-desktop">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Wed, 27 Sept 2023</span>
+      </div>
+    </header>
+    <section class="vars" aria-label="Your lab details">
+    <div class="vars-head">
+      <div>
+        <p class="vars-title">Your lab details</p>
+        <p class="vars-note">Fill these in and every name, queue and extension below updates to match your tenant. Kept in this browser only.</p>
+      </div>
+      <button class="vars-clear" type="button" data-vars-clear>Clear</button>
+    </div>
+    <div class="vars-grid"><label class="vfield"><span>Attendee ID</span><input type="text" data-var-input="attendee" placeholder="ATT042" autocomplete="off" spellcheck="false"></label></div>
+  </section>
+    
+    <div class="prose" id="prose"><html><body>
+
+
+<h2 id="overview-of-the-lab">Overview of the lab:</h2>
+<p>In this lab, we will go through the Agents Desktop portal use in their daily basis. We will review how to complete some of the most common tasks and some more advance features will be introduced.</p>
+<p>At the end of the lab, you should be able to handle calls as an agent, perform some useful agent tasks and create your cutomized Agent Desktop.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Dificulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#agent-desktop-overview">Agent Desktop Overview</a></td>
+<td>Demo</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#basic-features">Basic Features</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#custom-desktop-layout">Custom Desktop Layouts</a></td>
+<td>Practical Lab</td>
+<td>MEDIUM</td>
+<td>30 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="introduction">Introduction</h2>
+<h3 id="lab-objective">Lab Objective</h3>
+<ul>
+<li>
+<p>The objective of this lab is to get an idea about the Agents user journey, to familiarize with the platform they use and to explore some of the most useful new features they offer.</p>
+</li>
+<li>
+<p>In the first part of the lab we will focus on explaining the different parts and and possible functions of Agent Desktop interface</p>
+</li>
+<li>
+<p>In the second part of the lab, you will learn some of the basic functions that a user can perform as an agent: handle Incoming calls, making outdial calls and configure some User Profile setting</p>
+</li>
+<li>
+<p>In the third part of the lab we will customize Horizontal header of the platform and also add some custom widget in the Navigarion bar section.</p>
+</li>
+</ul>
+<h3 id="pre-requisite">Pre-requisite</h3>
+<ol>
+<li>
+<p>You need to have <strong>Webex App</strong> installed in your laptop or mobile phone to place calls. If you prefer, you could also do it from your phone number directly.</p>
+<ul>
+<li>You will need an extra device (your personal phone for example) to test Consult and Conference functionalities</li>
+</ul>
+</li>
+<li>
+<p>For doing this lab, you must first complete the <strong>Lab 1: Control Hub and Admin Portal:</strong></p>
+<ul>
+<li>You have the administrator’s access to the Tenant Management Portal.</li>
+<li>Agent and Supervisor users created and configured</li>
+<li>You have agent’s access to the Agent Desktop</li>
+<li>You have the supervisor’s access to the Tenant Management Portal.</li>
+<li>Agent is part of 2 Teams.</li>
+<li>Webex Calling extension is assigned to the supervisor user.</li>
+</ul>
+</li>
+<li>You also must complete the <strong>Lab 2: IVR Contact Routing:</strong>
+<ul>
+<li>Simple flow configured and making a call tested</li>
+<li>Global variables created as Agent Editable</li>
+</ul>
+</li>
+<li>For Part 3 - Custom Desktop Layour, you should have a Webex Contact Center Analyzer Report. You can use the Stock Reports created by default or use your own custom Reports
+    <blockquote class="callout">
+<p><a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/tree/main/iframe-widget-sample" rel="noopener" target="_blank">How to create Analyzer Report on Webex Contact Center Analyzer</a></p>
+</blockquote>
+</li>
+</ol>
+<h3 id="quick-links">Quick Links</h3>
+<blockquote class="callout">
+<p>Control Hub: <strong><a href="https://admin.webex.com" rel="noopener" target="_blank">https://admin.webex.com</a></strong><br/>
+Portal: <strong><a href="https://portal.wxcc-us1.cisco.com/portal" rel="noopener" target="_blank">https://portal.wxcc-us1.cisco.com/portal</a></strong><br/>
+Agent Desktop: <strong><a href="https://desktop.wxcc-us1.cisco.com" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com</a></strong><br/>
+Developer Portal: <strong><a href="https://developer.webex-cx.com/" rel="noopener" target="_blank">https://developer.webex-cx.com</a></strong><br/>
+API Samples Git Repository: <strong><a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples" rel="noopener" target="_blank">https://github.com/CiscoDevNet/webex-contact-center-api-samples</a></strong><br/>
+Widgets Samples Git Repository: <strong><a href="https://github.com/CiscoDevNet/webex-contact-center-widget-starter/tree/master/Examples" rel="noopener" target="_blank">https://github.com/CiscoDevNet/webex-contact-center-widget-starter/tree/master/Examples</a></strong>\</p>
+</blockquote>
+<h2 id="lab-section">Lab Section</h2>
+<blockquote class="callout">
+<p>Please submit the form with your Attendee ID. All configuration items in the lab guide will be renamed with that prefix.</p>
+</blockquote>
+
+
+<h2 id="agent-desktop-overview">Agent Desktop Overview</h2>
+<h2 id="station-login">Station Login</h2>
+<ul>
+<li>
+<p>In order to access to the Agent Desktop you can do it either via the Management Portal (Desktop module) or navigating to the direct URL: https://desktop.wxcc-&lt;DC&gt;.cisco.com/</p>
+</li>
+<li>
+<p>Once you’re in the login page, enter the agent credentials (username and password)</p>
+</li>
+<li>
+<p>Based on the <em>Voice Channel Options</em> set at the <em>Desktop Profile</em> of the agent, the following telephony options can be:</p>
+<ul>
+<li><strong>Dial Number</strong>: E.164 format phone number where agent will receive incoming and outdial calls.
+        <ul>
+<li>If your administrator configures the default Dial Number (DN), the default DN is prepopulated in the Dial Number and Extension fields.</li>
+<li>If your administrator restricts the DN to the default DN, you cannot edit the prepopulated DN when signing in to the Agent Desktop.</li>
+<li>
+<p>If you check the <strong>International Dialing Format</strong> box, you can choose the country code based on your geographical location from the drop-down list. You can also enter a country code or country name to filter the list. Dial numbers are validated based on the country code.</p>
+</li>
+<li><strong>Extension</strong>: Internal extension where agent will receive incoming and outdial calls. This option it’s just valid in case the agent is using Webex Calling or some other softphone as calling endpoint.</li>
+</ul>
+</li>
+<li><strong>Desktop</strong>: This is the new <strong>WebRTC</strong> option, it allows to receive inbound and make outbound calls through the internet, without the need of any phone or softphone. You can watch a Vidcast with the overview of this feature below.</li>
+</ul>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/1ee925db-b8dd-4541-a873-ab2046ab0393"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>WebRTC Overview</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+</li>
+</ul>
+<p>&lt;/div&gt;</p>
+<ul>
+<li>
+<p>Select one of the possible teams from the list. Agents can belong to multiple teams, but they can only receive calls of 1 specific teams</p>
+</li>
+<li>
+<p>Check the <strong>Remember My Credentials</strong> box to save your station credential details for future sign-ins</p>
+</li>
+<li>
+<p>Be aware that agents cannot access the Agent Desktop from multiple browsers or multiple tabs of the same browser window. In that case, a warning message will be displayed</p>
+</li>
+</ul>
+<blockquote class="callout">
+<p>The video below shows a demo about the agent login process and the available options:</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/e4b450ff-9d3f-424d-96bb-2f0988b81743"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Station Login</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h2 id="agent-desktop-interface">Agent Desktop Interface</h2>
+<blockquote class="callout">
+<p>The Desktop UI language is based on the language preference settings on your browser. Currently, it supports 29 languages:
+	Bulgarian, Catalan, Chinese (China), Chinese (Taiwan), Croatian, Czech, Danish, Dutch, English (UK), English (US), Finnish, French, German, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Portuguese (Portugal), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, and Turkish.</p>
+</blockquote>
+
+<blockquote class="callout">
+<p>Watch the following video, where each of the sections and their main options are explained. You will get a better idea of how the Agent Desktop look like and how to use it:</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/dc341488-94ab-4659-8951-4b4ba1412373"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Agent Desktop Interface</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<p><br/>
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/AgentDesktopOverview.webp"/></p>
+<p>The Agent Desktop is divided in <strong>6 sections</strong>. In the image above you can see a general view of the Agent Desktop and where each section is located. We explain them all shortly:</p>
+<ol>
+<li>
+<p><strong>Task List</strong>: When a request is routed to your queue and you are <em>Available</em>, a new request appears in your Task List pane. You must accept the requests to start communication with the customer.</p>
+</li>
+<li>
+<p><strong>Horizontal Header</strong>: Basic functionalities such as: Title and logo, Agent availability state, Notification Center, Outdial and User Profile. We will explain more in detail some User Profile options in the next section of the lab.</p>
+</li>
+<li>
+<p><strong>Interaction Control</strong>: When you accept a voice call (inbound or outbound), by default, the Interaction Control pane is expanded. This pane includes: customer information (CAD variables), timers (for example: connected and call on hold time) and call control buttons (Record, Hold, Transfer…).</p>
+</li>
+<li>
+<p><strong>Auxiliary Information</strong>: The center pane displays details based on your selection of the contact card in the Task List panel. For Voice requests, it will display the customer contacts history. Whereas for any digital channels (email, chat or social messaging), you will see the whole conversation with the customer and you will be able to send new messages.</p>
+</li>
+<li>
+<p><strong>Agent Interaction History</strong>: You can view your previous contacts of the agent across all the channels (voice, email, chat, and social) in this pane. The pane displays details for the last 24 hours. Moreover, for Voice channel you can callback to the contact phone number.</p>
+</li>
+<li>
+<p><strong>Navigation bar</strong>: By default you can find the following icons here: Home, Agent Performance Statistics and Help. However, you can customize it and add some additional icons and widgets.</p>
+</li>
+</ol>
+<h2 id="calls-handling">Calls Handling</h2>
+<blockquote class="callout">
+<p>In the following video you will see how to handle incoming calls and what are the different agent states:</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/f5a79811-eb60-4925-b11a-a8586760a3d3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Calls Handling</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<h4 id="agent-states">Agent states:</h4>
+<ul>
+<li>
+<p><strong>Available</strong>: Indicates that you are ready to accept and respond to contact requests that are routed to you. After you sign in, you must select Available from the drop-down list to accept voice call, chat, email, and social messaging conversation requests.</p>
+</li>
+<li>
+<p><strong>Idle</strong>: Indicates that you are signed in but not ready to accept any routed requests. When you sign in to the desktop, your state is set to the default idle reason configured by your administrator.</p>
+</li>
+<li>
+<p><strong>RONA (Redirection on No Answer)</strong>: Indicates that you have not accepted a voice call, chat, email, or social messaging conversation request within the specified time. Your administrator configures the time available to accept an incoming request from any channel. If you cannot accept the request within the specified time displayed in the timer, the action button on the popover flashes for a few seconds and your state automatically changes to RONA. The request is returned to the queue. When your state changes to RONA, a popover appears and you can select the state that you want to be moved: to Idle or to Available</p>
+</li>
+<li>
+<p><strong>Engaged</strong>: indicates that you are busy and connected with a customer. When you have accepted the contact request, the Available state changes to the Engaged - Available label. When you’re in this state, you can continue to receive active requests on other channels, depending on the channel capacity. If you don’t want to receive more requests, you can select any Idle state, so you will be moved to Engaged - Idle label.</p>
+</li>
+</ul>
+<h4 id="manage-voice-calls">Manage Voice Calls</h4>
+<ul>
+<li>
+<p><strong>Call Associated Data (CAD) variables</strong>: These variables allow the administrator to collect call data such as a case number or any action code of the customer. In Flow Designer, your administrator configures the variables, labels of the variables, and the order in which they must appear on the Interaction Control panel. While you are on a call, you can edit the CAD variables if your administrator configures the CAD variables as editable.</p>
+</li>
+<li>
+<p><strong>Hold/Resume</strong>: You can put the customer on hold so that you can consult with another agent or lookup additional information without having the customer listening to you. Click on Resume to take a call off hold.</p>
+</li>
+<li>
+<p><strong>Pause/Resume Recording</strong>: Your administrator can choose for each Queue either to record all the calls or not. In case the recording is enabled, the agent can Pause and Resume the recording.</p>
+</li>
+<li>
+<p><strong>End</strong>: After you have helped your customer with queries, it is a good practice to ask the customer to end the voice call. If necessary, you can also end the call. When the customer ends the call, agent will need to select some Wrap Up Reasons from the dialog box appears.</p>
+</li>
+<li>
+<p><strong>Consult</strong>: You can initiate a consult call with another agent while you are on an active call with a customer.</p>
+</li>
+<li>
+<p><strong>Transfer</strong>: If you cannot resolve a customer query and want to escalate the active voice call (inbound or outbound), you can transfer the call to another agent or supervisor.</p>
+</li>
+<li>
+<p>Either for <strong>Consult and Transfer</strong> you have the following options:</p>
+<ul>
+<li>
+<p><strong>Agent</strong>: You can either select an agent from the drop-down list, or use the search field to filter the list. The drop-down list displays the names of available agents.</p>
+</li>
+<li>
+<p><strong>Queue</strong>: You can select a Queue or Entry Point from the drop-down list, or use the search field to filter the list. The drop-down list displays the queues that are available to transfer the call.</p>
+</li>
+<li>
+<p><strong>DN</strong>: You can enter a name or number; select a name or number from the drop-down list; or use the search field to filter the list. The drop-down list shows the grouped list of contacts in your address book. Names are listed along with the numbers for the contacts in the address book.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Conference</strong>: To start a three-way conference call between you, the customer and another agent. For this option, you (primary agent) must have initiated a consult call. Click Transfer to transfer the call to the consulting agent. The consulted agent can exit the call by clicking Exit Conference, and the call continues between the primary agent and the customer. Only the primary agent can end the Conference.</p>
+</li>
+<li>
+<p>Only when using <strong>WebRTC</strong>:</p>
+<ul>
+<li>
+<p><strong>Mute/Unmute</strong>: Agents can silence themself in case they don’t want to be heard for a moment. Similar as the function in Webex Calling/Meetings.</p>
+</li>
+<li>
+<p><strong>Keypad</strong>: In case agent needs to insert some digit or number during a call. Similar as the function in Webex Calling/Meetings.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="basic-features">Basic Features</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Entity</strong></th>
+<th><strong>Name</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 1</td>
+<td>wxcclabs+agent_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>@gmail.com</td>
+</tr>
+<tr>
+<td>Supervisor 1</td>
+<td>wxcclabs+supvr_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>@gmail.com</td>
+</tr>
+<tr>
+<td>Desktop Profile</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_desktopProfile</td>
+</tr>
+<tr>
+<td>Entry Point</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_EP</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_Q</td>
+</tr>
+<tr>
+<td>Team 1</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_team1</td>
+</tr>
+<tr>
+<td>Team 2</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_team2</td>
+</tr>
+<tr>
+<td>Outdial ANI</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_outdialANI</td>
+</tr>
+<tr>
+<td>Outdial ANI Entry 1</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_outdialANIEntry1</td>
+</tr>
+<tr>
+<td>Address Book</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_addressBook</td>
+</tr>
+<tr>
+<td>Address Book Entry 1</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_addressBookEntry1</td>
+</tr>
+<tr>
+<td>Multimedia Profile</td>
+<td><span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_MMP</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout callout-tip">
+<p><strong>NOTE:</strong> Please create all the tenant entities following the naming convention mentioned specified in the table above. Your attendeeID is provided in the email in the <strong>“Attendee ID”</strong> line.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Be aware that all entities that don’t match with attendee IDs will be deleted</p>
+</blockquote>
+<h2 id="testing-incoming-call">Testing Incoming call</h2>
+<blockquote class="callout">
+<p>In this section, you will will interact as an agent and test an Incoming call. Review the video of the lab section above to understand the different call handling options.</p>
+</blockquote>
+<blockquote class="callout">
+<p>If you’re using the <strong>shared lab tenant</strong>, we propose to complete the lab using <strong>Desktop (WebRTC)</strong> telephony option.</p>
+</blockquote>
+<blockquote class="callout">
+<p>If you’re using your <strong>Gold Tenant</strong>, be aware that <strong>WebRTC</strong> option only works with <strong>RTMS</strong> media stack. Firefox browser is still not supported.</p>
+</blockquote>
+<ul>
+<li>
+<p>In order to test properly an incoming call, first we need to make sure that we have all the call handling options enabled</p>
+</li>
+<li>
+<p>Login with your administrator user in the <strong>Control Hub</strong> and navigate to <em>Services &gt; Contact Center &gt; Settings &gt; Desktop</em></p>
+<ul>
+<li>Make sure that <strong><code>End Call</code></strong> and <strong><code>End Consult</code></strong> are enabled</li>
+<li>You can also configure <em>Auto Wrapup and RONA timeouts</em></li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Now open the <strong>Management Portal</strong> and navigate to <em>Provisioning &gt; Desktop Profiles</em> and edit <em>your Desktop Profile</em>:
+    <ul>
+<li>In the <strong>Collaboration</strong> tab:
+        <ul>
+<li>Set the <strong>Buddy Teams</strong> to <strong><code>All</code></strong></li>
+<li>Enable <strong><code>Consult to Queue</code></strong></li>
+</ul>
+</li>
+<li>In the <strong>Voice Channel Options</strong> tab:
+        <ul>
+<li>Set the options you want to enable: <em>Dial Number</em>, <em>Extension</em> or <em>Desktop</em></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Navigate to <em>Provisioning &gt; Queue</em> and edit your Queue
+    <ul>
+<li>Enable <strong><code>Permit Recording, Record All Calls and Pause/Resume</code></strong>
+<ul>
+<li>Make sure that these settings are also enabled at tenant level</li>
+</ul>
+</li>
+<li>You can also set the <em>Recording Pause Duration</em>. This is the maxiumum duration that an agent can pause the recording</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Now place it’s time to test the incoming call
+    <ul>
+<li>Login the <strong>Agent Desktop</strong> with <em>yourAgent1 user</em></li>
+<li>Select <strong><code>Desktop</code></strong> as telephony option</li>
+<li>Under <em>User Profile &gt; User Settings</em>, click on <strong>Speaker and Microphone</strong> to set them</li>
+<li>Click on <strong>Test Your Network</strong> option, under <em>Help</em>, to check your internet connectivity speed, latency and jitter</li>
+<li>Move to <strong><code>Available</code></strong> state</li>
+<li>Make a call to the DN mapped to your EP (You should have mapped your EP in Lab 2)
+        <ul>
+<li>We suggest to use the Webex App installed and enabled for your Supervisor user to place the incoming call. If you prefer, you could also do it from your phone number directly.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Accept the call from the <em>Agent Desktop</em>
+<ul>
+<li>Check the <strong>CAD variables</strong> and try to edit any Global Variable</li>
+<li>Change to <strong><code>Engage - Idle</code></strong>. This way you will not receive any other digital channel requests</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Let’s play with the call interaction buttons
+    <ul>
+<li>Click on <strong><code>Hold</code></strong> to pause the conversation with the end-customer and click on <strong><code>Resume</code></strong> to talk with him again</li>
+<li>Click on <strong><code>Pause Recording</code></strong>, say some personal infor and click again on <strong><code>Resume</code></strong> to continue the recording</li>
+<li>Click on <strong><code>Transfer</code></strong> and select the <strong><code>Welcome_EP</code></strong>
+<ul>
+<li>End-customer be redirected to a common EP already created</li>
+</ul>
+</li>
+<li><strong>End</strong> the call (this can be done from customer or agent perspective) and select any <strong>Wrap-up code</strong></li>
+</ul>
+</li>
+</ul>
+<blockquote class="callout">
+<p>For this part, you will need a third calling device for interacting as a Supervisor</p>
+</blockquote>
+
+<ul>
+<li>Now, using a different browser, login in the <strong>Agent Desktop</strong> with <em>your Supervisor</em> user and move to <strong><code>Available</code></strong> status
+    <ul>
+<li>In a separate device (you mobile phone for example), login in Webex App with your <em>Supervisor</em> user</li>
+<li>Place the call from the third calling endpoint (your personal phone for example)</li>
+<li>Try <strong><code>Consult, Conference and Transfer</code></strong> functions between End Customer, Agent and Supervisor.</li>
+</ul>
+</li>
+</ul>
+<h2 id="exploring-user-profile">Exploring User Profile</h2>
+<blockquote class="callout">
+<p>In this section, we will explore what are the available options and settings under the User Profile.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/149fe8d1-c27e-4c7e-a0b9-af072487c543"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>User Profile</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<ul>
+<li>First, we will see how to change from one team to another one
+    <ul>
+<li>In order to notice some difference when we make the Team change, we need to modify some setting from <em>your Team 2</em> (created in Lab 1) . For that, we will assign a different <strong>Multimedia Profile</strong> to that team.</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Navigate to the <em>Management Portal &gt; Provisioning &gt; Teams</em>
+<ul>
+<li>Find <em>your Team 2</em> and click on <code>Edit</code></li>
+<li>Check <em>your User settings</em> and make sure that there is not <strong>Multimedia Profile</strong> assigned. <strong>User settings have preference over Team setting</strong>, so the Multimedia Profile at User level will be applied.</li>
+<li>Change the <strong>Multimedia Profile</strong> of the team from <code>&lt;w class="attendee_out"&gt;AttendeeID&lt;/w&gt;_MMP</code> to <code>Default_Telephony_Profile</code></li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Now, login in the <strong>Agent Desktop</strong> selecting <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_team1
+    <ul>
+<li>Open <em>your User Profile</em> and check that the <strong>Channel Capacity</strong></li>
+<li>Now, click on <em>your Team</em>, you will see a dropdown list with other available Teams</li>
+<li>Click on <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_team2</li>
+<li><strong><code>Save Team Selection</code></strong> to confirm that you want to change a team</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>You will see notification appeared in the <strong>Notification Center</strong>
+<ul>
+<li>You can change the <strong>Notification settings</strong> to disable the incoming notifications or the sound</li>
+<li>Mark the notification as <code>Read</code></li>
+<li>Go to the <strong>User Profile</strong> and check the <strong>Channel Capacity</strong> again, it’s different</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Test some additional options:
+    <ul>
+<li><strong>Switch to Dark Mode</strong></li>
+<li><strong>Keyboard shortcuts</strong></li>
+<li><strong>Download error log</strong></li>
+</ul>
+</li>
+</ul>
+<h2 id="outdial">Outdial</h2>
+<blockquote class="callout">
+<p>In this section, we will test Outdial calls using different Outdial ANIs and Address Books.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/df20ad39-55db-4c8c-a268-bcd4818fe1f3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Outdial Call</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<ul>
+<li>Navigate to <em>Management Portal &gt; Provisioning &gt; Outdial ANI</em>
+<ul>
+<li>Click on <strong><code>New Outdial ANI</code></strong></li>
+<li>Name: <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_outdialANI</li>
+<li>Add Outdial ANI entry
+        <ul>
+<li>Name: <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_outdialANIEntry1</li>
+<li>Number: Select your mapped DN</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Navigate to <em>Management Portal &gt; Provisioning &gt; Address Book</em>
+<ul>
+<li>Click on <strong><code>New Address Book</code></strong></li>
+<li>Name: <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_addressBook</li>
+<li>Parent Type: <strong><code>Site</code></strong></li>
+<li>Add Address Book entries
+        <ul>
+<li>Name: <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_addressBookEntry1</li>
+<li>International calls are disabled, <strong>so only US numbers are supported</strong>. For example: +18662293239 (Cisco Helpdesk)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Navigate to <em>Management Portal &gt; Provisioning &gt; Desktop Profiles</em>
+<ul>
+<li>Search for <em>your Desktop Profile</em> and make sure that <strong>Outdial is enabled and <code>Outdial Entry Point-1</code> (created by the system) selected</strong></li>
+<li>Select <em>your Outdial ANI</em></li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Navigate to <em>Management Portal &gt; Tenant &gt; Settings</em>
+<ul>
+<li>See the number of the <strong>Default Outdial ANI</strong></li>
+</ul>
+</li>
+</ul>
+<blockquote class="callout">
+<p><strong>This is a required setting at tenant level, so PLEASE DON’T EDIT IT</strong></p>
+</blockquote>
+
+<ul>
+<li>Now, login in the <strong>Agent Desktop</strong> with <em>your Agent1</em> with the Webex Extension of the Agent
+    <ul>
+<li>Open the Outdial on the Horizontal Header</li>
+<li>Input your personal phone number
+        <ul>
+<li><strong>Don’t select any Outdial ANI</strong></li>
+<li>Click on the telephone button to place the call</li>
+<li>The call will be delivered to your phone number from the <strong>Default Outdial ANI</strong> defined at Tenant level</li>
+<li>Now repeat the same but <strong>choosing <em>your Outdial ANI</em></strong> configured before. You will see that the call is coming with a different ANI</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li>Finally, let’s see how <strong>Adress Book</strong> works
+    <ul>
+<li>Open the Outdial window and swith to the Address Book tab</li>
+<li>You will see the the list of entries of <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_addressBook configured before</li>
+<li>You can search by entry name or DN</li>
+<li>Try to call any of the numbers in the list</li>
+</ul>
+</li>
+</ul>
+<h2 id="custom-desktop-layout">Custom Desktop Layout</h2>
+<h2 id="basic-json-elements">Basic JSON elements</h2>
+<p>The following are the top-level and most important properties to know for JSON layout:</p>
+<ul>
+<li>
+<p><strong><code>appTitle</code></strong>: To specify a title on the horizontal header of the Desktop. The default title is <code>Webex Contact Center</code>.</p>
+</li>
+<li>
+<p><strong><code>logo</code></strong>: To specify a URL for the company logo. If you do not provide a URL, then the Webex Contact Center logo appears by default.</p>
+</li>
+<li>
+<p><strong><code>taskPageIllustration</code></strong>: To specify a custom illustration for the task page based on organization preferences and brand alignment. When an agent signs in, the task page displays the configured illustration as a background. By default, the task page appears without illustration.</p>
+</li>
+<li>
+<p><strong><code>stopNavigateOnAcceptTask</code></strong>: To determine whether to shift the focus to a newly accepted task, when the agent accepts the new task while working on a previous task. The default value is <code>false</code>.</p>
+</li>
+<li>
+<p><strong><code>dragDropEnabled</code></strong>: To enable the drag-and-drop and resizing of the widgets on the custom pages, set the value to <code>true</code>. The default value is <code>false</code>.</p>
+</li>
+<li>
+<p><strong><code>notificationTimer</code></strong>: To set the duration (in seconds) after which the desktop notifications on the Desktop are automatically dismissed. The notification appears at the top-right corner of the Desktop. The default timeout value is 8 seconds. The valid range for timeout values is 1-10 seconds. For the timeout changes to take effect, the browser must be refreshed after the changes are made.</p>
+</li>
+<li>
+<p><strong><code>maximumNotificationCount</code></strong>: To set the number of desktop notifications to be displayed at a time on the Desktop. The default value is 3. The range for desktop notifications is 1-10. The desktop notifications are stacked. If there are many notifications, they appear with a slight delay depending on the <code>notificationTimer</code> settings.</p>
+</li>
+<li>
+<p><strong><code>browserNotificationTimer</code></strong>: To set the duration (in seconds) after which the browser toaster notifications on the Desktop are automatically dismissed. Toaster is a native browser notification that appears only if the Desktop is not the active browser window or tab. The Desktop browser window or tab is inactive when</p>
+</li>
+<li>
+<p><strong><code>wxmConfigured</code></strong>: (Optional) To configure Webex Experience Management, set the value to <code>true</code>. The default value is <code>false</code>.</p>
+</li>
+<li>
+<p><strong><code>desktopChatApp</code></strong>: To configure multiple Cisco-offered chat applications such as Webex App.</p>
+</li>
+<li>
+<p><strong><code>webexConfigured</code></strong>: Webex App along with its messaging, calling, and meeting functionalities, can be configured within the Desktop. This configuration allows agents to collaborate with other agents, supervisors, and subject matter experts (SMEs) in their organization without navigating away from the Desktop.</p>
+</li>
+<li>
+<p><strong><code>headerActions</code></strong>: To change the order of the icons on the horizontal header of the Desktop. The default order is as follows:  <strong><code>["webex", "outdial", "notification"]</code></strong>.</p>
+</li>
+<li>
+<p><strong><code>area</code></strong>: The <code>area</code> property is the core section of the Desktop Layout. You can define the layout as per the area.</p>
+</li>
+</ul>
+
+<h2 id="personalize-the-title-and-logo">Personalize the title and logo</h2>
+<blockquote class="callout">
+<p>In this video, you will learn the desktop layout customization process. After watching this, you will be able to customize the Agent Desktop with a custom logo, custom title. You will also learn how to enable/disbale standard widgets:</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/de0e97f2-d0bc-447a-b326-93ccbf190203"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Create a Custom Desktop Layout</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+
+<ul>
+<li>
+<p>Login to <strong><a href="https://portal.wxcc-us1.cisco.com" rel="noopener" target="_blank">https://portal.wxcc-us1.cisco.com</a></strong> with admin credentials.</p>
+</li>
+<li>
+<p>Navigate to <strong><em>Provisioning</em></strong> –&gt; <strong><em>Desktop Layout</em></strong>.</p>
+</li>
+<li>
+<p>Click on <strong><em>New Layout</em></strong> button.</p>
+</li>
+<li>
+<p>Click on <strong><em>Download</em></strong> button to download the <strong>Default Desktop Layout.json</strong> file.</p>
+</li>
+<li>
+<p>Open the <strong>Default Desktop Layout.json</strong> file with any text editor (e.g. Notepad, Sublime text).</p>
+</li>
+<li>
+<p>Modify the <strong><em>appTitle</em></strong> key value with your company name in order to change Agent Desktop title.</p>
+</li>
+<li>
+<p>Modify the <strong><em>logo</em></strong> key value with your company logo URL or use this <strong>https://raw.githubusercontent.com/wxcctechsummit/holcct2100/main/labslive/CiscoLiveLogo.jpg</strong>.</p>
+</li>
+<li>
+<p>Modify the wxmConfigured and webexConfigured key values to <strong><em>true</em></strong> to enable the standard (out of box) widgets.</p>
+</li>
+<li>
+<p><strong><em>Save As</em></strong> JSON file with a distinguishable name.
+<br/></p>
+</li>
+<li>
+<p>Login as admin to <strong><em>Desktop Layout</em></strong> module in the <strong><a href="https://portal.wxcc-us1.cisco.com" rel="noopener" target="_blank">Webex Contact Center Management Portal</a></strong>.</p>
+</li>
+<li>
+<p>Click on <strong><em>New Layout</em></strong>.</p>
+</li>
+<li>
+<p>Provide the following <strong>name</strong>: <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_desktopLayout</p>
+</li>
+<li>
+<p>Select <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_team2 as Team.</p>
+</li>
+<li>
+<p>Click <strong><em>Upload</em></strong> button to upload the modified JSON file.</p>
+</li>
+<li>
+<p>Click <strong><em>Save</em></strong> button to apply the layout.
+<br/></p>
+</li>
+<li>
+<p>Login to the <strong><a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Agent Desktop</a></strong>.</p>
+</li>
+<li>
+<p>Open the <strong><em>User Profile</em></strong> and click on the arrow <code>&gt;</code> under <strong><em>Team</em></strong>.</p>
+</li>
+<li>
+<p>Change the team of the agent to <span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>_team2</p>
+</li>
+<li>
+<p>Click on <strong><em>Save Team Selection</em></strong>.</p>
+</li>
+<li>
+<p>Confirm the changes by clicking on <strong><em>Change Team</em></strong>.</p>
+</li>
+<li>
+<p>Wait for few seconds to see the results.</p>
+</li>
+<li>
+<p>Now you should be able to see the new logo, new title and will be able to access the out of box widgets i.e Webex &amp; Custom Experience Analytics.
+<br/></p>
+<h2 id="reorder-components-of-horizontal-header">Reorder components of Horizontal Header</h2>
+</li>
+</ul>
+<blockquote class="callout">
+<p>In this section, you will learn how to reorder components of Horizontal Header.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/41edcf4e-25c5-45b6-8315-4a922ee615e3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Reorder components of Horizontal Header</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Take the same desktop layout file that you used in the last section.</p>
+</li>
+<li>
+<p>Open the desktop layout file with any text editor (e.g. Notepad, Sublime text).</p>
+</li>
+<li>
+<p>Make sure the layout version is 0.0.7 or higher.</p>
+</li>
+<li>
+<p>Under <strong><em>advancedHeader</em></strong>, change the order of components.</p>
+</li>
+<li>
+<p><strong><em>Save As</em></strong> JSON file and upload it on <strong><a href="https://portal.wxcc-us1.cisco.com" rel="noopener" target="_blank">Webex Contact Center Management Portal</a></strong> against your team.</p>
+</li>
+<li>
+<p>Now login to the <strong><a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Agent Desktop</a></strong> or refresh the browser if you are already logged in.</p>
+</li>
+<li>
+<p>You should be able to see the order of components in the Horizontal header as per your configuration.
+<br/></p>
+</li>
+</ul>
+<h2 id="create-iframe-widget--change-default-landing-page">Create iFrame Widget &amp; change default landing page</h2>
+<blockquote class="callout">
+<p>The iFrame widget is a special widget that can be used to embed a different application. The iFrame widget creates an HTML iFrame and renders your application.</p>
+</blockquote>
+<blockquote class="callout">
+<p>In this section, you will learn how to create a iFrame widget and how to change the default landing page in the Agent Desktop. For this example, we are using Webex Contact Center Analyzer Report as a iFrame widget.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/d6e4883a-282e-4376-8b3e-b5bf67fc6b43"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Create custom widget &amp; change default landing page</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<ul>
+<li>
+<p>Take the default desktop layout file.</p>
+</li>
+<li>
+<p>Open the desktop layout file with any text editor (e.g. Notepad, Sublime text).</p>
+</li>
+<li>Create another section under <strong><em>navigation</em></strong> similar to that of existing Customer Experience Analytics.
+    <blockquote class="callout">
+<p>Check out this sample <a href="https://github.com/CiscoDevNet/webex-contact-center-api-samples/blob/main/widget-samples/iframe-widget-sample/Analyzer_iFrame_Widget_Layout.json" rel="noopener" target="_blank">Analyzer_iFrame_Widget.json</a></p>
+</blockquote>
+</li>
+<li>
+<p>In the new section, add the <strong><em>label</em></strong> key value with your choice.</p>
+</li>
+<li>
+<p>Add the <strong><em>icon</em></strong> key value with your choice.</p>
+</li>
+<li>
+<p>Add a new key <strong><em>isDefaultLandingPage</em></strong> and its value should be set as <strong><em>true</em></strong>.</p>
+</li>
+<li>
+<p><strong><em>src</em></strong> key value should be same as URL of your analyzer report.</p>
+</li>
+<li>
+<p><strong><em>Save As</em></strong> JSON file and upload it on <strong><a href="https://portal.wxcc-us1.cisco.com" rel="noopener" target="_blank">Webex Contact Center Management Portal</a></strong> against your team.</p>
+</li>
+<li>
+<p>Now login to the <strong><a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">Agent Desktop</a></strong> or refresh the browser if you are already logged in.</p>
+</li>
+<li>You should be able to see the new widget you added when you login to the agent desktop as it is set as the default landing page.</li>
+</ul>
+
+<h2 id="populate-custom-widget-with-desktop-parameters">Populate Custom Widget with desktop parameters</h2>
+<blockquote class="callout">
+<p>A Custom Widget is a component with some specific encapsulated functionality, exported as a custom HTML element that is placed within the desktop.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Watch the demo below to understand the ability to pass default Desktop parameters into your Custom widget. This will help developers understand how data is handled in the Desktop STORE and injected into widgets inside of Webex Contact Center desktop.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/7ca5247d-462b-4b49-859c-62bee86477a3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Part 1 of 2: Sample Widget 101 &amp; passing parameters</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/6e211cd5-e0c6-4c38-a1dc-df647b60a0b3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Part 2 of 2: Sample Widget 101 &amp; passing parameters</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<p><br/>
+Below, you will find a breakdown of all possible data and type definitions that is available through the STORE key:</p>
+<ul>
+<li><strong>STORE.agent</strong>: Desktop profile info and settings.</li>
+<li><strong>STORE.agentContact</strong>: Agent tasks and interactions</li>
+<li><strong>STORE.app</strong>: Company logo, title and dark mode</li>
+<li><strong>STORE.auth</strong>: Authentication token used for Single Sign On</li>
+<li><strong>STORE.generalNotifications</strong>: Application notifications</li>
+<li><strong>STORE.dynamic</strong>: Connector (smaller) or Desktop (larger) view area</li>
+</ul>
+
+<blockquote class="callout">
+<p>Check the <strong><a href="https://developer.webex-cx.com/documentation/guides/desktop/#custom-widgets" rel="noopener" target="_blank">Developer guide</a></strong> for more details about Custom Widgets.</p>
+</blockquote>
+<blockquote class="callout">
+<p>If you want to explore and play around with the possible types of custom widgets you can create, check the below <strong>Git repository with some samples: 
+<a href="https://github.com/CiscoDevNet/webex-contact-center-widget-starter/tree/master/Examples" rel="noopener" target="_blank">https://github.com/CiscoDevNet/webex-contact-center-widget-starter/tree/master/Examples</a></strong></p>
+</blockquote>
+
+<h2 id="javascript-sdk-and-modules">JavaScript SDK and Modules</h2>
+<blockquote class="callout">
+<p>Desktop JavaScript SDK is an npm package that allows you to request up-to-date information from the Desktop. Using the SDK, you can request information such as agent details, assigned tasks, details of specific tasks, current browser locale, and the authentication token for Single Sign-On (SSO) integration.</p>
+</blockquote>
+<ul>
+<li>
+<p>To start using the JavaScript SDK, run the following command in your project folder: <code>npm install @wxcc-desktop/sdk --save</code> or <code>yarn add @wxcc-desktop/sdk</code>.</p>
+</li>
+<li>
+<p>Once you have installed the package in your project, include it in the appropriate component file following the ES6 import pattern: <code>import {Desktop} from "@wxcc-desktop/sdk";</code>.</p>
+</li>
+<li><code>Desktop</code> is the root module of the JavaScript SDK. The root module provides a reference to the following sub-modules:
+    <ul>
+<li>Configuration Module</li>
+<li>Localization Module</li>
+<li>Actions Module</li>
+<li>Logger Module</li>
+<li>Agent State Information Module</li>
+<li>Agent Contact Module</li>
+<li>Dialer Module</li>
+<li>Screen Pop Module</li>
+<li>Shortcut Key Module</li>
+<li>Call Monitoring Module</li>
+</ul>
+</li>
+<li>Check the <a href="https://developer.webex-cx.com/documentation/guides/desktop#javascript-sdk-and-modules" rel="noopener" target="_blank">Developer Guide</a> for more details about each module.</li>
+</ul>
+<p><br/>
+<br/>
+—</p>
+
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="02-ivr-contact-routing.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>02 · IVR Contact Routing</b></a><a class="foot-card foot-next" href="04-supervisor-desktop.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>04 · Supervisor Desktop</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

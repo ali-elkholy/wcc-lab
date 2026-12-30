@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QTIT Webex Contact Center Labs | QuadraTech</title>
+<meta name="description" content="QTIT Webex Contact Center Labs — hands-on guided labs from QuadraTech.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="QTIT Webex Contact Center Labs | QuadraTech">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="live-dot"></span>QuadraTech · Webex Contact Center</p>
+      <h1 class="reveal">QTIT Webex<br>Contact Center Labs</h1>
+      <p class="tagline reveal" aria-label="Learn. Configure. Integrate. Master.">
+        <span class="tg" style="--i:0">Learn<span class="dot">.</span></span>
+        <span class="tg" style="--i:1">Configure<span class="dot">.</span></span>
+        <span class="tg" style="--i:2">Integrate<span class="dot">.</span></span>
+        <span class="tg" style="--i:3">Master<span class="dot">.</span></span>
+      </p>
+      <p class="lede reveal">Thirteen guided labs that take a fresh trial tenant all the way to a working contact center: routing flows, agent and supervisor desktops, analytics, CRM, CCAI, APIs and digital channels. Written against the real Webex Contact Center interface, with the screenshots and recordings to match.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="labs/00-provisioning.html">Start with Lab 0<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></a>
+        <a class="btn btn-ghost" href="#labs">Browse all labs</a>
+      </div>
+      <p class="hero-note reveal">Runs from a folder on your machine · no install · progress saved in your browser</p>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="flow-card">
+        <div class="flow-head">
+          <span class="flow-title"><span class="flow-dot"></span>routing-pipeline</span>
+          <span class="flow-meta">13 guided labs</span>
+        </div>
+        <ol class="flow-list"><li class="flow-step">
+        <span class="flow-node"></span>
+        <span class="flow-body"><b>Tenant provisioned</b><small>Trial tenant, licences and admin credentials</small></span>
+        <span class="flow-tag">Lab 0</span>
+      </li><li class="flow-step">
+        <span class="flow-node"></span>
+        <span class="flow-body"><b>Flow published</b><small>Queues, teams and a routing strategy</small></span>
+        <span class="flow-tag">Lab 2</span>
+      </li><li class="flow-step">
+        <span class="flow-node"></span>
+        <span class="flow-body"><b>Agent signed in</b><small>Station login, states and call handling</small></span>
+        <span class="flow-tag">Lab 3</span>
+      </li><li class="flow-step">
+        <span class="flow-node"></span>
+        <span class="flow-body"><b>Supervisor watching</b><small>Team view, dashboards and monitoring</small></span>
+        <span class="flow-tag">Lab 4</span>
+      </li><li class="flow-step">
+        <span class="flow-node"></span>
+        <span class="flow-body"><b>Numbers in Analyzer</b><small>Reports, thresholds and exports</small></span>
+        <span class="flow-tag">Lab 5</span>
+      </li></ol>
+        <div class="flow-foot"><span class="flow-chip">Webex CC</span><span class="flow-chip">Flow Designer</span><span class="flow-chip">Analyzer</span></div>
+      </div>
+    </div>
+  </div>
+ </section>
+
+
+<section class="section section-labs" id="labs">
+  <div class="wrap">
+      <div class="continue-slot" id="continue-slot" hidden></div>
+    <div class="toolbar">
+      <div class="toolbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="lab-search" type="search" placeholder="Filter by name, topic or number…" aria-label="Filter labs" autocomplete="off">
+      </div>
+      <label class="sort">Sort
+        <select id="lab-sort">
+          <option value="n">Lab order</option>
+          <option value="mins">Longest first</option>
+          <option value="diff">Difficulty</option>
+        </select>
+      </label>
+    </div>
+    <div class="lib-count" id="lib-count"></div>
+    <div class="lab-grid" id="lab-grid"><article class="lab-card reveal" data-slug="00-provisioning" data-diff="EASY" data-mins="40" data-n="0" data-title="Provisioning (Trials &amp; Production)">
+      <a class="card-link" href="labs/00-provisioning.html" aria-label="Open Lab 0: Provisioning (Trials &amp; Production)"></a>
+      <div class="card-top">
+        <span class="lab-no">00</span>
+        <span class="chip diff-easy">EASY</span>
+      </div>
+      <h3>Provisioning (Trials &amp; Production)</h3>
+      <p>Stand up a Webex Contact Center trial tenant, assign the licences and pick up the admin credentials you need for every later lab.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>40 min</span>
+        <span>6 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="01-admin-experience" data-diff="EASY" data-mins="30" data-n="1" data-title="Admin Experience">
+      <a class="card-link" href="labs/01-admin-experience.html" aria-label="Open Lab 1: Admin Experience"></a>
+      <div class="card-top">
+        <span class="lab-no">01</span>
+        <span class="chip diff-easy">EASY</span>
+      </div>
+      <h3>Admin Experience</h3>
+      <p>A guided tour of Control Hub and the Contact Center admin surfaces: users, licences, settings and where each later lab starts.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>30 min</span>
+        <span>10 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="02-ivr-contact-routing" data-diff="MID" data-mins="60" data-n="2" data-title="IVR Contact Routing">
+      <a class="card-link" href="labs/02-ivr-contact-routing.html" aria-label="Open Lab 2: IVR Contact Routing"></a>
+      <div class="card-top">
+        <span class="lab-no">02</span>
+        <span class="chip diff-mid">MID</span>
+      </div>
+      <h3>IVR Contact Routing</h3>
+      <p>Build a Flow Designer flow end to end: queues, teams, routing strategy, schedules and a working inbound number.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>1 h</span>
+        <span>12 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="03-agent-desktop" data-diff="MID" data-mins="55" data-n="3" data-title="Agent Desktop">
+      <a class="card-link" href="labs/03-agent-desktop.html" aria-label="Open Lab 3: Agent Desktop"></a>
+      <div class="card-top">
+        <span class="lab-no">03</span>
+        <span class="chip diff-mid">MID</span>
+      </div>
+      <h3>Agent Desktop</h3>
+      <p>Station login, agent states, call handling, outdial and a custom desktop layout for your own tenant.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>55 min</span>
+        <span>19 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="04-supervisor-desktop" data-diff="EASY" data-mins="40" data-n="4" data-title="Supervisor Desktop">
+      <a class="card-link" href="labs/04-supervisor-desktop.html" aria-label="Open Lab 4: Supervisor Desktop"></a>
+      <div class="card-top">
+        <span class="lab-no">04</span>
+        <span class="chip diff-easy">EASY</span>
+      </div>
+      <h3>Supervisor Desktop</h3>
+      <p>Assign the supervisor licence and work the supervisor tools: team view, real-time dashboards and call monitoring.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>40 min</span>
+        <span>5 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="05-analyzer-deep-dive" data-diff="MID" data-mins="120" data-n="5" data-title="Analyzer Deep Dive">
+      <a class="card-link" href="labs/05-analyzer-deep-dive.html" aria-label="Open Lab 5: Analyzer Deep Dive"></a>
+      <div class="card-top">
+        <span class="lab-no">05</span>
+        <span class="chip diff-mid">MID</span>
+      </div>
+      <h3>Analyzer Deep Dive</h3>
+      <p>Stock and custom reports, visualisations, enhanced fields, threshold alerts and exports in Analyzer.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>2 h</span>
+        <span>40 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="06-crm-integration" data-diff="HARD" data-mins="90" data-n="6" data-title="CRM Integration">
+      <a class="card-link" href="labs/06-crm-integration.html" aria-label="Open Lab 6: CRM Integration"></a>
+      <div class="card-top">
+        <span class="lab-no">06</span>
+        <span class="chip diff-hard">HARD</span>
+      </div>
+      <h3>CRM Integration</h3>
+      <p>Connect Salesforce to the contact center: connector setup, screen pop and activity logging on every call.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>1 h 30 m</span>
+        <span>26 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="07-google-dialogflow-tts" data-diff="MID" data-mins="90" data-n="7" data-title="Google Dialogflow &amp; TTS">
+      <a class="card-link" href="labs/07-google-dialogflow-tts.html" aria-label="Open Lab 7: Google Dialogflow &amp; TTS"></a>
+      <div class="card-top">
+        <span class="lab-no">07</span>
+        <span class="chip diff-mid">MID</span>
+      </div>
+      <h3>Google Dialogflow &amp; TTS</h3>
+      <p>Add a Google CCAI virtual agent and text-to-speech to your flow with Dialogflow ES and a service account.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>1 h 30 m</span>
+        <span>15 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="08-feedback-and-journey" data-diff="EASY" data-mins="30" data-n="8" data-title="Feedback and Journey">
+      <a class="card-link" href="labs/08-feedback-and-journey.html" aria-label="Open Lab 8: Feedback and Journey"></a>
+      <div class="card-top">
+        <span class="lab-no">08</span>
+        <span class="chip diff-easy">EASY</span>
+      </div>
+      <h3>Feedback and Journey</h3>
+      <p>Experience Management surveys and Journey Data Service widgets surfaced inside the agent desktop.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>30 min</span>
+        <span>13 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="09-outbound-campaign" data-diff="MID" data-mins="30" data-n="9" data-title="Outbound Campaign (Preview &amp; Progressive)">
+      <a class="card-link" href="labs/09-outbound-campaign.html" aria-label="Open Lab 9: Outbound Campaign (Preview &amp; Progressive)"></a>
+      <div class="card-top">
+        <span class="lab-no">09</span>
+        <span class="chip diff-mid">MID</span>
+      </div>
+      <h3>Outbound Campaign (Preview &amp; Progressive)</h3>
+      <p>Verify tenant provisioning and run preview and progressive outbound campaigns with Acqueon.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>30 min</span>
+        <span>10 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="10-qm-wfo-calabrio" data-diff="TBD" data-mins="0" data-n="10" data-title="QM/WFO - Calabrio">
+      <a class="card-link" href="labs/10-qm-wfo-calabrio.html" aria-label="Open Lab 10: QM/WFO - Calabrio"></a>
+      <div class="card-top">
+        <span class="lab-no">10</span>
+        <span class="chip diff-tbd">TBD</span>
+      </div>
+      <h3>QM/WFO - Calabrio</h3>
+      <p>Quality management and workforce optimisation with Calabrio. This guide is still being written.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>TBD</span>
+        <span>0 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="11-webex-cc-apis" data-diff="HARD" data-mins="90" data-n="11" data-title="Webex CC APIs">
+      <a class="card-link" href="labs/11-webex-cc-apis.html" aria-label="Open Lab 11: Webex CC APIs"></a>
+      <div class="card-top">
+        <span class="lab-no">11</span>
+        <span class="chip diff-hard">HARD</span>
+      </div>
+      <h3>Webex CC APIs</h3>
+      <p>Authenticate against the Webex Contact Center APIs and drive configuration and reporting programmatically.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>1 h 30 m</span>
+        <span>9 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article>
+<article class="lab-card reveal" data-slug="12-digital-channels" data-diff="MID" data-mins="560" data-n="12" data-title="Digital Channels">
+      <a class="card-link" href="labs/12-digital-channels.html" aria-label="Open Lab 12: Digital Channels"></a>
+      <div class="card-top">
+        <span class="lab-no">12</span>
+        <span class="chip diff-mid">MID</span>
+      </div>
+      <h3>Digital Channels</h3>
+      <p>Email, live chat, WhatsApp and Facebook Messenger: asset creation, routing and the full digital configuration.</p>
+      <div class="card-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>9 h 20 m</span>
+        <span>148 sections</span>
+        <span class="card-state" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span>
+        <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+      </div>
+    </article></div>
+    <p class="lib-empty" id="lib-empty" hidden>No lab matches that. Try a different word, or <button type="button" class="link-btn" data-reset>clear the filter</button>.</p>
+  </div>
+</section>
+
+
+</main>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="assets/js/labs-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/assistant-config.js"></script>
+<script src="assets/js/assistant-index.js"></script>
+<script src="assets/js/assistant.js"></script>
+</body>
+</html>

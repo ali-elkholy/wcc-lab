@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 · Admin Experience | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="A guided tour of Control Hub and the Contact Center admin surfaces: users, licences, settings and where each later lab starts.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 1 · Admin Experience | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="01-admin-experience">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#overview-of-the-lab" data-toc="overview-of-the-lab">Overview of the lab:</a></li><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#lab-section" data-toc="lab-section">Lab Section</a></li><li><a href="#introduction-to-the-new-admin-experience" data-toc="introduction-to-the-new-admin-experience">Introduction to the new Admin Experience</a></li><li><a href="#control-hub-user-management-tasks" data-toc="control-hub-user-management-tasks">Control Hub User Management Tasks</a></li><li><a href="#contact-center-user-configuration" data-toc="contact-center-user-configuration">Contact Center User Configuration</a></li><li><a href="#bulk-operations" data-toc="bulk-operations">Bulk Operations</a></li><li><a href="#access-to-the-agent-desktop" data-toc="access-to-the-agent-desktop">Access to the Agent Desktop</a></li><li><a href="#bonus-single-sign-on-with-okta-idp" data-toc="bonus-single-sign-on-with-okta-idp">Bonus: Single Sign-on with OKTA IdP</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 1</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 01</span>
+        <span class="chip diff-easy">EASY</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">30 min · 10 sections · 15 screenshots · 4 recordings</span>
+      </div>
+      <h1>Admin Experience</h1>
+      <p class="lab-lede">A guided tour of Control Hub and the Contact Center admin surfaces: users, licences, settings and where each later lab starts.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="01-admin-experience">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Wed, 20 Sep 2023</span>
+      </div>
+    </header>
+    <section class="vars" aria-label="Your lab details">
+    <div class="vars-head">
+      <div>
+        <p class="vars-title">Your lab details</p>
+        <p class="vars-note">Fill these in and every name, queue and extension below updates to match your tenant. Kept in this browser only.</p>
+      </div>
+      <button class="vars-clear" type="button" data-vars-clear>Clear</button>
+    </div>
+    <div class="vars-grid"><label class="vfield"><span>Attendee ID</span><input type="text" data-var-input="attendee" placeholder="ATT042" autocomplete="off" spellcheck="false"></label></div>
+  </section>
+    
+    <div class="prose" id="prose"><html><body>
+
+
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#introduction-to-the-new-admin-experience">Introduction to the new Admin Experience</a></td>
+<td>Watch &amp; Understand</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#control-hub-user-management-tasks">Control Hub User Management Tasks</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#contact-center-user-configuration">Contact Center User Configuration</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#bulk-operations">Bulk Operations</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#access-to-the-agent-desktop">Access to the Agent Desktop</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#bonus-single-sign-on-with-okta-idp">Bonus: Single Sign-on with OKTA IdP</a></td>
+<td>Practical Lab (optional)</td>
+<td>MID</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="overview-of-the-lab">Overview of the lab:</h2>
+<p>In this Lab, we will go through Admin UI by completing the tasks that are required for the general pre-configuration of a tenant. These tasks are to be undertaken by a customer administrator. By following each of the steps, you would have prepared your tenant to begin configuring different services offered by the platform. At the end of the lab, you should be able to log in to an agent interface with the configured user extension.
+You can do the tasks from the lab guide either on the <strong>Lab Tenant</strong> (you need to request access from the lab support team) or you can do it directly on your <strong>Gold Tenant</strong> / personal tenant.</p>
+<h2 id="introduction">Introduction</h2>
+<h3 id="lab-objective">Lab Objective</h3>
+<ul>
+<li>This lab is designed to help you do the initial setup and configuration of the tenant.</li>
+<li>The lab contains multiple exercises on Control Hub (Admin Portal) to make you comfortable with the Webex Contact Center application.</li>
+</ul>
+<h3 id="pre-requisites">Pre-requisites</h3>
+<ul>
+<li>You have Admin access to Control Hub</li>
+<li>You have the PSTN number (dialed number) registered on the Control Hub</li>
+</ul>
+<h3 id="quick-links">Quick Links</h3>
+<blockquote class="callout">
+<p>Control Hub: <strong><a href="https://admin.webex.com" rel="noopener" target="_blank">https://admin.webex.com</a></strong><br/>
+Agent Desktop: <strong><a href="https://desktop.wxcc-us1.cisco.com" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com</a></strong>\</p>
+</blockquote>
+<h2 id="lab-section">Lab Section</h2>
+<h2 id="introduction-to-the-new-admin-experience">Introduction to the new Admin Experience</h2>
+<blockquote class="callout">
+<p>The overall aim of admin consolidation is to provide a single pane of glass (SPOG) experience for administrators so that admins need not have frequent context switch by having to traverse different applications. The following video outlines the new features of a new admin experience. This introduces, the new left navigation panel for Webex Contact Center in Control Hub as well as other configuration settings which were migrated from the Management Portal.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/8c40da99-5967-465a-8efb-092949d76c73"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Introduction to the new Admin Experience</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h2 id="control-hub-user-management-tasks">Control Hub User Management Tasks</h2>
+<blockquote class="callout">
+<p>The following video outlines the process to manage different types of users to the Customer tenant. Following the steps, you will add new users and set the Calling extension. While adding the user, we will see how to select user roles.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/715d21da-91cf-4890-82c9-c60da5c5e883"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Control Hub User Management Tasks</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="1-define-your-attendee-id-and-other-parameters">1. Define your Attendee ID and Other parameters</h3>
+<blockquote class="callout">
+<p>Please <strong>SKIP task #1</strong> if you are doing the labs on the <strong>Gold Tenant</strong>. The task below is only for the <strong>Lab Tenant</strong> option where you have received an email with the Lab tenant credentials. In a such case, please copy and paste the Attendee ID number from the email into the corresponding field (Example: IDXXX).</p>
+</blockquote>
+
+
+<h3 id="2-add-agent-and-supervisor-users-and-set-the-calling-extensions">2. Add agent and supervisor users and set the calling extensions</h3>
+<blockquote class="callout">
+<p>We don’t recommend using the @maildrop.cc or @mailinator.com accounts on your <strong>Gold Tenant</strong> due to security reasons. An attacker can easily gain access to your tenant and execute the outbound calls.</p>
+</blockquote>
+<blockquote class="callout">
+<ul>
+<li>As a result of the task below you should add two new users (agent and supervisor) to the Control Hub and assign Webex CC Agent and Supervisor licenses.</li>
+<li>Please <strong>SKIP task #2</strong> if you are working with the <strong>Lab Tenant</strong>. This tenant is integrated with SSO where the agents and supervisors have been pre-created according to the table below.</li>
+</ul>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>User Role</strong></th>
+<th><strong>User email</strong></th>
+<th><strong>Endpoint</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>wxcclabs+agent_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>@gmail.com</td>
+<td>WebRTC</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>wxcclabs+supvr_<span class="var" data-default="AttendeeID" data-var="attendee">AttendeeID</span>@gmail.com</td>
+<td>Webex App</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p>Login to the <a href="https://admin.webex.com" rel="noopener" target="_blank">Control Hub</a> with the admin account.</p>
+</li>
+<li>
+<p>In the left navigation pane go to <strong><em>Users</em></strong> under <strong>Management</strong>.</p>
+</li>
+<li>
+<p>Click on <strong><em>Manage Users</em></strong> button.</p>
+</li>
+<li>
+<p>Select <strong><em>Manually add users</em></strong>.</p>
+</li>
+<li>
+<p>Set the agent’s <strong>First name</strong>, <strong>Last name</strong> and input the <strong>Email addresses</strong> of the agent.</p>
+</li>
+<li>
+<p>Click on <code>+</code> sign and add the supervisor in the same way.</p>
+</li>
+<li>
+<p>For consistency, verify that the <strong>Email addresses</strong> are same as in the table above and click <strong><em>Next</em></strong>.</p>
+</li>
+<li>
+<p>In <strong>Step 2: Assign license for users</strong> select <strong><em>Webex Calling (Professional)</em></strong> &amp; <strong><em>Contact Center (Premium Agent)</em></strong>.</p>
+</li>
+<li>
+<p>On the next page, make sure that the <strong><em>Location</em></strong> is selected under <strong><em>Assign Numbers</em></strong>. The correct value should be already selected by default.</p>
+</li>
+<li>
+<p>The <strong><em>Phone Number</em></strong> left as <strong>None</strong>.</p>
+</li>
+<li>
+<p>On the same page, Enter the correct <code>Extension</code> under <strong><em>Assign Numbers</em></strong>. The correct Extensions should be provided to you with the admin credentials.</p>
+</li>
+<li>
+<p>In step <strong>Step 4: Review</strong> verify the data and Click <strong><em>Add users</em></strong>.</p>
+</li>
+<li>
+<p>On the next page, you should get confirmation <strong>“2 users added”</strong>. Confirm the same by pressing <strong><em>Close</em></strong>.</p>
+</li>
+<li>
+<p>Now select the supervisor user and modify his role to <strong><em>Premium Agent - Supervisor Role</em></strong> by clicking the <strong><em>Edit Licenses</em></strong> button in the <strong><em>Licenses</em></strong> section.</p>
+</li>
+<li>
+<p>Click <strong><em>Save</em></strong> and <strong><em>Close</em></strong> to confirm the changes.</p>
+</li>
+<li>
+<p>Validate the users by going to the email account. Open the Control Hub validation email and follow the <strong>Cisco Webex</strong> instructions to activate the both accounts.</p>
+</li>
+<li>
+<p>Refresh the <strong><em>Users</em></strong> page in the Control Hub, make sure that both users are in <strong>Active</strong> status.</p>
+</li>
+</ul>
+<h2 id="contact-center-user-configuration">Contact Center User Configuration</h2>
+<blockquote class="callout">
+<p>The following video outlines how to create a Site, Team, and Multimedia Profile that will be assigned to the Contact Center users. We will also learn how to navigate to the Webex Contact Center admin section and how to associate customer-created Site, Team, and Multi-Media Profile with new users.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/84f8c6ad-5812-4e8b-85e6-935c49f1fcc3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>February 07, 2023 at 10:22 AM</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Entity</strong></th>
+<th><strong>Name</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multimedia Profiles</td>
+<td><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_MMP</td>
+</tr>
+<tr>
+<td>Site</td>
+<td><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Site</td>
+</tr>
+<tr>
+<td>Team1</td>
+<td><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout callout-tip">
+<p class="block-tip"><strong>NOTE:</strong> If you are using the <strong>Lab Tenant</strong> the <strong>Attendee ID</strong> should be used as a name prefix for all your configurations.</p>
+</blockquote>
+<h3 id="1-create-new-multimedia-profile">1. Create new Multimedia Profile</h3>
+<ul>
+<li>
+<p>Login with admin credentials to Control Hub by accessing <a href="https://admin.webex.com" rel="noopener" target="_blank">https://admin.webex.com</a>.</p>
+</li>
+<li>
+<p>In the left pane navigate to <strong><em>Contact Center</em></strong> card.</p>
+</li>
+<li>
+<p>Click <strong><em>Settings</em></strong> in the upper menu.</p>
+</li>
+<li>
+<p>Scroll down in the left navigation panel to the <strong><em>DESKTOP EXPERIENCE</em></strong> section and click on <strong><em>Multimedia Profiles</em></strong>.</p>
+</li>
+<li>
+<p>Click on <code>Create Multimedia Profile</code> button.</p>
+</li>
+<li>
+<p>Input Name as <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_MMP</strong>.</p>
+</li>
+<li>
+<p>In the Media Details section, leave the <strong>Blended</strong> mode and input <code>1</code> for <strong><em>Voice</em></strong>, <code>3</code> for <strong><em>Chat</em></strong>, <code>3</code> for <strong><em>Email</em></strong>, <code>3</code> for <strong><em>Social</em></strong>, and click <strong><em>Create</em></strong> button in the lower right corner.</p>
+</li>
+</ul>
+<h3 id="2-create-new-site">2. Create new Site</h3>
+<ul>
+<li>
+<p>Navigate to <strong><em>USER MANAGEMENT</em></strong> in the left navigation panel and select <strong><em>Sites</em></strong>.</p>
+</li>
+<li>
+<p>Click on <code>Create Site</code> button and provide the Name as <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Site</strong>.</p>
+</li>
+<li>
+<p>Select your MMP in the <strong><em>Multimedia profile</em></strong> drop down list and hit <strong><em>Create</em></strong>.</p>
+</li>
+</ul>
+<h3 id="3-create-new-team">3. Create new Team</h3>
+<ul>
+<li>
+<p>Navigate to <strong><em>Teams</em></strong> under the <strong><em>USER MANAGEMENT</em></strong>.</p>
+</li>
+<li>
+<p>Click on <code>Create Team</code>.</p>
+</li>
+<li>
+<p>Input <em>Name</em> as <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team1</strong>.</p>
+</li>
+<li>
+<p>Select your site from the <strong><em>Parent Site</em></strong> drop-down.</p>
+</li>
+<li>
+<p>Select the <strong><em>team type</em></strong> <code>Agent Based</code>.</p>
+</li>
+<li>
+<p>Select your <strong><em>Multimedia profile</em></strong>.</p>
+</li>
+<li>
+<p>Left as a default value <strong><em>Global Layout</em></strong> in the <strong><em>Desktop layout</em></strong> drop-down and click on <strong><em>Create</em></strong> button.</p>
+</li>
+</ul>
+<h3 id="4-activate-the-contact-center-settings-for-the-users">4. Activate the Contact Center Settings for the users</h3>
+<ul>
+<li>
+<p>Navigate to <strong><em>Contact Center Users</em></strong> under the <strong><em>USER MANAGEMENT</em></strong>.</p>
+</li>
+<li>
+<p>Using Search, find your attendee ID and select the agent, to launch the <strong><em>Edit</em></strong> view for a particular User configuration.</p>
+</li>
+<li>
+<p>Click on <strong><em>Contact Center Enabled</em></strong> toggle to move it to <strong><em>On</em></strong>.</p>
+</li>
+<li>
+<p>In the <strong><em>Agent Settings</em></strong> section, select your site in the <strong><em>Site</em></strong> drop-down.</p>
+</li>
+<li>
+<p>Click the <strong><em>Teams</em></strong> area and select your team</p>
+</li>
+<li>
+<p>Select the default <strong><em>Agent-Profile</em></strong> in the <strong><em>Desktop Profile</em></strong> drop-down list.</p>
+</li>
+<li>
+<p>Choose the <strong><em>Multimedia Profile</em></strong> and hit <strong><em>Save</em></strong>.</p>
+</li>
+<li>
+<p>In the User’s table make sure that the agent is now shown with the <strong><em>Contact Center Enabled</em></strong> flag as <code>Yes</code> and <strong><em>Status</em></strong> as <code>Active</code>.</p>
+</li>
+<li>
+<p>Repeat the steps above for the supervisor.</p>
+</li>
+</ul>
+<h3 id="5-use-that-form-for-providing-the-admin-ui-feedback">5. Use that form for providing the Admin UI feedback.</h3>
+<div class="video" data-src="https://ciscocx.qualtrics.com/jfe/form/SV_24dB79hF0fqG2KW"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Admin UI Feedback</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+<h2 id="bulk-operations">Bulk Operations</h2>
+<blockquote class="callout">
+<p>In this section you will learn how to use the Bulk Configuration in Control Hub by creating a second team. As an administrator, you can use Bulk Operations to create, modify, import, or export configuration objects in Webex Contact Center. This feature provides greater speed and efficiency to deploy and configure Webex Contact Center systems.</p>
+</blockquote>
+<p>Bulk Operations are available for the following configuration object types:</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td>Entry Point</td>
+<td>Auxiliary Code</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>Agent Profile</td>
+</tr>
+<tr>
+<td>Outdial Entry Point</td>
+<td>Address Book</td>
+</tr>
+<tr>
+<td>Outdial Queue</td>
+<td>Outdial ANI</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Skill Definition</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>Skill Profile</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>Entry Point Mappings</td>
+</tr>
+<tr>
+<td>User Profiles</td>
+<td>Audio Files</td>
+</tr>
+<tr>
+<td>Work Types</td>
+<td>Global Variable</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="create-the-second-team">Create the second Team</h3>
+<ul>
+<li>
+<p>Go to the Control Hub by accessing <a href="https://admin.webex.com" rel="noopener" target="_blank">https://admin.webex.com</a>.</p>
+</li>
+<li>
+<p>In the left pane navigate to <strong><em>Contact Center</em></strong> card.</p>
+</li>
+<li>
+<p>Select <strong><em>Bulk Operations</em></strong> in the Webex CC navigation pane from the left.</p>
+</li>
+<li>
+<p>Click <strong><em>Create Bulk Operations</em></strong> button in the right upper corner.</p>
+</li>
+</ul>
+<p><img alt="Bulk Menue" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Bulk-1.webp"/></p>
+<ul>
+<li>
+<p>In Step 1 select the configuration object <strong><em>Team</em></strong> in the drop-down list.</p>
+</li>
+<li>
+<p>In the Export section enter the <strong>MyTeam</strong> as the file name and click <strong>Next</strong> button.</p>
+</li>
+<li>
+<p>Once the task is <strong>Completed</strong> click on <strong><em>Download export file</em></strong> button under the <strong>Action</strong> and open the csv file in the notepad.</p>
+</li>
+<li>
+<p>The first line is the headers, it is mandatory to have it during the import process. Remove all lines from the CSV file except the first line with headers and the line with <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team1</strong>.</p>
+</li>
+</ul>
+<pre><code class="language-csv">NAME,SITE,TYPE,MULTIMEDIA PROFILE,SKILL PROFILE,DN,CAPACITY,DESKTOP LAYOUT
+xxxx_team1,pod110_Site,AGENT,pod110_MMP,,,,Global Layout
+</code></pre>
+<ul>
+<li>Rename the Team1 to <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team2</strong> and save the file. You should have only 2 rows in the file.
+Example:</li>
+</ul>
+<pre><code class="language-csv">NAME,SITE,TYPE,MULTIMEDIA PROFILE,SKILL PROFILE,DN,CAPACITY,DESKTOP LAYOUT
+xxxx_team2,pod110_Site,AGENT,pod110_MMP,,,,Global Layout
+</code></pre>
+<ul>
+<li>
+<p>Go back to the <strong>Bulk Operations</strong> menu and click <strong><em>Create Bulk Operations</em></strong> button again.</p>
+</li>
+<li>
+<p>In step 1, select the <strong><em>Team</em></strong> configuration object from the drop-down list and <strong>import</strong> the CSV file by dragging it into the Import section.</p>
+</li>
+<li>
+<p>Click <strong>Next</strong> button and wait the results. The status should be shown as <strong>Completed</strong>.</p>
+</li>
+<li>
+<p>Go to the Management Portal, click on <strong><em>Provisioning</em></strong> -&gt; <strong><em>Team</em></strong> and verify that the <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team2</strong> is created.</p>
+</li>
+<li>
+<p>In the Management Portal directly associate the <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team2</strong> with your agent and supervisor by adding your users to that team (<strong>Advanced Settings -&gt; Agents</strong>).</p>
+</li>
+</ul>
+<h2 id="access-to-the-agent-desktop">Access to the Agent Desktop</h2>
+<blockquote class="callout">
+<p>By following the steps below, you will log in to the Agent Desktop with your credentials and indicate the number (DN) where you want to receive the calls.</p>
+</blockquote>
+<blockquote class="callout">
+<p>The Lab Tenant is located in the US datacenter. It does not allow outbound international calls. If you have the U.S. numbers you can use that for sign in as an agent or supervisor. Otherwise, please WebRTC for agent and download the Webex App for supervisor according to the steps below.</p>
+</blockquote>
+<h3 id="1-download-and-login-in-the-webex-app-for-pc-or-mac">1. Download and Login in the Webex app for PC or Mac</h3>
+<blockquote class="callout">
+<p>Please <strong>SKIP task #1</strong> if you are doing the labs on the <strong>Gold Tenant</strong>.</p>
+</blockquote>
+<blockquote class="callout">
+<p>For the <strong>Lab Tenant</strong> you would need Webex app for placing calls to Entry Point and sign in as supervisor. Alternatively, if you have the US number, you can use it as an supervisor’s extension. This tenant does not allow numbers outside of the United States. In this lab, we will use the Webex app for your PC or Mac for the <strong>supervisor</strong> account.</p>
+</blockquote>
+<ul>
+<li>Download the Webex app from <strong><a href="https://www.webex.com/downloads.html" rel="noopener" target="_blank">https://www.webex.com/downloads.html</a></strong>.</li>
+</ul>
+<p><img alt="Webex App" class="shot" decoding="async" loading="lazy" src="../assets/img/images/Lab1-AD-1.webp"/></p>
+<ul>
+<li>
+<p>Install the application on your PC/Mac.</p>
+</li>
+<li>
+<p>Open Webex app and сlick <strong>Sign In</strong>. Specify the supervisor credentials.</p>
+</li>
+</ul>
+<h3 id="2-agent-desktop-login">2. Agent Desktop Login</h3>
+<blockquote class="callout callout-tip">
+<p><strong>Note</strong>: To log in to the agent desktop, use either a different web browser or a new incognito web page. This will prevent the browser caching issues with admin and agent credentials.
+Depending on your tenant’s location the agent ULR link can be different. The example below is for the tenant in the US datacenter.</p>
+</blockquote>
+<ul>
+<li>
+<p>Navigate to <strong><a href="https://desktop.wxcc-us1.cisco.com/" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com/</a></strong> in the chrome browser with the incognito mode.</p>
+</li>
+<li>
+<p>Enter the agent’s <strong>email ID</strong> which you created in the previous task.</p>
+</li>
+<li>
+<p>Enter the <strong>Password</strong> for the appropriate username.</p>
+</li>
+<li>
+<p>In the <strong><em>Station Credentials</em></strong> pane, select <strong>“Desktop”</strong>.</p>
+</li>
+<li>
+<p>Select the team <strong><span class="var" data-default="Your_Attendee_ID" data-var="attendee">Your_Attendee_ID</span>_Team1</strong>.</p>
+</li>
+<li>
+<p>Click <strong><em>Submit</em></strong> button. The browser may ask you to confirm use the microphone from the browser.</p>
+</li>
+<li>
+<p>Make sure that you are successfully logged in to the Agent Desktop.</p>
+</li>
+</ul>
+<p><img alt="Agent Sign In" class="shot" decoding="async" loading="lazy" src="../assets/img/images/AG-2.webp"/></p>
+<p>Now you can continue with Lab 2 or try the bonus SSO task below.</p>
+<h2 id="bonus-single-sign-on-with-okta-idp">Bonus: Single Sign-on with OKTA IdP</h2>
+<blockquote class="callout callout-tip">
+<p><strong>NOTE:</strong> Please skip this task If you are using the <strong>Lab Tenant</strong>, this task can be configured only on your Gold Tenant. Inform other users on your tenant since the non SSO accounts will be deactivated.</p>
+</blockquote>
+<blockquote class="callout">
+<p>In this section you will learn how to enable Single sign-on (SSO) in Control Hub. It enables users to sign in to Webex securely by authenticating to your organizations common identity provider (IdP). The Webex App uses the Webex service to communicate with the Webex Platform Identity Service. The identity service authenticates with your identity provider (IdP)</p>
+</blockquote>
+<ul>
+<li>
+<p>From the customer view in <a href="https://admin.webex.com/" rel="noopener" target="_blank">https://admin.webex.com</a>, go to Management &gt; Security , and under the Authentication tab click Activate SSO option to start the setup wizard.</p>
+</li>
+<li>
+<p>Select SAML as the identity provider and click Next.</p>
+</li>
+</ul>
+<p><img alt="SSO1" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/1.webp"/></p>
+<ul>
+<li>Choose the self signed by Cisco certificate and download the metadata and click Next.</li>
+</ul>
+<p><img alt="SSO2" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/2.webp"/></p>
+<ul>
+<li>Sign in to the Okta Tenant (example.okta.com, where example is your company or organization name) as an administrator, go to Applications, and then click Browse App Catalog. Search for “Cisco Webex” and add the application to your tenant.</li>
+</ul>
+<p><img alt="SSO4" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/4.webp"/></p>
+<ul>
+<li>
+<p>Click Next and then click SAML 2.0.</p>
+</li>
+<li>
+<p>In your browser, open the metadata file that you downloaded from Control Hub. Copy the URLs for the <strong>entityID</strong> (at the top of the file) and the <strong>assertionConsumerService location</strong> (at the bottom of the file)</p>
+</li>
+</ul>
+<p><img alt="SSO5" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/5.webp"/>
+<img alt="SSO6" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/6.webp"/></p>
+<p>-On the <strong>Cisco Webex</strong> tab in Okta, click on <strong>Sign On</strong> and then click on edit.Scroll to <strong>Advanced Sign-on Settings</strong>, and then paste the Entity ID and Assertion Consumer Service values that you copied from the Control Hub metadata file and then save changes.</p>
+<p><img alt="SSO7" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/7.webp"/></p>
+<ul>
+<li>Click <strong>Sign On</strong> and then download the Okta metadata file. You’ll import this file back into your Control Hub instance</li>
+</ul>
+<p><img alt="SSO8" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/8.webp"/></p>
+<ul>
+<li>Click <strong>Assignments</strong>, choose all the users and any relevant groups that you want to associate with apps and services managed in Control Hub, click <strong>Assign</strong> and then click <strong>Done</strong>.</li>
+</ul>
+<p><img alt="SSO9" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/9.webp"/></p>
+<ul>
+<li>
+<p>Return back to Contro Hub.If Control Hub is no longer open in the browser tab, from the customer view in <a href="https://admin.webex.com/" rel="noopener" target="_blank">https://admin.webex.com</a>, go to Management &gt; Organization Settings, scroll to Authentication, and then choose Actions &gt; Import Metadata</p>
+</li>
+<li>
+<p>On the Import IdP Metadata page, either drag and drop the IdP metadata file onto the page or use the file browser option to locate and upload the metadata file. Click Next.</p>
+</li>
+</ul>
+<p><img alt="SSO10" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/10.webp"/></p>
+<ul>
+<li>
+<p>At the next page just click Next</p>
+</li>
+<li>
+<p>Select <strong>Test SSO setup</strong>, and when a new browser tab opens, authenticate with the IdP by signing in.</p>
+</li>
+</ul>
+<p><img alt="SSO12" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/12.webp"/></p>
+<ul>
+<li>Return to the Control Hub browser tab. If the test was successful, select Successful test. Turn on SSO and click Next.</li>
+</ul>
+<p><img alt="SSO13" class="shot" decoding="async" loading="lazy" src="../assets/img/images/SSO/13.webp"/></p>
+<p><strong><em>Congratulations! You have successfully turned on SSO for your tenant</em></strong></p>
+<hr/>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="00-provisioning.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>00 · Provisioning (Trials &amp; Production)</b></a><a class="foot-card foot-next" href="02-ivr-contact-routing.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>02 · IVR Contact Routing</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>

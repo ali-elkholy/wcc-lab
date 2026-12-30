@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 8 · Feedback and Journey | QTIT Webex Contact Center Labs</title>
+<meta name="description" content="Experience Management surveys and Journey Data Service widgets surfaced inside the agent desktop.">
+<meta name="theme-color" content="#0E3959">
+<meta property="og:title" content="Lab 8 · Feedback and Journey | QTIT Webex Contact Center Labs">
+<meta property="og:site_name" content="QTIT Webex Contact Center Labs">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="../index.html" aria-label="QuadraTech — QTIT Webex Contact Center Labs">
+      <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" decoding="async"></span>
+      <span class="brand-word"><span class="brand-qtit">QTIT</span><span class="brand-labs">Labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a class="nav-link is-active" href="../index.html#labs">Labs</a></nav>
+    <div class="head-actions">
+      <button class="icon-btn search-open" type="button" aria-label="Search labs" title="Search labs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="theme-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span class="theme-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary btn-sm head-cta" href="../labs/00-provisioning.html">Start Lab 0</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" hidden>
+    <a href="../index.html#labs">Labs</a>
+    <a class="btn btn-primary" href="../labs/00-provisioning.html">Start Lab 0</a>
+  </div>
+</header>
+<main id="main" class="lab-shell wrap" data-lab="08-feedback-and-journey">
+  <div class="read-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  <aside class="rail">
+    <div class="rail-sticky">
+      <p class="rail-label">Lab index</p>
+      <ol class="rail-labs"><li class="rail-item"><a href="00-provisioning.html"><span class="rail-n">00</span><span class="rail-t">Provisioning (Trials &amp; Production)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="01-admin-experience.html"><span class="rail-n">01</span><span class="rail-t">Admin Experience</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="02-ivr-contact-routing.html"><span class="rail-n">02</span><span class="rail-t">IVR Contact Routing</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="03-agent-desktop.html"><span class="rail-n">03</span><span class="rail-t">Agent Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="04-supervisor-desktop.html"><span class="rail-n">04</span><span class="rail-t">Supervisor Desktop</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="05-analyzer-deep-dive.html"><span class="rail-n">05</span><span class="rail-t">Analyzer Deep Dive</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="06-crm-integration.html"><span class="rail-n">06</span><span class="rail-t">CRM Integration</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="07-google-dialogflow-tts.html"><span class="rail-n">07</span><span class="rail-t">Google Dialogflow &amp; TTS</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item is-current"><a href="08-feedback-and-journey.html"><span class="rail-n">08</span><span class="rail-t">Feedback and Journey</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="09-outbound-campaign.html"><span class="rail-n">09</span><span class="rail-t">Outbound Campaign (Preview &amp; Progressive)</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="10-qm-wfo-calabrio.html"><span class="rail-n">10</span><span class="rail-t">QM/WFO - Calabrio</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="11-webex-cc-apis.html"><span class="rail-n">11</span><span class="rail-t">Webex CC APIs</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li><li class="rail-item"><a href="12-digital-channels.html"><span class="rail-n">12</span><span class="rail-t">Digital Channels</span><span class="rail-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span></a></li></ol>
+      <p class="rail-label">On this page</p><ul class="rail-toc" id="rail-toc"><li><a href="#overview-of-the-lab" data-toc="overview-of-the-lab">Overview of the lab:</a></li><li><a href="#introduction" data-toc="introduction">Introduction</a></li><li><a href="#introduction-to-experience-management-post-interaction-and-post-call-surveys" data-toc="introduction-to-experience-management-post-interaction-and-post-call-surveys">Introduction to Experience Management Post Interaction and Post Call Surveys</a></li><li><a href="#lab-section" data-toc="lab-section">Lab Section</a></li><li><a href="#configure-post-call-ivr-survey" data-toc="configure-post-call-ivr-survey">Configure Post Call IVR Survey</a></li><li><a href="#configure-post-interaction-digital-survey" data-toc="configure-post-interaction-digital-survey">Configure Post Interaction Digital Survey</a></li><li><a href="#customer-journey-data-services-cjds" data-toc="customer-journey-data-services-cjds">Customer Journey Data Services (CJDS)</a></li><li><a href="#jds-feature-overview" data-toc="jds-feature-overview">JDS Feature Overview</a></li><li><a href="#provision-jds" data-toc="provision-jds">Provision JDS</a></li><li><a href="#setup-desktop-customer-journey-widget" data-toc="setup-desktop-customer-journey-widget">Setup Desktop Customer Journey Widget</a></li><li><a href="#jds-apis" data-toc="jds-apis">JDS APIs</a></li><li><a href="#jds-use-case-samples" data-toc="jds-use-case-samples">JDS Use Case Samples</a></li></ul>
+    </div>
+  </aside>
+  <article class="lab-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#labs">Labs</a><span>/</span><span>Lab 8</span></nav>
+    <header class="lab-head">
+      <div class="lab-tags">
+        <span class="lab-no">Lab 08</span>
+        <span class="chip diff-easy">EASY</span>
+        <span class="dotsep"></span>
+        <span class="lab-meta">30 min · 13 sections · 39 screenshots · 2 recordings</span>
+      </div>
+      <h1>Feedback and Journey</h1>
+      <p class="lab-lede">Experience Management surveys and Journey Data Service widgets surfaced inside the agent desktop.</p>
+      <div class="lab-actions">
+        <button class="btn btn-soft complete-btn" type="button" data-complete="08-feedback-and-journey">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.2"/></svg></span><span data-complete-label>Mark as complete</span>
+        </button>
+        <span class="lab-updated">Updated Tue, 6 Aug 2024</span>
+      </div>
+    </header>
+    
+    
+    <div class="prose" id="prose"><html><body>
+
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Lab Type</th>
+<th>Difficulty Level</th>
+<th>Estimated length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#introduction-to-experience-management-post-interaction-and-post-call-surveys">Introduction to Experience Management</a></td>
+<td>Watch &amp; Understand</td>
+<td>EASY</td>
+<td>7 min</td>
+</tr>
+<tr>
+<td><a href="#configure-post-call-ivr-survey">Configure Post Call IVR Survey</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#configure-post-interaction-digital-survey">Configure Post Interaction Digital Survey</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#customer-journey-data-services-cjds">Customer Journey Data Services (JDS) Introduction</a></td>
+<td>Watch &amp; Understand</td>
+<td>EASY</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><a href="#jds-feature-overview">JDS Feature Overview</a></td>
+<td>Watch &amp; Understand</td>
+<td>EASY</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#provision-jds">Provision JDS</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><a href="#setup-desktop-customer-journey-widget">Setup Desktop Customer Journey Widget</a></td>
+<td>Practical Lab</td>
+<td>EASY</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td><a href="#jds-apis">JDS APIs</a></td>
+<td>Practical Lab</td>
+<td>MEDIUM</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td><a href="#jds-use-case-samples">JDS Use Case Samples</a></td>
+<td>Practical Lab</td>
+<td>MEDIUM</td>
+<td>60 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="overview-of-the-lab">Overview of the lab:</h2>
+<p>In this lab, we will configure all the required elements to collect and view end-customer feedback using the new Experience Management.</p>
+<h3 id="lab-objective">Lab Objective</h3>
+<ul>
+<li>Create a basic survey</li>
+<li>Upload audio files to the survey</li>
+<li>Configure the survey in flow designer</li>
+<li>Simulate a customer interaction with survey feedback</li>
+<li>Download and verify survey feedback</li>
+</ul>
+<hr/>
+<h3 id="pre-requisites">Pre-requisites</h3>
+<ol>
+<li>You have <strong>completed Lab 1 - Admin Experience:</strong>
+<ul>
+<li>You are familiar with Control Hub and navigation within Control Hub</li>
+</ul>
+</li>
+<li>You have <strong>completed Lab 2 - IVR Contact Routing:</strong>
+<ul>
+<li>You are familiar with creating and modifying flows</li>
+</ul>
+</li>
+<li>You have <strong>completed Lab 3 - Agent Desktop:</strong>
+<ul>
+<li>You are familiar with logging in as an Agent and accepting inbound interactions</li>
+</ul>
+</li>
+<li>
+<p>You have <strong>Webex Calling installed</strong> in your mobile phone and supervisor created in Lab 1 from which you can make calls to the contact center</p>
+<hr/>
+</li>
+</ol>
+<h3 id="quick-links">Quick Links</h3>
+<blockquote class="callout">
+<p>Control Hub: <strong><a href="https://admin.webex.com" rel="noopener" target="_blank">https://admin.webex.com</a></strong><br/>
+Portal: <strong><a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">https://portal.wxcc-us1.cisco.com/</a></strong><br/>
+Agent Desktop: <strong><a href="https://desktop.wxcc-us1.cisco.com" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com</a></strong>\</p>
+</blockquote>
+<hr/>
+<h2 id="introduction">Introduction</h2>
+<h2 id="introduction-to-experience-management-post-interaction-and-post-call-surveys">Introduction to Experience Management Post Interaction and Post Call Surveys</h2>
+<blockquote class="callout">
+<p>Experience Management is a next-gen tool that facilitates post interaction surveys and outcomes. It allows you to track and measure customer satisfaction using anchor metrics like Net Promoter Score (NPS), Customer Effort Score (CES), and Customer Satisfaction (CSAT). Webex Contact Center brings in an integration of Experience Management for its post call survey interactive voice response (PCS IVR) and digital channels.</p>
+</blockquote>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/0049a028-85b6-4b56-90f7-1fc696201ea3"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>Introduction to Experience Management</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h2 id="lab-section">Lab Section</h2>
+<h2 id="configure-post-call-ivr-survey">Configure Post Call IVR Survey</h2>
+<h3 id="create-a-survey">Create a survey</h3>
+<ol>
+<li>Click on Contact Center under Services from Control Hub
+    <blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/contactCenter.webp" style="max-width:200px" width="200"/></p>
+</blockquote>
+</li>
+<li>Under Contact Center, click on Surveys
+    <blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/survey.webp" style="max-width:200px" width="200"/></p>
+</blockquote>
+</li>
+<li>Click the “Create new survey” button on the top-right corner of the Survey page
+    <blockquote class="callout">
+<p>Select Survey type as IVR</p>
+<blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/surveyType.webp"/></p>
+<p>Provide a name for your survey appended with your Attendee ID
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/surveyName.webp"/></p>
+<p>Choose the additional languages for the survey from the drop-down (optional)
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/languageSupport.webp"/></p>
+<p>Click on Next</p>
+</blockquote>
+</blockquote>
+</li>
+<li>Add audio files to the Welcome and Thank you notes (<a href="../index.html" target="\_blank">Audio Files</a>)
+    <blockquote class="callout">
+<p>Click on the pencil icon to the right</p>
+<blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/welcomeThankyou.webp"/></p>
+<p>Select Choose a file when the note expands, pick the audio file (Welcome.wav) and upload
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/uploadWelcome.webp"/></p>
+<p>Repeat steps for Thank you note (Thankyou.wav)</p>
+</blockquote>
+</blockquote>
+</li>
+<li>Add a question to your survey
+    <blockquote class="callout">
+<p>Select the NPS question from the drop-down by clicking + Add a question</p>
+<blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/addNPS.webp" style="max-width:200px" width="200"/></p>
+<p>Choose the corresponding audio file, nps.wav for the NPS question and upload (<a href="../index.html" target="\_blank">Audio Files</a>)
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/uploadNPS.webp"/></p>
+<p>Under Question to show on reporting type the column name as “NPS Score”
+<img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/NPSReporting.webp"/></p>
+</blockquote>
+</blockquote>
+</li>
+<li>Update Error handling settings (optional)
+    <blockquote class="callout">
+<p>Upload audio files for Invalid Input and Timeout by clicking on Choose a file under each section</p>
+<p>Set the maximum number of invalid inputs and timeouts allowed from the drop-down</p>
+<p>Choose an audio file for exceeding maximum tries</p>
+</blockquote>
+</li>
+<li>Save the survey from the bottom right corner</li>
+</ol>
+<hr/>
+<h3 id="add-the-feedback-activity-to-your-flow">Add the feedback activity to your flow</h3>
+<blockquote class="callout callout-tip">
+<p class="block-warning"><strong>NOTE:</strong> Refer to the Lab 2 - IVR Contact Routing if you are unfamiliar with working on flow designer</p>
+</blockquote>
+<ol>
+<li>Open your flow created from Lab 2 - IVR Contact Routing</li>
+<li>Introduce a Menu into your main flow to prompt the caller to opt-in for the survey in between the NewPhoneContact event and the Queue Contact node
+    <blockquote class="callout">
+<p>Activity Label: surveyOptin</p>
+<p>Prompt: OptinMenu.wav (<a href="../index.html" target="\_blank">Audio Files</a>)</p>
+<p>Make Prompt Interruptible: True</p>
+<p>Digit Number - 1</p>
+<blockquote class="callout">
+<p>Link Description: Opt-In</p>
+</blockquote>
+<p>Digit Number - 2</p>
+<blockquote class="callout">
+<p>Link Description: Opt-Out</p>
+</blockquote>
+</blockquote>
+</li>
+<li>Assign true and false values for the Global_FeedbackSurveyOptin variable
+    <blockquote class="callout">
+<p>Drag and drop two Set Variable nodes into your main flow after the Menu</p>
+<p>Click on the first Set Variable node</p>
+<blockquote class="callout">
+<p>Activity Label: OptIn</p>
+<p>Variable: Global_FeedbackSurveyOptin</p>
+<p>Set Value: TRUE</p>
+</blockquote>
+<p>Click on the second Set Variable node</p>
+<blockquote class="callout">
+<p>Activity Label: OptOut</p>
+<p>Variable: Global_FeedbackSurveyOptin</p>
+<p>Set Value: False</p>
+</blockquote>
+</blockquote>
+</li>
+<li>Connect the nodes together
+    <blockquote class="callout">
+<p>Connect Custom Menu Links for digit 1 to the Set Variable node with Global_FeedbackSurveyOptin set as true</p>
+<p>Connect Digit 2 and error handling links to the Set Variable node with Global_FeedbackSurveyOptin set as false</p>
+<p>Connect the Set Variable blocks back to your flow before Queue Contact</p>
+<p>Example Flow</p>
+<blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/surveyOptin.webp"/></p>
+</blockquote>
+</blockquote>
+</li>
+<li>Navigate to the Event Flows tab</li>
+<li>Add the Feedback V2 node
+    <blockquote class="callout">
+<p>Connect the Feedback V2 node to the AgentDisconnected Activity</p>
+<p>Click on the Feedback V2 node</p>
+<blockquote class="callout">
+<p>Activity Label: PCS_IVR</p>
+<p>Survey Method: Voice Based</p>
+<p>Select survey created earlier from drop-down</p>
+<p>Timeout: 10</p>
+</blockquote>
+</blockquote>
+</li>
+<li>Complete the flow by adding a Disconnect Contact node after the Feedback V2 node
+    <blockquote class="callout">
+<p>Example Flow</p>
+<blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/feedbackV2.webp"/></p>
+</blockquote>
+</blockquote>
+</li>
+<li>Validate and Publish the flow</li>
+</ol>
+<hr/>
+<h3 id="provide-a-survey-response">Provide a survey response</h3>
+<blockquote class="callout callout-tip">
+<p class="block-warning"><strong>NOTE:</strong> Refer to the section Basic Features in Lab 3 - Agent Desktop if you are unfamiliar with testing an incoming call</p>
+</blockquote>
+<ol>
+<li>Login to your Agent Desktop and make your state Available</li>
+<li>Dial your designated DN and accept the incoming voice interaction</li>
+<li>Provide the DTMF input 1 to opt-in to the survey</li>
+<li>End the interaction from the Agent Desktop</li>
+<li>Provide a rating on the scale 0-9</li>
+</ol>
+<hr/>
+<h3 id="download-and-validate-the-survey-response">Download and validate the survey response</h3>
+<ol>
+<li>Navigate to the Surveys page on Control Hub</li>
+<li>Click on the download button on the far right of your survey
+    <blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/downloadResponse.webp"/></p>
+</blockquote>
+</li>
+<li>Select the date range for the survey response period as Last 7 days and click Download
+    <blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/downloadDate.webp"/></p>
+</blockquote>
+</li>
+<li>Verify your response in the excel sheet to the one you provided on the call
+    <blockquote class="callout">
+<p><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/images/EM/surveyReport.webp"/></p>
+</blockquote>
+</li>
+</ol>
+<hr/>
+<h2 id="configure-post-interaction-digital-survey">Configure Post Interaction Digital Survey</h2>
+<blockquote class="callout">
+<p class="block-warning">Coming soon. ETA is December 2024.</p>
+</blockquote>
+<hr/>
+<h2 id="customer-journey-data-services-cjds">Customer Journey Data Services (CJDS)</h2>
+<h3 id="overview-of-the-lab-1">Overview of the Lab</h3>
+<p>In this lab, we will understand what is the <strong>Customer Journey Data Services (JDS)</strong> feature, how we can set it up and configure it in the Control Hub and how to enable the JDS Desktop widget for agents. Furthermore, we will see the Customer Journey Widget in action from an agent perspective and we will delve into all the API capabilities that the features offers.</p>
+<p>Finally, we will become familiar with the <strong>JDS Use Case library</strong> that Cisco has created to showcase how JDS can help you take your customers’ journey to the next level.</p>
+<h3 id="lab-objective-1">Lab Objective</h3>
+<p>At the end of this lab, you will be able to:</p>
+<ul>
+<li><strong>Enable JDS feature</strong> and the Customer Journey Widget in your tenant.</li>
+<li>Create and manipulate an <strong>end-user database</strong> with your customer information.</li>
+<li>Add the <strong>Customer Journey Widget</strong> to your Agent Desktop and take advantage of it during a customer interaction.</li>
+<li>Utilize the <strong>JDS APIs</strong> to enhance the customer journey experience with additional insights &amp; actions.</li>
+</ul>
+<h3 id="pre-requisites-1">Pre-requisites</h3>
+<ol>
+<li>You have <strong>completed</strong> <code>Lab 1 - Admin Experience</code>:
+    <ul>
+<li>You are familiar with Control Hub and navigation within Control Hub, logging in as an administrator.</li>
+</ul>
+</li>
+<li>You have <strong>completed</strong> <code>Lab 2 - IVR Contact Routing</code>:
+    <ul>
+<li>You are familiar with creating and modifying flows.</li>
+</ul>
+</li>
+<li>You have <strong>completed</strong> <code>Lab 3 - Agent Desktop</code>:
+    <ul>
+<li>You are familiar with logging in as an Agent and accepting inbound interactions.</li>
+<li>You are familiar with creating a custom Desktop Layout.</li>
+</ul>
+</li>
+<li>You have <strong>Webex Calling installed</strong> in your device and can make calls to the contact center.</li>
+</ol>
+<h3 id="quick-links-1">Quick Links</h3>
+<blockquote class="callout">
+<p>Control Hub: <strong><a href="https://admin.webex.com" rel="noopener" target="_blank">https://admin.webex.com</a></strong><br/>
+Portal: <strong><a href="https://portal.wxcc-us1.cisco.com/" rel="noopener" target="_blank">https://portal.wxcc-us1.cisco.com/</a></strong><br/>
+Agent Desktop: <strong><a href="https://desktop.wxcc-us1.cisco.com" rel="noopener" target="_blank">https://desktop.wxcc-us1.cisco.com</a></strong><br/>
+Developer Portal: <strong><a href="https://developer.webex-cx.com/documentation/getting-started" rel="noopener" target="_blank">https://developer.webex-cx.com/documentation/getting-started</a></strong></p>
+</blockquote>
+<h2 id="jds-feature-overview">JDS Feature Overview</h2>
+<p>CJDS is an API-first service that enables organizations to:</p>
+<ul>
+<li><code>Listen</code>: Integrate with any data source or third-party applications to listen to disparate data sources (<em>e.g. customer
+called Support</em>).</li>
+<li><code>Identify</code>: Create a dynamic customer profile capturing propensity drivers, such as a customer’s preferred mode of communication or preferred language (<em>e.g. how many times has the customer contacted us in the last week in each channel?</em>).</li>
+<li><code>Analyze</code>: Apply different aggregation techniques to all customer data collected (<em>e.g. What is the CSAT score of the customer interaction? Is he using telephony,chat or other channel to contact?</em>).</li>
+<li><code>Act</code>: Use the data and insights within CJDS to dynamically change the flow within Webex Contact Center Flow Control and personalize the customer experience at a granular level. These insights are visible to customer-facing teams in real time through Agent Desktop. (<em>e.g. bypass normal queue when customer calls for the third time in 24 hours and offer premium support</em>).</li>
+</ul>
+<p>A comprehensive summary of the feature is available in the <a href="https://developer.webex-cx.com/documentation/guides/journey---getting-started" rel="noopener" target="_blank">Developer Portal</a>, where you can find all the vital information &amp; step-by-step guide to enable JDS for the first time in your own tenant.</p>
+<h2 id="provision-jds">Provision JDS</h2>
+<ol>
+<li>
+<p><code>Fill out</code> this <a href="https://app.smartsheet.com/b/form/7776df72239e47d0bbb73a392e32927f" rel="noopener" target="_blank">form</a> to have CJDS provisioned for your tenant enabled, as it <strong>not</strong> enabled by default. If applicable, please work together with your Customer Success Manager (CSM) to ensure a smooth process and enablement. Post the initial request, the Cisco team will provision the CJDS instance within 72 hours.</p>
+</li>
+<li>
+<p>When JDS is provisioned for the tenant, <code>Customer Journey Data</code> tab appears in the Control Hub.</p>
+</li>
+<li>
+<p>You can set how long to retain data that’s captured for CJDS. We recommend that you keep a minimum of 180 days to make sure that there are sufficient end-user journey data. By default, data is retained for 365 days.</p>
+<p>a. Sign in to Control Hub and go to <code>Customer Journey Data</code> &gt; <code>Settings</code>.</p>
+<p>b. Enter the <strong>number of days</strong> that you want to retain data in CJDS.</p>
+</li>
+<li>
+<p>Click <code>Save</code>.</p>
+</li>
+</ol>
+<p><img alt="jdsprov" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/Provision_JDS.webp"/></p>
+<blockquote class="callout callout-tip">
+<p><code>Note:</code> JDS is already provisioned in the provided lab tenant, so you do not need to perform them. You may follow the above steps when provisioning for your own tenant.</p>
+</blockquote>
+<h2 id="setup-desktop-customer-journey-widget">Setup Desktop Customer Journey Widget</h2>
+<p>The customer Journey widget provides a single pane of glass view to the customer’s journey across all channels and applications, giving you the necessary contextual data for a more personalized customer experience and reducing average handling time.</p>
+<h3 id="create-a-journey-project-and-activate-webex-contact-center-connector">Create a journey project and Activate Webex Contact Center connector</h3>
+<p>Journey <code>projects</code> help organizations manage multiple data sources. Each journey project has a unique identifier which is required to leverage CJDS APIs payloads. Note that <code>project IDs</code> in Control Hub are referred to as <code>workspace IDs</code> in APIs.
+Jouney project may be activated with the <code>Webex Contact Center connector</code>. This allows the journey project to capture all customer events and send it to CJDS from Contact Center. Once the connector is activated in one project, it cannot be activated in another. <strong>At any point in time, it can be enabled for only one project.</strong></p>
+<ol>
+<li>
+<p>Sign in to <strong>Control Hub</strong> and go to <code>Customer Journey Data &gt; Journey projects</code>.</p>
+</li>
+<li>
+<p>You can use the default Sandbox Project or click <code>Create a Journey Project</code>.</p>
+</li>
+<li>
+<p>Enter a <strong>name</strong> and a <strong>description</strong> for the journey project.</p>
+</li>
+<li>
+<p>Select the journey <code>project</code> that you created in previous step.</p>
+</li>
+<li>
+<p>Toggle the <code>Activate</code> connector in the Webex Contact Center section to ON.</p>
+</li>
+</ol>
+<p><img alt="jdsactivateconnector" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/jds_activate_connector.webp"/></p>
+<h3 id="add-user-identities-to-a-journey-project">Add User Identities to a Journey Project</h3>
+<ol>
+<li>
+<p>Select the journey <code>project</code> for which connector was activated.</p>
+</li>
+<li>
+<p>Select <code>Identities</code>. Click on <code>Add identities</code>.</p>
+</li>
+<li>
+<p>Download the sample <strong>template</strong>.</p>
+</li>
+<li>
+<p>In the downloaded CSV file, add the Customer identities [First Name,Last Name,Email Addresses,Phone Numbers,Customers Ids].</p>
+<ul>
+<li>Each customer identity must have <strong>at least</strong> an email address, phone number, or customer ID or else the CSV file will return an error.</li>
+<li>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td>If you want to add <strong>multiple</strong> email addresses, phone numbers or customer IDs, you need to **use the pipe “</td>
+<td>” delimiter** between them. For example, try to add your phone number both with and without a plus sign.</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>For the <strong>Id column</strong>, make sure to leave each row <code>empty</code>. When you upload the CSV file, this field will auto-generate.</li>
+</ul>
+<p><img alt="jdscreatedcsv" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/jds_created_csv.webp"/></p>
+</li>
+<li>
+<p>Upload the <strong>CSV file</strong> that you created for customer identities, and then click <code>Next</code>.</p>
+</li>
+<li>
+<p>If the CSV file is valid, a window appears to show you if the import was successful. Once you’re done, select <code>Close</code>. You should see a list of all the uploaded customer identities.</p>
+</li>
+</ol>
+<p><img alt="jdsuploadidentities" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/jds_upload_ids.webp"/></p>
+<h3 id="enable-customer-journey-widget-on-an-agent-desktop">Enable Customer Journey Widget on an Agent Desktop</h3>
+<ol>
+<li>
+<p>Download the following Desktop Layout JSON file <a href="../index.html">JDSDesktopLayout</a>.</p>
+</li>
+<li>
+<p>Sign in to Control Hub and go to <code>Contact Center &gt; Desktop Layouts</code>.</p>
+</li>
+<li>
+<p>Create a <code>New Layout</code>.</p>
+</li>
+<li>
+<p>Assign an <code>Agent Team</code>.</p>
+</li>
+<li>
+<p>Upload the Desktop Layout JSON file that you downloaded in <strong>step 1</strong>.</p>
+</li>
+<li>
+<p>Click <code>Save</code>.</p>
+</li>
+</ol>
+<p><img alt="jdsuploadwidget" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/jds_upload_widget.webp"/></p>
+<blockquote class="callout callout-tip">
+<p><code>Note:</code> If you are interested in adding the CJDS Widget to your existing desktop layout in your own tenant, use the below code snippet.</p>
+</blockquote>
+<p><strong>CJDS Widget Code Block</strong></p>
+<pre class="code" data-lang="plaintext"><code>          {
+            "comp": "md-tab",
+            "attributes": {
+              "slot": "tab",
+              "class": "widget-pane-tab"
+            },
+            "children": [
+              {
+                "comp": "span",
+                "textContent": "Customer Journey"
+              }
+            ]
+          },
+          {
+            "comp": "md-tab-panel",
+            "attributes": {
+              "slot": "panel",
+              "class": "widget-pane"
+            },
+            "children": [
+              {
+                "comp": "customer-journey-widget",
+                "script": "https://journey-widget.webex.com",
+                "attributes": {
+                  "show-alias-icon": "true",
+                  "condensed-view": "true"
+                },
+                "properties": {
+                  "interactionData": "$STORE.agentContact.taskSelected",
+                  "bearerToken": "$STORE.auth.accessToken",
+                  "organizationId": "$STORE.agent.orgId",
+                  "dataCenter": "$STORE.app.datacenter"
+                },
+                "wrapper": {
+                  "title": "Customer Journey Widget",
+                  "maximizeAreaName": "app-maximize-area"
+                }
+              }
+            ]
+          },
+</code></pre>
+<p>Here is a screenshot of the block in place (notice it is after <code>IVR_TRASNCRIPT</code> and before <code>WXM_JOURNEY_TAB</code>).</p>
+<p><img alt="JDSWidgetCode" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_Widget_Code.webp"/></p>
+<h3 id="view-customer-journey-widget-on-an-agent-desktop">View Customer Journey Widget on an Agent desktop</h3>
+<ol>
+<li>
+<p>Login as an Agent into <code>Agent Desktop</code>. Ensure that the <strong>desktop layout</strong> of the Agent’s Team has <code>JDS Widget</code> configured as per the previous steps.</p>
+</li>
+<li>
+<p>On <strong>Accepting</strong> an incoming request, the <code>CJDS Widget</code> will appear in the desktop.</p>
+</li>
+</ol>
+<p>The widget displays insights such as the number of times the customer has called or was contacted across all channels during a given duration. It also displays the journey history with default information such as <code>wrap-up code</code>, <code>queue name</code>, <code>agent ID</code> etc., and also allows to customize the event history with options such as third-party (non Webex CC) events and custom icons.</p>
+<p>The <code>progressive profile</code> allows for alignment of different phone numbers and emails under one profile, ensuring accurate and comprehensive interaction data.</p>
+<p><img alt="JDSWidgetDesktop" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/jds_desktop_widget.webp"/></p>
+<h2 id="jds-apis">JDS APIs</h2>
+<h3 id="api-documentation--definitions">API Documentation &amp; Definitions</h3>
+<p>AS JDS is an <strong>API-first solution</strong>, there is a wide range of APIs available. All the APIs can be found in the <a href="https://developer.webex-cx.com/documentation/journey" rel="noopener" target="_blank">Developer Portal</a>, where -as with all APIs- there is information on how to create the API request, the path/query parameters, the expected response as well as a sample code example. For more information on Webex Contact Center APIs &amp; Authentication, you can follow and the complete the <a href="11-webex-cc-apis.html">API Lab - Lab 11</a>.</p>
+<p><img alt="JourneyDevPortal" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_Dev_Portal.webp"/></p>
+<p>To be able to understand all the capabilities these APIs offer, it is important to become familiar with a few terms used in them:</p>
+<ul>
+<li><code>Project / Workspace</code>: A uniquely identified entity that includes a specific set of JDS configurations and data sources.
+    <ul>
+<li>At any given moment, only one project can be active per tenant (i.e. listen to events).</li>
+</ul>
+</li>
+<li><code>Subscription</code>: The events that JDS listens on, e.g. all the agent activity state changes/logins/logouts are one default JDS subscription.</li>
+<li><code>Identity / Person</code>: A unique customer, all the events that the same customer (e.g. call, chat, email, visit website) creates are marked under the same identity.</li>
+<li><code>Alias</code>: Different ways we can identify the same customer/person (e.g. email, phone number, Customer ID). Customer <strong>must have at least one alias</strong>.</li>
+<li><code>Profile Template</code>: A profile template defines the kind of aggregation technique we want to see for a customer (e.g. contacts within last 24 hours).</li>
+<li><code>Progressive Profile</code>: The values that correspond to an identity’s profile template at that particular moment of time (e.g. contacts within last 24 hours = 10).</li>
+<li><code>Actions</code>: Actions can mean two different things in the concept of JDS:
+    <ul>
+<li>The logical concept of differentiating the experience based on the result of Analyze (e.g. Call priority for repeated callers).</li>
+<li>An automated programmatic response to events (e.g. send an SMS to a repeated caller).</li>
+</ul>
+</li>
+</ul>
+<h3 id="jds-api-collection">JDS API Collection</h3>
+<p>As there a lot of different APIs available in JDS, to make the introduction to them easier, Cisco has created a <a href="https://github.com/WebexSamples/webex-contact-center-api-samples/blob/main/customer-journey-samples/cjds-postman-example/JDS%20CiscoLive.postman_collection.json" rel="noopener" target="_blank">JDS API Collection</a> as a starting point. In this segment, we will download this collection and import it to <code>Postman</code>, but any other API design platform can be used.</p>
+<ol>
+<li>
+<p>Download the JDS Postman collection, by going to the <a href="https://github.com/WebexSamples/webex-contact-center-api-samples/blob/main/customer-journey-samples/cjds-postman-example/JDS%20CiscoLive.postman_collection.json" rel="noopener" target="_blank">GitHub samples page</a>.</p>
+</li>
+<li>
+<p>Click on <strong>Download raw file</strong>.
+<img alt="JDSDownloadRaw" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDSDownloadRaw.webp"/></p>
+</li>
+<li>
+<p>Open the <code>Postman</code> app and click on the <strong>Import</strong> button.</p>
+</li>
+<li>
+<p>Select the <strong>downloaded JSON file</strong> in the appeared window.
+<img alt="JDSImport" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDSImport.webp"/></p>
+</li>
+<li>
+<p>Once the JDS collection is imported, select the root folder of the imported collection in the left menu, then navigate to the <strong>Variables</strong>, and define the values.</p>
+</li>
+<li>
+<p>Once the values are defined, click the <strong>Save</strong> button.
+<img alt="JDSSave" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDSSave.webp"/></p>
+</li>
+<li>
+<p>Go to <strong>Authorization</strong> and click on <strong>Get New Access Token</strong> button. The Postman will redirect you to the Auth page where you need to define your Admin account which was used for the App creation in the dev portal. As a result, you should get the message <strong>Authentication complete</strong>. Click <strong>Proceed</strong> and on the next page click on <strong>Use Token</strong> button.
+<img alt="JDSAuth" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/authJDS.webp"/></p>
+</li>
+</ol>
+<p>After successfully saving your JDS API collection in Postman, you can also check on the following video that shows how to use combinations of these APIs to manage your JDS profiles and templates.</p>
+<div style="padding-bottom:60.25%; position:relative; display:block; width: 100%">
+<div class="video" data-src="https://app.vidcast.io/share/embed/9c7f0d45-d860-4962-99d2-d5d818fde573"><button class="video-btn" type="button"><span class="video-play"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.6-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5Z"></path></svg></span><span class="video-txt"><b>JDS Postman Collection</b><small>Recorded walkthrough · plays from Vidcast</small></span></button></div>
+</div>
+<h3 id="jds-api-example">JDS API Example</h3>
+<p>Most of the time, when we want to develop something in JDS (or any other API), we will use a dedicated tool such as Postman or a code editor. However, we can still take advantage of the Webex CC <a href="https://developer.webex-cx.com/documentation/journey" rel="noopener" target="_blank">Developer Portal</a>. In the portal, we can directly run some APIs by only needing to update a few parameters, which is a great way to quickly test an API and its output.</p>
+<p>Firstly, we will try to <strong>add one more alias</strong> to a user we created previously.</p>
+<ol>
+<li>
+<p>Using the <code>Administrator</code> user, navigate to the Developer Portal, specifically to the <a href="https://developer.webex-cx.com/documentation/journey" rel="noopener" target="_blank">Journey API</a> page.</p>
+</li>
+<li>
+<p>To add an alias, we first would need to get the user’s <code>Person ID</code>, as it is an input requirement for the API.</p>
+</li>
+<li>
+<p>We find the PersonID field either from the Control Hub (it is the automatically generated ID column) or we can use the <strong>Search Fro An Identity Via Aliases</strong> API, so we navigate to that API’s <a href="https://developer.webex-cx.com/documentation/journey/v1/search-for-an-identity-via-aliases" rel="noopener" target="_blank">page</a>.</p>
+</li>
+<li>
+<p>On the top-right, click on <strong>Try Out</strong>.</p>
+<p><img alt="TryOut" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/TryOut.webp"/></p>
+</li>
+<li>
+<p>We can see that we need to fill some parameters to be able to run this API.</p>
+<ul>
+<li><code>WorkspaceID</code> can be retrieved from Control Hub.</li>
+<li>For <code>aliases</code>, you can use any of the aliases you added to your user, let’s use the e-mail for example.</li>
+</ul>
+</li>
+<li>
+<p>Fill these parameters and click on <code>Run</code>. Response should be like below:</p>
+</li>
+</ol>
+<p><img alt="JDS_IdentityAlias_Response" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_IdentityAlias_Response.webp"/></p>
+<ol>
+<li>
+<p>As you can see, response has a lot of information. For now, we are interested in the <strong>ID</strong> only.</p>
+</li>
+<li>
+<p>We can now go to the <strong>Add one/more Identities to a Person</strong> API <a href="https://developer.webex-cx.com/documentation/journey/v1/add-one/more-identities-to-a-person" rel="noopener" target="_blank">page</a>.</p>
+</li>
+<li>
+<p>Click on <code>Try Out</code>. In the parameters, add the <strong>WorkspaceID</strong> and <strong>personId</strong> we already have.</p>
+</li>
+<li>
+<p>In the <strong>Request Body</strong>, <code>delete</code> all the other parameters and only keep email (as per image). Add another email address to be linked with that person and click on <code>Run</code>. Output should be similar to below:</p>
+</li>
+</ol>
+<p><img alt="JDS_Identity_Response" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_Identity_Response.webp"/></p>
+<ol>
+<li>
+<p>If you go back to the <strong>Customer Journey Data page</strong> in Control Hub, you should see the new email address added.</p>
+</li>
+<li>
+<p>Lastly, let’s try to create a <code>new event</code> via API. So far, we have only seen the default generated events (call, chat) but we can create any kind of Event and add it to the customer’s journey (e.g. customer visited our webpage).</p>
+</li>
+<li>
+<p>Navigate to the <code>Journey Event Posting</code> API <a href="https://developer.webex-cx.com/documentation/journey/v1/journey-event-posting" rel="noopener" target="_blank">page</a>. Click on <code>Try Out</code> and add the <strong>WorkspaceId</strong>.</p>
+</li>
+<li>
+<p>Add the below <code>Request Body</code> and click on <code>Run</code> (you may need to change the ID to another random value):</p>
+</li>
+</ol>
+<pre class="code" data-lang="plaintext"><code>{
+  "id": "9ab65fdf-9643-417f-9974-ad72cae0e10f",
+  "specversion": "1.0",
+  "type": "task:new",
+  "source": "web",
+  "identity": "testAPI_Alias@test.com",
+  "identitytype": "email",
+  "datacontenttype": "application/json",
+  "data": {
+    "origin": "Webpage visited",
+    "topic": "Support page access",
+    "channelType":"Web"
+  }
+}
+</code></pre>
+<ol>
+<li>
+<p>You should receive a <code>200 OK</code>. Now, go back to your Agent Session and make a <strong>new contact</strong> from this identity to load the JDS widget.</p>
+</li>
+<li>
+<p>If you check the Journey now, you should also see the event we created above:</p>
+</li>
+</ol>
+<p><img alt="WebpageVisited" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/WebpageVisited.webp"/></p>
+<p>And this is where the true “power” of JDS API lies. We can customize this Event API as much as we want and track any kind of engagement we had with this customer and present it to the agent.</p>
+<h2 id="jds-use-case-samples">JDS Use Case Samples</h2>
+<h3 id="journey-based-queue-priority">Journey Based Queue Priority</h3>
+<p>A customer has contacted his travel service several times in the last couple of days. The next incoming call could be prioritized if a specific threshold is met (for example: the number of contacts on a particular reservation in the last 2 days greater than 2). For this exercise, we will be using the <a href="https://github.com/WebexSamples/webex-contact-center-api-samples/blob/main/customer-journey-samples/cjds-postman-example/JDS%20CiscoLive.postman_collection.json" rel="noopener" target="_blank">JDS API Postman Collection</a> shared before.</p>
+<blockquote class="callout callout-tip">
+<p class="block-warning">NOTE: This is an example from a specific Lab Tenant, you may need to update the WorkspaceID, PersonID or aliases values for your own scenario to work properly.</p>
+</blockquote>
+<p><img alt="QueueBasedPriority" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/QueueBasedPriority.webp"/></p>
+<h4 id="task-1-getting-the-total-number-of-requests-for-the-x-dayshours">Task 1: Getting the total number of requests for the X days/hours</h4>
+<ol>
+<li>The <strong>journey profile</strong> template aggregates the values and provides you with the total number of events for a specific time. Make sure that your journey profile template has the right view which includes lookBackPeriod for the last 48 hours. If you using the <code>Lab Tenant</code>, you can use the already created <code>JDS_Layout_AdvancedLab</code>. In the layout, we have already defined the template with the specific name:</li>
+</ol>
+<pre class="code" data-lang="plaintext"><code>"template-id": "journey-default-template1",
+</code></pre>
+<ol>
+<li>For verifying the profile view go to the Postman API <strong>Get Progressive Profile View - journey-default-template2</strong> and change the URL parameter from
+<code>journey-default-template2</code> to <code>journey-default-template1</code>. As the result you should get /admin/v1/api/profile-view-template/workspace-id//template-id/journey-default-template1.</li>
+</ol>
+<p><img alt="JDS_default_template_1" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_default_template_1.webp"/></p>
+<ol>
+<li>If you are using a different tenant, you need to create the template with the name defined in the layout. In order to do it, go to <strong>Create - journey-default-template2</strong> API in Postman and replace the body with the following code:</li>
+</ol>
+<p><img alt="JDS_default_template_2" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_default_template_2.webp"/></p>
+<pre class="code" data-lang="plaintext"><code>{
+    "name": "journey-default-template1",
+    "attributes": [
+        {
+            "version": "0.1",
+            "event": "task:new",
+            "metaDataType": "string",
+            "metaData": "origin",
+            "limit": 100,
+            "displayName": "No of times contacted in the last 24 hours",
+            "lookBackDurationType": "hours",
+            "lookBackPeriod": 24,
+            "aggregationMode": "Count",
+            "rules": null,
+            "widgetAttributes": {
+                "type": "table"
+            },
+            "verbose": true
+        },
+        {
+            "version": "0.1",
+            "event": "task:new",
+            "metaDataType": "string",
+            "metaData": "origin",
+            "limit": 200,
+            "displayName": "No of times contacted in the last 48 hours",
+            "lookBackDurationType": "hours",
+            "lookBackPeriod": 48,
+            "aggregationMode": "Count",
+            "rules": null,
+            "widgetAttributes": {
+                "type": "table"
+            },
+            "verbose": true
+        },
+        {
+            "version": "0.1",
+            "event": "task:new",
+            "metaDataType": "string",
+            "metaData": "origin",
+            "limit": 700,
+            "displayName": "No of times contacted in the last 7 days",
+            "lookBackDurationType": "days",
+            "lookBackPeriod": 7,
+            "aggregationMode": "Count",
+            "rules": null,
+            "widgetAttributes": {
+                "type": "table"
+            },
+            "verbose": true
+        },
+        {
+            "version": "0.1",
+            "event": "task:new",
+            "metaDataType": "string",
+            "metaData": "origin",
+            "limit": 100,
+            "displayName": "No of times contacted in the last 7 days via email",
+            "lookBackDurationType": "days",
+            "lookBackPeriod": 7,
+            "aggregationMode": "Count",
+            "rules": {
+                "logic": "SINGLE",
+                "condition": "task:new,channelType,string,Value EQ email"
+            },
+            "widgetAttributes": {
+                "type": "table"
+            },
+            "verbose": true
+        },
+        {
+            "version": "0.1",
+            "event": "task:new",
+            "metaDataType": "string",
+            "metaData": "origin",
+            "limit": 100,
+            "displayName": "No of times contacted in the last 7 days via chat",
+            "lookBackDurationType": "days",
+            "lookBackPeriod": 7,
+            "aggregationMode": "Count",
+            "rules": {
+                "logic": "SINGLE",
+                "condition": "task:new,channelType,string,Value EQ chat"
+            },
+            "widgetAttributes": {
+                "type": "table"
+            },
+            "verbose": true
+        },
+        {
+            "version": "0.1",
+            "event": "task:new",
+            "metaDataType": "string",
+            "metaData": "origin",
+            "limit": 100,
+            "displayName": "No of times contacted in the last 7 days via telephony",
+            "lookBackDurationType": "days",
+            "lookBackPeriod": 7,
+            "aggregationMode": "Count",
+            "rules": {
+                "logic": "SINGLE",
+                "condition": "task:new,channelType,string,Value EQ telephony"
+            },
+            "widgetAttributes": {
+                "type": "table"
+            },
+            "verbose": true
+        }
+    ]
+}
+</code></pre>
+<ol>
+<li>Now let’s get the <strong>PersonID</strong>, by running the <strong>Search for an Identity via aliases</strong> API. Modify the URL in Postman and put the number <strong>+3227045654</strong> after the alias. You should get <code>GET /admin/v1/api/person/workspace-id//aliases/3227045654</code></li>
+</ol>
+<p><img alt="JDS_UseCase1_PersonID" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_UseCase1_PersonID.webp"/></p>
+<ol>
+<li>
+<p>Save the person ID, which you will need for the next API.</p>
+</li>
+<li>
+<p>Go to <strong>Get Progressive Template values against user</strong> and modify the URL by defining the person-id and right template name. It should be:
+<code>/v1/api/progressive-profile-view/workspace-id//person-id/65ad476d01e91d3fe3f65e5c/template-name/journey-default-template1</code></p>
+</li>
+<li>
+<p>Run the API and check the response for the last 48 hours. The <strong>result</strong> is the total number of events for the last 2 days. We will use that value for the routing decision in the next task.</p>
+</li>
+</ol>
+<p><img alt="JDS_UseCase1_Progressive" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_UseCase1_Progressive.webp"/></p>
+<h4 id="task-2-adding-jds-api-request-to-the-flow-designer">Task 2: Adding JDS API Request to the Flow Designer</h4>
+<p>In order to achieve that use case, we will need to use 2 JDS APIs:</p>
+<ul>
+<li>Get the <a href="https://developer.webex-cx.com/documentation/journey/v1/search-for-an-identity-via-aliases" rel="noopener" target="_blank">PersonID API</a></li>
+<li>Get <a href="https://developer.webex-cx.com/documentation/journey/v1/historic-progressive-profile-view-using-template-name" rel="noopener" target="_blank">Progressive Template values against user</a></li>
+</ul>
+<p>To begin with:</p>
+<ol>
+<li>
+<p>By using your <code>admin account</code>, go to the Control Hub -&gt; Webex CC -&gt; <a href="https://admin.webex.com/wxcc/routing-flows/flows" rel="noopener" target="_blank">Flows</a></p>
+</li>
+<li>
+<p>Create a <code>new flow</code> (keep in mind that you will need to map your Entry Point and DN to that Flow, as per previous labs).</p>
+</li>
+<li>
+<p>In Postman, go to the <strong>JDS root folder -&gt; Authorization -&gt; Token</strong> and <code>copy</code> the access token to the notepad.</p>
+</li>
+</ol>
+<blockquote class="callout callout-tip">
+<p>Note: For this example, we are using the temporary access tokens which will expire after 8-12 hours.</p>
+</blockquote>
+<p><img alt="JDS_UseCase1_Token" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_UseCase1_Token.webp"/></p>
+<ol>
+<li>Go back to the Flow Designer, you will need to create the following logic:</li>
+</ol>
+<p><img alt="JDS_UseCase1_Flow" class="shot" decoding="async" loading="lazy" src="../assets/img/images/JDS/JDS_UseCase1_Flow.webp"/></p>
+<ol>
+<li>Click on the main canvas and add 2 Flow Variables:</li>
+</ol>
+<ul>
+<li><strong>Identity</strong> with type String</li>
+<li><strong>Total_Requests</strong> with the type Integer</li>
+</ul>
+<ol>
+<li>Add the <strong>HTTPRequest_1</strong> activity with the following Settings:</li>
+</ol>
+<ul>
+<li>Request URL: https://api-jds.prod-useast1.ciscowxdap.com/v1/api/person/workspace-id/65171e0682b7f52b9209b39d/aliases/{{NewPhoneContact.ANI}}</li>
+<li>Method: GET</li>
+<li>HTTP Request Headers Key: Authorization</li>
+<li>HTTP Request Headers Values: Bearer + Your access token from Postman</li>
+<li>Content Type: Application/JSON</li>
+<li>Parse Settings Content Type: JSON</li>
+<li>Parse Settings Output Variable: Identity</li>
+<li>Parse Settings Path Expression: $.data[0].id</li>
+</ul>
+<ol>
+<li>Add the <strong>HTTPRequest_2</strong> activity with the following Settings:</li>
+</ol>
+<ul>
+<li>Request URL: https://api-jds.prod-useast1.ciscowxdap.com/v1/api/progressive-profile-view/workspace-id/65171e0682b7f52b9209b39d/person-id/{{Identity}}/template-name/journey-default-template1</li>
+<li>Method: GET</li>
+<li>HTTP Request Headers Key: Authorization</li>
+<li>HTTP Request Headers Values: Bearer + Your access token from Postman</li>
+<li>Content-Type: Application/JSON</li>
+<li>Parse Settings Content-Type: JSON</li>
+<li>Parse Settings Output Variable: Total_Requests</li>
+<li>Parse Settings Path Expression: $.data[0].attributes[1].result</li>
+</ul>
+<ol>
+<li>Add the <strong>Condition</strong> activity with the following Settings:</li>
+</ol>
+<ul>
+<li>Expression: <strong>{{ Total_Requests &gt; 2 }}</strong></li>
+</ul>
+<ol>
+<li>
+<p>Add 2 queue activities <strong>Queue Contact</strong> with different priorities in the General Settings (as shown in the screenshot above)</p>
+</li>
+<li>
+<p>Publish the Flow by clicking on <strong>Validation</strong> toggle, <strong>Publish Flow</strong> button and selecting the <strong>Live</strong> tag.</p>
+</li>
+</ol>
+<h4 id="task-3-making-a-test-call-and-checking-the-results">Task 3: Making a Test Call and checking the results</h4>
+<ol>
+<li>
+<p>Make your agent available for that queue.</p>
+</li>
+<li>
+<p>Make <strong>3 test calls</strong> to the agent.</p>
+</li>
+<li>
+<p>Open <strong>DEBUG</strong> tool in the Flow Designer by clicking on <strong>DEBUG</strong> button and verify though which queue the 3rd call was delivered.</p>
+</li>
+</ol>
+<h3 id="more-use-cases">More Use Cases</h3>
+<p>More use case samples that utilize the Customer Journey Data Services (JDS) can be found in the Cisco Webex Contact Center samples <a href="https://github.com/WebexSamples/webex-contact-center-api-samples/tree/main/customer-journey-samples" rel="noopener" target="_blank">GitHub page</a>.</p>
+<p>We highly suggest you <strong>bookmark</strong> this page as more use cases will be added in the future.</p>
+<hr/>
+<p style="text-align:center"><strong>Congratulations, you have completed this lab! You can continue with the next one.</strong></p>
+<p style="text-align:center;"><img alt="Lab screenshot" class="shot" decoding="async" loading="lazy" src="../assets/img/gitbook/images/webex.webp" style="max-width:100px" width="100"/></p>
+</body></html></div>
+    <nav class="lab-foot" aria-label="Lab navigation"><a class="foot-card foot-prev" href="07-google-dialogflow-tts.html"><span class="foot-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5"/></svg>Previous</span><b>07 · Google Dialogflow &amp; TTS</b></a><a class="foot-card foot-next" href="09-outbound-campaign.html"><span class="foot-k">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></span><b>09 · Outbound Campaign (Preview &amp; Progressive)</b></a></nav>
+  </article>
+  <button class="toc-fab" type="button" data-toc-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-3"/></svg><span>Contents</span></button>
+</main>
+<div class="toc-sheet" hidden>
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet">
+    <div class="sheet-head"><p>Contents</p><button type="button" data-toc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body"></div>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="foot-bar">
+    <span class="brand-logo"><img src="../assets/img/logo-quadratech.jpg" alt="QuadraTech" width="411" height="433" loading="lazy" decoding="async"></span>
+    <p>© 2026 QuadraTech. All Rights Reserved.</p>
+  </div>
+</footer>
+<div class="palette" hidden>
+  <div class="palette-scrim" data-palette-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search labs">
+    <div class="palette-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="palette-input" type="text" placeholder="Search labs, sections, topics…" autocomplete="off" spellcheck="false">
+      <button class="palette-esc" data-palette-close type="button">ESC</button>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/js/labs-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/assistant-config.js"></script>
+<script src="../assets/js/assistant-index.js"></script>
+<script src="../assets/js/assistant.js"></script>
+</body>
+</html>
