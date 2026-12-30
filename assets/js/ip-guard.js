@@ -1,5 +1,5 @@
 (async () => {
-  const CONTACT_EMAIL = 'your-email@example.com'; // ضع إيميلك هنا
+  const CONTACT_EMAIL = 'aibrahim@qtit.com'; // ضع إيميلك هنا
   const logoUrl = new URL('../img/logo-quadratech.jpg', document.currentScript.src);
   const listUrl = new URL('../../allowed-ips.json', document.currentScript.src);
   listUrl.searchParams.set('t', Date.now());
